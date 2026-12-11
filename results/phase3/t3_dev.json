@@ -1,0 +1,23 @@
+{
+  "t3_natural": {
+    "macro_f1": 0.9938,
+    "balanced_acc": 0.9949,
+    "recall_hi": 0.9942,
+    "recall_en": 0.9955,
+    "n": 7804
+  },
+  "t3_all_latin_romanised": {
+    "macro_f1": 0.9844,
+    "balanced_acc": 0.9874,
+    "recall_hi": 0.9847,
+    "recall_en": 0.9902,
+    "n": 7804
+  },
+  "t3_sdr_nat_vs_all_latin": {
+    "sdr": 0.0123,
+    "sdr_en_to_dev": 0.0069,
+    "sdr_hi_to_lat": 0.0148,
+    "script_gap": 0.0094,
+    "n": 7804
+  }
+}

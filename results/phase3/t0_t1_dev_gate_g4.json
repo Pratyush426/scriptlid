@@ -1,0 +1,39 @@
+{
+  "dev_utts": 612,
+  "t0_natural": {
+    "macro_f1": 0.9744,
+    "balanced_acc": 0.9656,
+    "recall_hi": 1.0,
+    "recall_en": 0.9312,
+    "n": 7804
+  },
+  "t1_natural": {
+    "macro_f1": 0.9944,
+    "balanced_acc": 0.9956,
+    "recall_hi": 0.9944,
+    "recall_en": 0.9967,
+    "n": 7804
+  },
+  "t1_all_latin_romanised": {
+    "macro_f1": 0.7961,
+    "balanced_acc": 0.845,
+    "recall_hi": 0.7359,
+    "recall_en": 0.954,
+    "n": 7804
+  },
+  "t1_sdr_nat_vs_all_latin": {
+    "sdr": 0.1941,
+    "sdr_en_to_dev": 0.0444,
+    "sdr_hi_to_lat": 0.263,
+    "script_gap": 0.1983,
+    "n": 7804
+  },
+  "gate_g4_romanised_t1": {
+    "macro_f1": 0.9855,
+    "balanced_acc": 0.9885,
+    "recall_hi": 0.9856,
+    "recall_en": 0.9915,
+    "n": 7804,
+    "pass_ge_0.85": true
+  }
+}
