@@ -9,12 +9,18 @@ from typing import Any
 
 import torch
 from tqdm import tqdm
-from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
 
 from src.acoustic.a1_xlsr_probe import read_audio_16k
 from src.align.lexicon import romanise_itran_clean
 from src.align.normalise import tokenise_words
 from src.eval.metrics import compute_asr_script_policy
+
+
+def _map_faster_whisper_name(model_id: str) -> str:
+    """Map HuggingFace Whisper model IDs to faster-whisper model names."""
+    if model_id.startswith("openai/whisper-"):
+        return model_id.removeprefix("openai/whisper-")
+    return model_id
 
 
 def run_whisper_split(
@@ -26,29 +32,50 @@ def run_whisper_split(
     max_utts: int = 0,
 ) -> dict[str, Any]:
     """Run Whisper on clean or degraded utterances, caching raw Unicode text + word timestamps."""
-    device = "cuda:0" if torch.cuda.is_available() else "cpu"
-    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-
-    processor = AutoProcessor.from_pretrained(model_id)
-    model = AutoModelForSpeechSeq2Seq.from_pretrained(model_id, torch_dtype=dtype).to(device)
-    asr = pipeline(
-        "automatic-speech-recognition",
-        model=model,
-        tokenizer=processor.tokenizer,
-        feature_extractor=processor.feature_extractor,
-        torch_dtype=dtype,
-        device=device,
-        return_timestamps="word",
-    )
-
     rows = [json.loads(l) for l in manifest_jsonl.open("r", encoding="utf-8") if l.strip()]
     rows = [r for r in rows if r.get("core_split", r.get("split")) == split_filter]
     if max_utts > 0:
         rows = rows[:max_utts]
 
-    gen_kwargs = {"task": "transcribe"}
-    if language and language != "auto":
-        gen_kwargs["language"] = language
+    lang_arg = None if (not language or language == "auto") else language
+
+    fw_model = None
+    asr = None
+    try:
+        from faster_whisper import WhisperModel
+
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        compute_type = "float16" if device == "cuda" else "int8"
+        fw_model = WhisperModel(
+            _map_faster_whisper_name(model_id),
+            device=device,
+            compute_type=compute_type,
+        )
+    except ImportError:
+        from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
+
+        device = "cuda:0" if torch.cuda.is_available() else "cpu"
+        dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+        processor = AutoProcessor.from_pretrained(model_id)
+        model = AutoModelForSpeechSeq2Seq.from_pretrained(model_id, torch_dtype=dtype).to(device)
+        asr = pipeline(
+            "automatic-speech-recognition",
+            model=model,
+            tokenizer=processor.tokenizer,
+            feature_extractor=processor.feature_extractor,
+            torch_dtype=dtype,
+            device=device,
+            return_timestamps="word",
+        )
+
+    gen_kwargs: dict[str, Any] = {
+        "task": "transcribe",
+        "max_new_tokens": 192,
+        "num_beams": 1,
+        "condition_on_prev_tokens": False,
+    }
+    if lang_arg:
+        gen_kwargs["language"] = lang_arg
 
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     agg_gold: list[str] = []
@@ -59,22 +86,46 @@ def run_whisper_split(
     with out_jsonl.open("w", encoding="utf-8") as f:
         for r in tqdm(rows, desc=f"Whisper-{language or 'auto'} ({split_filter})"):
             wav = read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"])
-            res = asr({"raw": wav, "sampling_rate": 16000}, generate_kwargs=gen_kwargs)
-            hyp_text = res.get("text", "").strip()
-            chunks = res.get("chunks", [])
+            if fw_model is not None:
+                segments, _ = fw_model.transcribe(
+                    wav,
+                    language=lang_arg,
+                    task="transcribe",
+                    beam_size=1,
+                    word_timestamps=True,
+                    condition_on_previous_text=False,
+                )
+                seg_texts: list[str] = []
+                word_ts: list[dict[str, Any]] = []
+                for seg in segments:
+                    if seg.text:
+                        seg_texts.append(seg.text.strip())
+                    if seg.words:
+                        for w in seg.words:
+                            word_ts.append(
+                                {
+                                    "text": w.word.strip(),
+                                    "start_sec": float(w.start),
+                                    "end_sec": float(w.end),
+                                }
+                            )
+                hyp_text = " ".join(seg_texts).strip()
+            else:
+                res = asr({"raw": wav, "sampling_rate": 16000}, generate_kwargs=gen_kwargs)
+                hyp_text = res.get("text", "").strip()
+                chunks = res.get("chunks", [])
+                word_ts = [
+                    {
+                        "text": c.get("text", "").strip(),
+                        "start_sec": float(c["timestamp"][0] or 0.0),
+                        "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
+                    }
+                    for c in chunks
+                    if isinstance(c.get("timestamp"), (list, tuple))
+                ]
 
             hyp_words = tokenise_words(hyp_text, lowercase_latin=False)
             hyp_rom = [romanise_itran_clean(w) or w.lower() for w in hyp_words]
-
-            word_ts = [
-                {
-                    "text": c.get("text", "").strip(),
-                    "start_sec": float(c["timestamp"][0] or 0.0),
-                    "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
-                }
-                for c in chunks
-                if isinstance(c.get("timestamp"), (list, tuple))
-            ]
 
             pol = compute_asr_script_policy(
                 r["word_labels"], r["romanised_words"], hyp_words, hyp_rom
