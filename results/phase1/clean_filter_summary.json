@@ -1,0 +1,13 @@
+{
+  "comi_lingua_train_raw": 30487,
+  "comi_lingua_test_raw": 5000,
+  "comi_lingua_train_kept": 26239,
+  "comi_lingua_train_dropped": 4248,
+  "comi_lingua_test_kept": 4996,
+  "comi_lingua_test_dropped": 4,
+  "mucs_clean_counts": {
+    "mucs_train": 51002,
+    "mucs_test": 3046,
+    "mucs_blind": 4026
+  }
+}

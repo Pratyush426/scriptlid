@@ -1,0 +1,42 @@
+seed: 42
+
+paths:
+  data_dir: "data/raw"
+  manifests_dir: "data/manifests"
+  results_dir: "results/phase1"
+
+datasets:
+  mucs_train:
+    url: "https://www.openslr.org/resources/104/Hindi-English_train.tar.gz"
+    archive_name: "Hindi-English_train.tar.gz"
+    licence: "CC BY-SA 4.0"
+    source_page: "https://openslr.org/104/"
+  mucs_test:
+    url: "https://www.openslr.org/resources/104/Hindi-English_test.tar.gz"
+    archive_name: "Hindi-English_test.tar.gz"
+    licence: "CC BY-SA 4.0"
+    source_page: "https://openslr.org/104/"
+  mucs_blind:
+    url: "https://www.openslr.org/resources/104/subtask2_blindtest_wReadme.tar.gz"
+    archive_name: "subtask2_blindtest_wReadme.tar.gz"
+    licence: "CC BY-SA 4.0"
+    source_page: "https://openslr.org/104/"
+  musan:
+    url: "https://www.openslr.org/resources/17/musan.tar.gz"
+    archive_name: "musan.tar.gz"
+    licence: "CC BY 4.0 (mixed sub-corpora; see archive README)"
+    source_page: "https://openslr.org/17/"
+  comi_lingua:
+    hf_id: "LingoIITGN/COMI-LINGUA"
+    hf_config: "LID"
+    licence: "CC BY 4.0"
+    source_page: "https://huggingface.co/datasets/LingoIITGN/COMI-LINGUA"
+
+speaker_clustering:
+  model_id: "speechbrain/spkrec-ecapa-voxceleb"
+  distance_threshold: 0.65  # cosine distance threshold; tune/inspect on dev only
+  min_duration_sec: 1.0
+
+label_audit:
+  sample_size: 500
+  seed: 42

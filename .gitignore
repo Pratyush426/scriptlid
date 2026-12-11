@@ -1,0 +1,24 @@
+# Never commit audio, raw/restricted datasets, or cached features
+data/
+cache/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.amr
+*.3gp
+*.tar.gz
+*.zip
+*.pt
+*.npy
+*.npz
+
+# Python & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.env

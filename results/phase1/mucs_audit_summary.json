@@ -1,0 +1,41 @@
+{
+  "mucs_train": {
+    "valid_utterances": 52825,
+    "excluded_utterances": 0,
+    "valid_hours": 89.5536,
+    "unique_recordings": 521,
+    "unique_spk_ids": 520,
+    "sample_rates": [
+      16000
+    ],
+    "channels": [
+      1
+    ]
+  },
+  "mucs_test": {
+    "valid_utterances": 3136,
+    "excluded_utterances": 0,
+    "valid_hours": 5.1782,
+    "unique_recordings": 30,
+    "unique_spk_ids": 30,
+    "sample_rates": [
+      16000
+    ],
+    "channels": [
+      1
+    ]
+  },
+  "mucs_blind": {
+    "valid_utterances": 4026,
+    "excluded_utterances": 8,
+    "valid_hours": 6.2353,
+    "unique_recordings": 35,
+    "unique_spk_ids": 35,
+    "sample_rates": [
+      16000
+    ],
+    "channels": [
+      1
+    ]
+  }
+}
