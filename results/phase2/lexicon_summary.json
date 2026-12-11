@@ -1,0 +1,19 @@
+{
+  "en_in_dev_lexicon_size": 2882,
+  "from_comi_lingua_human": 2651,
+  "from_indicate_en_vocab": 231,
+  "audit_sample_size": 200,
+  "token_stats": {
+    "blind_EN": 15298,
+    "blind_HI": 31413,
+    "blind_OTHER": 484,
+    "dev_EN": 2288,
+    "dev_HI": 5347,
+    "dev_OTHER": 100,
+    "dev_corrected_EN_in_Dev": 169,
+    "train_EN": 27401,
+    "train_HI": 71241,
+    "train_OTHER": 1388,
+    "train_corrected_EN_in_Dev": 7331
+  }
+}
