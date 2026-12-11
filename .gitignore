@@ -1,6 +1,6 @@
 # Never commit audio, raw/restricted datasets, or cached features
-data/
-cache/
+/data/
+/cache/
 *.wav
 *.flac
 *.mp3
