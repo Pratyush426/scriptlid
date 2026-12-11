@@ -32,13 +32,13 @@ def main() -> None:
             "",
         ])
 
-    # Table 2: Text Baselines & Script Randomisation (Dev)
+    # Table 2: Gate G4 & Dev Summary
     t1_p = results_dir / "phase3/t0_t1_dev_gate_g4.json"
     t3_p = results_dir / "phase3/t3_dev.json"
     if t1_p.exists():
         t1 = json.loads(t1_p.read_text(encoding="utf-8"))
         lines.extend([
-            "## Table 2: Text LID & Script Dependence on Core Dev",
+            "## Table 2: Text LID & Gate G4 (Core Dev)",
             "",
             "| Model | Natural Macro-F1 | All-Latin Macro-F1 | SDR | Script Gap |",
             "|---|---|---|---|---|",
@@ -51,6 +51,29 @@ def main() -> None:
             lines.append(
                 f"| T3 (Script-Randomised T1) | {t3['t3_natural']['macro_f1']} | {t3['t3_all_latin_romanised']['macro_f1']} | {t3['t3_sdr_nat_vs_all_latin']['sdr']} | {t3['t3_sdr_nat_vs_all_latin']['script_gap']} |"
             )
+        lines.append("")
+
+    # Table 3: Full RQ1 Intervention Breakdown (4 renderings x 2 scopes)
+    rq1_p = results_dir / "phase4/rq1_interventions_dev.json"
+    if rq1_p.exists():
+        rq1 = json.loads(rq1_p.read_text(encoding="utf-8"))
+        lines.extend([
+            "## Table 3: RQ1 Script Interventions (Core Dev, n=7,804)",
+            "",
+            "| Model | Condition | Macro-F1 | SDR | SDR (EN->Dev) | SDR (HI->Lat) | Script Gap |",
+            "|---|---|---|---|---|---|---|",
+        ])
+        for mname in ("t1", "t3"):
+            m = rq1[mname]
+            nat_f1 = m["full_natural"]["macro_f1"]
+            lines.append(f"| {mname.upper()} | full_natural | {nat_f1} | 0.0 | 0.0 | 0.0 | 0.0 |")
+            for cond in ("full_all_dev", "full_all_lat", "full_swapped", "target_only_all_dev", "target_only_all_lat", "target_only_swapped"):
+                c = m[cond]
+                f1 = c["metrics"]["macro_f1"]
+                s = c["sdr_vs_natural"]
+                lines.append(
+                    f"| {mname.upper()} | {cond} | {f1} | {s['sdr']} | {s['sdr_en_to_dev']} | {s['sdr_hi_to_lat']} | {s['script_gap']} |"
+                )
         lines.append("")
 
     out_md = paper_dir / "tables.md"

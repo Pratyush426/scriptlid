@@ -1,0 +1,8 @@
+{
+  "available_conditions": [
+    "clean",
+    "tel_8k"
+  ],
+  "ffmpeg_available": false,
+  "musan_noise_available": false
+}

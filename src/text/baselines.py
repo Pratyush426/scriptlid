@@ -75,11 +75,13 @@ def extract_comi_lingua_xy(
 
 
 def train_t1(X_train: list[dict[str, str]], y_train: list[str], seed: int = 42) -> tuple[Any, LogisticRegression]:
+    from src.text.baselines import FieldSelector as ImportedFieldSelector
+
     vec = FeatureUnion(
         [
-            ("cur", Pipeline([("sel", FieldSelector("cur")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), max_features=50000))])),
-            ("prev", Pipeline([("sel", FieldSelector("prev")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), max_features=15000))])),
-            ("next", Pipeline([("sel", FieldSelector("next")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), max_features=15000))])),
+            ("cur", Pipeline([("sel", ImportedFieldSelector("cur")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), max_features=50000))])),
+            ("prev", Pipeline([("sel", ImportedFieldSelector("prev")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), max_features=15000))])),
+            ("next", Pipeline([("sel", ImportedFieldSelector("next")), ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), max_features=15000))])),
         ],
         transformer_weights={"cur": 1.0, "prev": 0.4, "next": 0.4},
     )
