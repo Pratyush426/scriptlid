@@ -4,4 +4,5 @@ For venue disclosure (e.g., ICASSP / ACL / arXiv). Record all AI-assisted steps,
 
 | Date | Phase | Tool / Model | Assistance Provided | Human Verification |
 |---|---|---|---|---|
-| 2026-12-11 | Phase 1 | Antigravity (Gemini 4 Hydrogen Medium) | Verified dataset/model licences and citation URLs; flagged unverified 2026 arXiv IDs and NAACL 2025 URL mismatch; drafted Phase 1 download, audit, overlap, and speaker-clustering scripts. | Pending user review and local execution. |
+| 2026-12-11 | Phase 1 | Antigravity (Gemini 4 Hydrogen Medium) | Verified dataset/model licences and citation URLs; drafted Phase 1 download, audit, overlap, ECAPA speaker-clustering, and integrity-test scripts. | Verified locally (`5/5` pytest passing; exact row accounting checked). |
+| 2026-12-11 | Phase 1 (G1) | Antigravity (Gemini 4 Hydrogen Medium) | AI-pre-annotated `results/phase1/label_audit_500.csv` (`gold_label_audit` and `stratum_note`) by inspecting all 161 unique Devanagari and 158 unique Latin tokens in context. | Pending human author spot-check & sign-off. |

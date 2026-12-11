@@ -1,0 +1,29 @@
+{
+  "total_sampled": 500,
+  "other_excluded": 15,
+  "evaluated_binary": 485,
+  "overall_script_agreement": 0.8825,
+  "gate_g1_overall_pass_ge_0.97": false,
+  "by_stratum": {
+    "Devanagari_general": {
+      "n": 192,
+      "script_agreement": 0.9948
+    },
+    "EN_in_Devanagari": {
+      "n": 55,
+      "script_agreement": 0.0
+    },
+    "Latin_general": {
+      "n": 184,
+      "script_agreement": 1.0
+    },
+    "cand_EN_in_Devanagari": {
+      "n": 27,
+      "script_agreement": 0.963
+    },
+    "cand_HI_in_Latin": {
+      "n": 27,
+      "script_agreement": 1.0
+    }
+  }
+}
