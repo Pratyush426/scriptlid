@@ -1,0 +1,31 @@
+{
+  "dev_utts": 612,
+  "t0_natural": {
+    "macro_f1": 0.9744,
+    "balanced_acc": 0.9656,
+    "recall_hi": 1.0,
+    "recall_en": 0.9312,
+    "n": 7804
+  },
+  "t1_natural": {
+    "macro_f1": 0.8075,
+    "balanced_acc": 0.7968,
+    "recall_hi": 0.914,
+    "recall_en": 0.6797,
+    "n": 7804
+  },
+  "t1_all_latin_romanised": {
+    "macro_f1": 0.7308,
+    "balanced_acc": 0.7611,
+    "recall_hi": 0.7221,
+    "recall_en": 0.8002,
+    "n": 7804
+  },
+  "t1_sdr_nat_vs_all_latin": {
+    "sdr": 0.2114,
+    "sdr_en_to_dev": 0.2051,
+    "sdr_hi_to_lat": 0.2143,
+    "script_gap": 0.0767,
+    "n": 7804
+  }
+}
