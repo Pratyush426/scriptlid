@@ -65,6 +65,7 @@ def run_whisper_split(
             feature_extractor=processor.feature_extractor,
             torch_dtype=dtype,
             device=device,
+            batch_size=8,
             return_timestamps="word",
         )
 
@@ -83,10 +84,33 @@ def run_whisper_split(
     agg_hyp_words: list[str] = []
     agg_hyp_rom: list[str] = []
 
+    def _record_row(r: dict[str, Any], hyp_text: str, word_ts: list[dict[str, Any]], f_out: Any) -> None:
+        hyp_words = tokenise_words(hyp_text, lowercase_latin=False)
+        hyp_rom = [romanise_itran_clean(w) or w.lower() for w in hyp_words]
+
+        pol = compute_asr_script_policy(
+            r["word_labels"], r["romanised_words"], hyp_words, hyp_rom
+        )
+        agg_gold.extend(r["word_labels"])
+        agg_ref_rom.extend(r["romanised_words"])
+        agg_hyp_words.extend(hyp_words)
+        agg_hyp_rom.extend(hyp_rom)
+
+        out_r = {
+            "utt_id": r["utt_id"],
+            "rec_id": r["rec_id"],
+            "hyp_text": hyp_text,
+            "hyp_words": hyp_words,
+            "hyp_rom": hyp_rom,
+            "word_timestamps": word_ts,
+            "utt_policy": pol,
+        }
+        f_out.write(json.dumps(out_r, ensure_ascii=False) + "\n")
+
     with out_jsonl.open("w", encoding="utf-8") as f:
-        for r in tqdm(rows, desc=f"Whisper-{language or 'auto'} ({split_filter})"):
-            wav = read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"])
-            if fw_model is not None:
+        if fw_model is not None:
+            for r in tqdm(rows, desc=f"Whisper-{language or 'auto'} ({split_filter})"):
+                wav = read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"])
                 segments, _ = fw_model.transcribe(
                     wav,
                     language=lang_arg,
@@ -109,42 +133,29 @@ def run_whisper_split(
                                     "end_sec": float(w.end),
                                 }
                             )
-                hyp_text = " ".join(seg_texts).strip()
-            else:
-                res = asr({"raw": wav, "sampling_rate": 16000}, generate_kwargs=gen_kwargs)
-                hyp_text = res.get("text", "").strip()
-                chunks = res.get("chunks", [])
-                word_ts = [
-                    {
-                        "text": c.get("text", "").strip(),
-                        "start_sec": float(c["timestamp"][0] or 0.0),
-                        "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
-                    }
-                    for c in chunks
-                    if isinstance(c.get("timestamp"), (list, tuple))
+                _record_row(r, " ".join(seg_texts).strip(), word_ts, f)
+        else:
+            batch_size = 8
+            for i in tqdm(range(0, len(rows), batch_size), desc=f"Whisper-{language or 'auto'} ({split_filter})"):
+                batch = rows[i : i + batch_size]
+                inputs = [
+                    {"raw": read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"]), "sampling_rate": 16000}
+                    for r in batch
                 ]
-
-            hyp_words = tokenise_words(hyp_text, lowercase_latin=False)
-            hyp_rom = [romanise_itran_clean(w) or w.lower() for w in hyp_words]
-
-            pol = compute_asr_script_policy(
-                r["word_labels"], r["romanised_words"], hyp_words, hyp_rom
-            )
-            agg_gold.extend(r["word_labels"])
-            agg_ref_rom.extend(r["romanised_words"])
-            agg_hyp_words.extend(hyp_words)
-            agg_hyp_rom.extend(hyp_rom)
-
-            out_r = {
-                "utt_id": r["utt_id"],
-                "rec_id": r["rec_id"],
-                "hyp_text": hyp_text,
-                "hyp_words": hyp_words,
-                "hyp_rom": hyp_rom,
-                "word_timestamps": word_ts,
-                "utt_policy": pol,
-            }
-            f.write(json.dumps(out_r, ensure_ascii=False) + "\n")
+                results = asr(inputs, generate_kwargs=gen_kwargs, batch_size=len(batch))
+                for r, res in zip(batch, results):
+                    hyp_text = res.get("text", "").strip()
+                    chunks = res.get("chunks", [])
+                    word_ts = [
+                        {
+                            "text": c.get("text", "").strip(),
+                            "start_sec": float(c["timestamp"][0] or 0.0),
+                            "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
+                        }
+                        for c in chunks
+                        if isinstance(c.get("timestamp"), (list, tuple))
+                    ]
+                    _record_row(r, hyp_text, word_ts, f)
 
     summary = compute_asr_script_policy(agg_gold, agg_ref_rom, agg_hyp_words, agg_hyp_rom)
     summary["num_utts"] = len(rows)
