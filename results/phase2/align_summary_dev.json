@@ -1,0 +1,11 @@
+{
+  "split": "dev",
+  "device": "cpu",
+  "input_utts": 220,
+  "input_hours": 0.5001,
+  "aligned_utts": 217,
+  "excluded_utts": 3,
+  "removed_hours": 0.0046,
+  "wall_seconds": 347.37,
+  "rtf": 0.1929
+}
