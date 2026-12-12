@@ -65,7 +65,7 @@ def run_whisper_split(
             feature_extractor=processor.feature_extractor,
             torch_dtype=dtype,
             device=device,
-            batch_size=8,
+            batch_size=2,
             return_timestamps="word",
         )
 
@@ -135,7 +135,7 @@ def run_whisper_split(
                             )
                 _record_row(r, " ".join(seg_texts).strip(), word_ts, f)
         else:
-            batch_size = 8
+            batch_size = 2
             for i in tqdm(range(0, len(rows), batch_size), desc=f"Whisper-{language or 'auto'} ({split_filter})"):
                 batch = rows[i : i + batch_size]
                 inputs = [
