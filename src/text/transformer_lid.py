@@ -55,6 +55,46 @@ class WordLIDDataset(Dataset):
         return {k: torch.tensor(v, dtype=torch.long) for k, v in enc.items()}
 
 
+def ensure_comi_lingua_clean(
+    cl_path: Path,
+    mucs_labeled: Path,
+    raw_comi_dir: Path = Path("data/raw/comi_lingua"),
+) -> None:
+    """Build comi_lingua_clean.jsonl from raw HF dataset + mucs_blind if missing."""
+    if cl_path.exists():
+        return
+    from datasets import load_from_disk
+    from src.data.check_overlap import normalise_for_overlap
+    from src.data.filter_overlaps import majority_vote_tokens
+
+    cl = load_from_disk(str(raw_comi_dir))
+    cl_test_norm = {normalise_for_overlap(s) for s in cl["test"]["Sentences"]}
+    blind_norm = set()
+    for line in mucs_labeled.open("r", encoding="utf-8"):
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if r.get("core_split") == "blind":
+            blind_norm.add(normalise_for_overlap(r.get("transcript", " ".join(r.get("words", [])))))
+
+    cl_path.parent.mkdir(parents=True, exist_ok=True)
+    seen_train: set[str] = set()
+    seen_test: set[str] = set()
+    with cl_path.open("w", encoding="utf-8") as f:
+        for row in cl["train"]:
+            norm = normalise_for_overlap(row["Sentences"])
+            if not norm or norm in cl_test_norm or norm in blind_norm or norm in seen_train:
+                continue
+            seen_train.add(norm)
+            f.write(json.dumps({"split": "train", "sentence": row["Sentences"], "tokens": majority_vote_tokens(row)}, ensure_ascii=False) + "\n")
+        for row in cl["test"]:
+            norm = normalise_for_overlap(row["Sentences"])
+            if not norm or norm in blind_norm or norm in seen_test:
+                continue
+            seen_test.add(norm)
+            f.write(json.dumps({"split": "test", "sentence": row["Sentences"], "tokens": majority_vote_tokens(row)}, ensure_ascii=False) + "\n")
+
+
 def load_comi_samples(
     cl_path: Path,
     split: str,
@@ -217,6 +257,7 @@ def main() -> None:
     parser.add_argument("--out-json", type=Path, default=Path("results/phase5/xlmr_blind_summary.json"))
     args = parser.parse_args()
 
+    ensure_comi_lingua_clean(args.comi_lingua, args.mucs_labeled)
     en_to_dev = build_en_to_dev_map(args.lexicon)
     tr_nat = load_comi_samples(args.comi_lingua, "train", en_to_dev, randomise=False)
     tr_rnd = load_comi_samples(args.comi_lingua, "train", en_to_dev, randomise=True)
