@@ -80,6 +80,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/phase1.yaml"))
     parser.add_argument("--include-musan", action="store_true", help="Also download 11 GB MUSAN corpus.")
     parser.add_argument("--extract", action="store_true", help="Extract downloaded tar.gz archives.")
+    parser.add_argument("--remove-archives", action="store_true", help="Delete .tar.gz archives right after extraction.")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -102,6 +103,8 @@ def main() -> None:
         }
         if args.extract:
             extract_tar_gz(archive, raw_dir / name)
+            if args.remove_archives and archive.exists():
+                archive.unlink()
 
     if args.include_musan:
         info = cfg["datasets"]["musan"]
@@ -116,6 +119,8 @@ def main() -> None:
         }
         if args.extract:
             extract_tar_gz(archive, raw_dir / "musan")
+            if args.remove_archives and archive.exists():
+                archive.unlink()
 
     # COMI-LINGUA via Hugging Face datasets
     cl_info = cfg["datasets"]["comi_lingua"]
