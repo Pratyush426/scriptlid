@@ -30,6 +30,7 @@ def run_whisper_split(
     language: str | None,
     out_jsonl: Path,
     max_utts: int = 0,
+    word_timestamps: bool = False,
 ) -> dict[str, Any]:
     """Run Whisper on clean or degraded utterances, caching raw Unicode text + word timestamps."""
     rows = [json.loads(l) for l in manifest_jsonl.open("r", encoding="utf-8") if l.strip()]
@@ -66,7 +67,7 @@ def run_whisper_split(
             torch_dtype=dtype,
             device=device,
             chunk_length_s=30,
-            return_timestamps="word",
+            return_timestamps="word" if word_timestamps else False,
         )
 
     gen_kwargs: dict[str, Any] = {
@@ -116,7 +117,7 @@ def run_whisper_split(
                     language=lang_arg,
                     task="transcribe",
                     beam_size=1,
-                    word_timestamps=True,
+                    word_timestamps=word_timestamps,
                     condition_on_previous_text=False,
                 )
                 seg_texts: list[str] = []
@@ -165,6 +166,7 @@ def main() -> None:
     parser.add_argument("--model-id", default="openai/whisper-small")
     parser.add_argument("--language", default="auto", choices=["auto", "hi", "en"])
     parser.add_argument("--max-utts", type=int, default=0)
+    parser.add_argument("--word-timestamps", action="store_true")
     parser.add_argument("--out-jsonl", type=Path, required=True)
     parser.add_argument("--summary-json", type=Path, required=True)
     args = parser.parse_args()
@@ -176,6 +178,7 @@ def main() -> None:
         None if args.language == "auto" else args.language,
         args.out_jsonl,
         max_utts=args.max_utts,
+        word_timestamps=args.word_timestamps,
     )
     args.summary_json.parent.mkdir(parents=True, exist_ok=True)
     args.summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
