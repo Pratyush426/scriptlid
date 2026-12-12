@@ -65,7 +65,7 @@ def run_whisper_split(
             feature_extractor=processor.feature_extractor,
             torch_dtype=dtype,
             device=device,
-            batch_size=2,
+            chunk_length_s=30,
             return_timestamps="word",
         )
 
@@ -135,27 +135,21 @@ def run_whisper_split(
                             )
                 _record_row(r, " ".join(seg_texts).strip(), word_ts, f)
         else:
-            batch_size = 2
-            for i in tqdm(range(0, len(rows), batch_size), desc=f"Whisper-{language or 'auto'} ({split_filter})"):
-                batch = rows[i : i + batch_size]
-                inputs = [
-                    {"raw": read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"]), "sampling_rate": 16000}
-                    for r in batch
+            for r in tqdm(rows, desc=f"Whisper-{language or 'auto'} ({split_filter})"):
+                wav = read_audio_16k(r["wav_path"], r["start_sec"], r["end_sec"])
+                res = asr({"raw": wav, "sampling_rate": 16000}, generate_kwargs=gen_kwargs)
+                hyp_text = res.get("text", "").strip()
+                chunks = res.get("chunks", [])
+                word_ts = [
+                    {
+                        "text": c.get("text", "").strip(),
+                        "start_sec": float(c["timestamp"][0] or 0.0),
+                        "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
+                    }
+                    for c in chunks
+                    if isinstance(c.get("timestamp"), (list, tuple))
                 ]
-                results = asr(inputs, generate_kwargs=gen_kwargs, batch_size=len(batch))
-                for r, res in zip(batch, results):
-                    hyp_text = res.get("text", "").strip()
-                    chunks = res.get("chunks", [])
-                    word_ts = [
-                        {
-                            "text": c.get("text", "").strip(),
-                            "start_sec": float(c["timestamp"][0] or 0.0),
-                            "end_sec": float(c["timestamp"][1] or c["timestamp"][0] or 0.0),
-                        }
-                        for c in chunks
-                        if isinstance(c.get("timestamp"), (list, tuple))
-                    ]
-                    _record_row(r, hyp_text, word_ts, f)
+                _record_row(r, hyp_text, word_ts, f)
 
     summary = compute_asr_script_policy(agg_gold, agg_ref_rom, agg_hyp_words, agg_hyp_rom)
     summary["num_utts"] = len(rows)

@@ -14,7 +14,7 @@ import torch
 import torchaudio
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import LabelEncoder, StandardScaler
 from tqdm import tqdm
 from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2Model
 
@@ -143,6 +143,8 @@ def train_and_eval_probe(
     scaler = StandardScaler()
     X_tr_s = scaler.fit_transform(X_tr)
     X_dv_s = scaler.transform(X_dv)
+    le = LabelEncoder()
+    y_tr_int = le.fit_transform(y_tr)
 
     results: dict[str, Any] = {"layer": layer, "lr": [], "mlp": []}
     for seed in seeds:
@@ -157,13 +159,14 @@ def train_and_eval_probe(
             early_stopping=True,
             random_state=seed,
         )
-        mlp.fit(X_tr_s, y_tr)
-        m_mlp = compute_lid_metrics(y_dv.tolist(), mlp.predict(X_dv_s).tolist())
+        mlp.fit(X_tr_s, y_tr_int)
+        mlp_preds = le.inverse_transform(mlp.predict(X_dv_s))
+        m_mlp = compute_lid_metrics(y_dv.tolist(), mlp_preds.tolist())
         results["mlp"].append({"seed": seed, **m_mlp})
 
     # Save first seed + scaler for downstream evaluation
     out_dir.mkdir(parents=True, exist_ok=True)
-    joblib.dump({"scaler": scaler, "lr": lr, "mlp": mlp, "layer": layer}, out_dir / f"a1_layer{layer}.joblib")
+    joblib.dump({"scaler": scaler, "lr": lr, "mlp": mlp, "mlp_label_encoder": le, "layer": layer}, out_dir / f"a1_layer{layer}.joblib")
     return results
 
 
