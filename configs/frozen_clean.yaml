@@ -1,0 +1,43 @@
+# Frozen clean-only configuration (selected on core_dev prior to blind evaluation)
+date_frozen: "2026-12-12"
+scope: "clean_only"
+
+splits:
+  manifest: "data/manifests/mucs_core_labeled.jsonl"
+  aligned_train: "cache/aligned_train.jsonl"
+  aligned_dev: "cache/aligned_dev.jsonl"
+  aligned_blind: "cache/aligned_blind.jsonl"
+
+gates_dev:
+  g3_acoustic_probe:
+    model_id: "facebook/wav2vec2-xls-r-300m"
+    selected_layer: 18
+    selected_head: "mlp"
+    seeds: [42, 43, 44]
+    dev_mlp_macro_f1_by_seed: [0.8876, 0.8809, 0.8845]
+    dev_lr_macro_f1: 0.8680
+    pass_ge_0.80: true
+  g4_text_romanised:
+    dev_t1_romanised_macro_f1: 0.9855
+    pass_ge_0.85: true
+
+text_models:
+  t0: "script_rule"
+  t1: "cache/t1_clean.joblib"
+  t3: "cache/t3_script_rand.joblib"
+  lexicon: "results/phase2/en_in_dev_lexicon.json"
+
+acoustic_probe:
+  selected_layer: 18
+  model_joblib: "results/phase4/a1_layer18.joblib"
+  eval_modes: ["full_utterance", "isolated_word"]
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  cluster_unit: "rec_id"
+  alpha: 0.05
+  correction: "holm_bonferroni"
+
+scoped_out:
+  - "Whisper ASR pipeline (RQ2/RQ3) and audio degradation grid (H3/H4) deferred to v2."

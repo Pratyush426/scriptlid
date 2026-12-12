@@ -1,0 +1,43 @@
+{
+  "layer": 18,
+  "full_utterance": {
+    "layer": 18,
+    "eval_npz": "cache\\xlsr_dev_full.npz",
+    "n": 7692,
+    "lr": {
+      "macro_f1": 0.8678,
+      "balanced_acc": 0.8624,
+      "recall_hi": 0.9303,
+      "recall_en": 0.7946,
+      "n": 7692
+    },
+    "mlp": {
+      "macro_f1": 0.8769,
+      "balanced_acc": 0.8756,
+      "recall_hi": 0.9251,
+      "recall_en": 0.8261,
+      "n": 7692
+    }
+  },
+  "isolated_word": {
+    "layer": 18,
+    "eval_npz": "cache\\xlsr_dev_isolated.npz",
+    "n": 7692,
+    "lr": {
+      "macro_f1": 0.6463,
+      "balanced_acc": 0.6371,
+      "recall_hi": 0.9011,
+      "recall_en": 0.3732,
+      "n": 7692
+    },
+    "mlp": {
+      "macro_f1": 0.6962,
+      "balanced_acc": 0.6847,
+      "recall_hi": 0.8853,
+      "recall_en": 0.484,
+      "n": 7692
+    }
+  },
+  "delta_macro_f1_lr": 0.2215,
+  "delta_macro_f1_mlp": 0.1807
+}

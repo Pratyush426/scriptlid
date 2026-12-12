@@ -164,15 +164,33 @@ def train_and_eval_probe(
         m_mlp = compute_lid_metrics(y_dv.tolist(), mlp_preds.tolist())
         results["mlp"].append({"seed": seed, **m_mlp})
 
-    # Save first seed + scaler for downstream evaluation
+    # Save last seed + scaler for downstream evaluation
     out_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump({"scaler": scaler, "lr": lr, "mlp": mlp, "mlp_label_encoder": le, "layer": layer}, out_dir / f"a1_layer{layer}.joblib")
     return results
 
 
+def eval_probe(model_joblib: Path, eval_npz: Path) -> dict[str, Any]:
+    """Evaluate a saved A1 probe bundle on an extracted feature archive."""
+    bundle = joblib.load(model_joblib)
+    layer = int(bundle["layer"])
+    ev = np.load(eval_npz)
+    X_ev = bundle["scaler"].transform(ev[f"layer_{layer}"])
+    y_ev = ev["labels"].tolist()
+    lr_preds = bundle["lr"].predict(X_ev).tolist()
+    mlp_preds = bundle["mlp_label_encoder"].inverse_transform(bundle["mlp"].predict(X_ev)).tolist()
+    return {
+        "layer": layer,
+        "eval_npz": str(eval_npz),
+        "n": len(y_ev),
+        "lr": compute_lid_metrics(y_ev, lr_preds),
+        "mlp": compute_lid_metrics(y_ev, mlp_preds),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract XLS-R-300M features and train A1 probe.")
-    parser.add_argument("--mode", choices=["extract", "train"], required=True)
+    parser.add_argument("--mode", choices=["extract", "train", "eval"], required=True)
     parser.add_argument("--aligned-jsonl", type=Path)
     parser.add_argument("--model-id", default="facebook/wav2vec2-xls-r-300m")
     parser.add_argument("--layers", type=int, nargs="+", default=[6, 12, 18, 24])
@@ -181,6 +199,9 @@ def main() -> None:
     parser.add_argument("--max-utts", type=int, default=0)
     parser.add_argument("--train-npz", type=Path)
     parser.add_argument("--dev-npz", type=Path)
+    parser.add_argument("--model-joblib", type=Path)
+    parser.add_argument("--eval-npz", type=Path)
+    parser.add_argument("--out-json", type=Path)
     parser.add_argument("--layer", type=int, default=18)
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
     parser.add_argument("--results-dir", type=Path, default=Path("results/phase3"))
@@ -195,9 +216,15 @@ def main() -> None:
             isolated_words=args.isolated,
             max_utts=args.max_utts,
         )
-    else:
+    elif args.mode == "train":
         res = train_and_eval_probe(args.train_npz, args.dev_npz, args.layer, args.seeds, args.results_dir)
         (args.results_dir / f"a1_dev_layer{args.layer}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        print(json.dumps(res, indent=2))
+    else:
+        res = eval_probe(args.model_joblib, args.eval_npz)
+        if args.out_json:
+            args.out_json.parent.mkdir(parents=True, exist_ok=True)
+            args.out_json.write_text(json.dumps(res, indent=2), encoding="utf-8")
         print(json.dumps(res, indent=2))
 
 

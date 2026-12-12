@@ -43,6 +43,12 @@ def predict_utterance_modes(
     """Predict word labels under natural, full-utterance interventions, and target-word-only interventions."""
     modes = ("natural", "all_dev", "all_lat", "swapped")
     preds: dict[str, list[str]] = {}
+    if not words:
+        for m in modes:
+            preds[f"full_{m}"] = []
+        for m in ("all_dev", "all_lat", "swapped"):
+            preds[f"target_only_{m}"] = []
+        return preds
 
     # Full-utterance interventions
     for m in modes:
@@ -52,13 +58,12 @@ def predict_utterance_modes(
 
     # Target-word-only interventions (keep surrounding context natural)
     for m in ("all_dev", "all_lat", "swapped"):
-        word_preds = []
+        ctx_batch = []
         for i in range(len(words)):
             rw = list(words)
             rw[i] = render_word(words[i], m, en_to_dev)
-            ctx_i = build_word_context_strings(rw, romanise=False)[i : i + 1]
-            word_preds.append(clf.predict(vec.transform(ctx_i))[0])
-        preds[f"target_only_{m}"] = word_preds
+            ctx_batch.append(build_word_context_strings(rw, romanise=False)[i])
+        preds[f"target_only_{m}"] = clf.predict(vec.transform(ctx_batch)).tolist()
 
     return preds
 
