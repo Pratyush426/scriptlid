@@ -1,0 +1,76 @@
+﻿line,devanagari,indicate_en,category,reason
+4,वैल्यूज़,valluz,misspelled English,intended: values
+7,ट्रैफिकिंग,traphicing,misspelled English,intended: trafficking
+9,स्पेक्ट्रम,spectra,form mismatch,"spectrum is singular, spectra is plural"
+13,स्‍ट्रीम,streem,misspelled English,intended: stream
+14,जेनबुक,jenbuk,misspelled English,intended: ZenBook
+17,लॉ,lo,wrong or ambiguous,"word is law; ""lo"" is a different word"
+18,लग्जरी,lagjari,misspelled English,intended: luxury
+20,वॉइस,whis,misspelled English,intended: voice
+23,सीडीसी,cbs,wrong or ambiguous,wrong acronym: word spells CDC
+24,अल्ट्रासाउंड,altrasound,misspelled English,intended: ultrasound
+27,प्लेऑफ़,playf,misspelled English,intended: playoff
+30,यूज,yuj,misspelled English,intended: use
+36,कूल्ड,coold,misspelled English,intended: cooled
+38,स्‍कीम,skim,wrong or ambiguous,word is scheme (skim would be स्किम)
+44,ओलेक्ट्रा,olektra,misspelled English,intended: Olectra
+47,मैनेज,manej,misspelled English,intended: manage
+48,इनोवेशन्स,inovation,misspelled English,intended: innovation(s)
+51,चैकबॉक्स,chackebok,misspelled English,intended: checkbox
+52,पोस्टमार्टम,postmartm,misspelled English,intended: postmortem
+55,समिट,samit,misspelled English,intended: summit
+57,कॉन्सेप्ट,consept,misspelled English,intended: concept
+58,ब्रेस्ट,brest,misspelled English,intended: breast
+61,क्रिटिक,chritic,misspelled English,intended: critic
+67,हेल्थकेयर,helthcare,misspelled English,intended: healthcare
+72,डॉक्यूमेंट्री,documentry,misspelled English,intended: documentary
+82,आदर,adar,wrong or ambiguous,"Hindi word for respect, not an English match"
+83,ई-कॉमर्स,evecomers,misspelled English,intended: e-commerce
+87,एपेक्स,apect,misspelled English,intended: apex
+88,हीरोज,heeroj,misspelled English,intended: heroes
+90,हैंडसम,handsam,misspelled English,intended: handsome
+91,डॉक,dok,misspelled English,intended: dock/doc
+93,रेट-लिस्ट,ratebalists,misspelled English,intended: rate-list
+95,कांप्लेक्स,conplex,misspelled English,intended: complex
+98,रिवीजन,rivijan,misspelled English,intended: revision
+102,ओरिजिनल,orizinal,misspelled English,intended: original
+104,स्मॉल,smoll,misspelled English,intended: small
+106,पीएफआई,pfis,form mismatch,"word is PFI, English is plural"
+109,आपरेटर,operators,form mismatch,"word is singular, English is plural"
+115,कॉपी,kopi,misspelled English,intended: copy
+119,सर्जन,sarjan,misspelled English,intended: surgeon
+120,कोरियोग्राफर,coreographer,misspelled English,intended: choreographer
+122,बुल,bul,misspelled English,intended: bull
+123,एनजीओ,njo,misspelled English,intended: NGO
+124,इंजॉय,injoy,misspelled English,intended: enjoy
+125,ऐक्टिव,ective,misspelled English,intended: active
+128,ब्यूरो(एनसीबी,beuriceaby,misspelled English,intended: bureau(NCB
+129,फोकस्ड,focasd,misspelled English,intended: focused
+133,सिलेक्शन,silection,misspelled English,intended: selection
+134,रीजनल,regenal,misspelled English,intended: regional
+135,ऑफिशियल,afishiul,misspelled English,intended: official
+138,पीएफआइ,pfis,form mismatch,"word is PFI, English is plural"
+140,कपल्स,cuples,misspelled English,intended: couples
+142,फुटवियर,footwere,misspelled English,intended: footwear
+149,इंटरेस्ट,interacet,misspelled English,intended: interest
+150,बाउंड्री,bound,form mismatch,"word is boundary, not bound"
+151,डिस्कवरी,discowory,misspelled English,intended: discovery
+155,इरेज़र,irazer,misspelled English,intended: eraser
+158,वैरिएंट,varient,misspelled English,intended: variant
+161,ईयर,ear,wrong or ambiguous,ambiguous: ईयर is usually year
+162,लेप्रोसी,leprosi,misspelled English,intended: leprosy
+168,लि,li,wrong or ambiguous,"ambiguous fragment, likely abbreviation of limited"
+171,मेगापिक्सल,megapics,form mismatch,word is megapixel
+175,एंटी-लॉक,antiholock,misspelled English,intended: anti-lock
+176,क्लिक,clicked,form mismatch,"word is click, not clicked"
+180,ब्लास्ट,blaster,form mismatch,"word is blast, not blaster"
+184,वेल्यू,velue,misspelled English,intended: value
+185,इनोवेशन,inovation,misspelled English,intended: innovation(s)
+186,डेस,dase,misspelled English,intended: days
+188,डाउनलोड,downloaded,form mismatch,"word is download, not downloaded"
+191,सोसायटी,societies,form mismatch,"word is singular, English is plural"
+192,नारकोटिक्‍स,norcotics,misspelled English,intended: narcotics
+195,ब्रदर,bradar,misspelled English,intended: brother
+197,वाइड,vaid,misspelled English,intended: wide
+198,लॉन्चिंग,lonching,misspelled English,intended: launching
+201,ड्राइवर,drivers,form mismatch,"word is singular, English is plural"

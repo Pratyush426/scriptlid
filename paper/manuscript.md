@@ -45,7 +45,7 @@ From raw `MUCS` train (`52,825` utterances, `89.55 h`) and `MUCS` blind (`4,026`
 - **Core Blind:** `4,026` utterances (`6.2353 h`, `5` unseen speakers, `35` lectures).
 
 ### 3.2 Lexicon Correction & `COMI-LINGUA` Deduplication
-A pre-fix `500`-word stratified audit (`Gate G1`) yielded `0.8825` script-vs-gold agreement (`15` `OTHER` excluded), failing `>= 0.97` solely because `55` `EN_in_Devanagari` tokens had `0.0` script agreement. We built `en_in_dev_lexicon.json` (`2,882` entries: `2,651` from `COMI-LINGUA` human majority-vote annotations + `231` from `IndicATE`), correcting `7,331` tokens in `core_train` and `169` in `core_dev`. `COMI-LINGUA` (`LID`) was deduplicated against MUCS test/blind, retaining `26,239` train and `4,996` test utterances (`97,908` binary `HI`/`EN` test tokens, including `6,021` `EN_in_Devanagari` and `10,713` `HI_in_Latin`).
+A pre-fix `500`-word stratified audit (`Gate G1`) yielded `0.8825` script-vs-gold agreement (`15` `OTHER` excluded), failing `>= 0.97` solely because `55` `EN_in_Devanagari` tokens had `0.0` script agreement. We built `en_in_dev_lexicon.json` (`2,882` entries: `2,651` from `COMI-LINGUA` human majority-vote annotations + `231` from `IndicATE`), correcting `7,331` tokens in `core_train` and `169` in `core_dev`. A `200`-entry manual audit (`lexicon_audit_200.csv` / `lexicon_audit_zero_reasons.csv`) showed `125/200` (`62.5%`) exact `indicate_en` gloss matches, `58` noisy/misspelled English transliterations, `11` inflectional form mismatches, and only `6/200` (`3.0%`) wrong or ambiguous `EN` assignments (`194/200 = 97.0%` `EN` label validity). `COMI-LINGUA` (`LID`) was deduplicated against MUCS test/blind, retaining `26,239` train and `4,996` test utterances (`97,908` binary `HI`/`EN` test tokens, including `6,021` `EN_in_Devanagari` and `10,713` `HI_in_Latin`).
 
 ---
 
@@ -102,7 +102,7 @@ Both pre-registered clean hypotheses are confirmed ($p_{\text{Holm}} = 0.0$): `T
 ## 6. Limitations & Disclosure
 
 1. **Clean Audio Only:** Acoustic channel/noise degradations (MUSAN) were deferred to future work; `A1` is evaluated on clean MUCS audio.
-2. **Unfilled Human Sub-Audits & Single-Cluster Training:** Sampled `100`-word alignment (`boundary_audit_100.csv`) and `200`-word lexicon (`lexicon_audit_200.csv`) human scoring sheets remain unfilled and are not claimed as passed. `core_train` is a single conservative ECAPA cluster (`spk_0005`), though `A1` generalises to `5` unseen blind speakers.
+2. **Unfilled Alignment Sub-Audit & Single-Cluster Training:** The sampled `100`-word forced-alignment sheet (`boundary_audit_100.csv`) remains unfilled (`Gate G2` is not claimed), though alignment quality is supported indirectly by `A1`'s `0.9171` blind Macro-F1. `core_train` is a single conservative ECAPA cluster (`spk_0005`), though `A1` generalises to `5` unseen blind speakers.
 3. **AI Assistance Disclosure:** An AI coding assistant (Antigravity / Gemini) assisted with pipeline implementation, debugging, and manuscript drafting under full author verification (`AI_DISCLOSURE.md`).
 
 ---
