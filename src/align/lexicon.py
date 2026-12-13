@@ -26,16 +26,37 @@ def romanise_itran_clean(word: str) -> str:
     return _LATIN_CLEAN_RE.sub("", rom)
 
 
+_HINGLISH_SUBS = {
+    "jJ": "gy",
+    "z2": "z",
+    "ch": "chh",
+    "c": "ch",
+    "S": "sh",
+    "z": "sh",
+    "M": "n",
+    "H": "h",
+    "R": "ri",
+    "G": "ng",
+    "J": "ny",
+}
+_HINGLISH_RE = re.compile("|".join(sorted(_HINGLISH_SUBS, key=len, reverse=True)))
+
+
 def romanise_hinglish(word: str) -> str:
-    """Human-style Hinglish romanisation via Harvard-Kyoto with final schwa deletion & nasal n."""
-    hk = sans_transliterate(word, sanscript.DEVANAGARI, sanscript.HK)
+    """Human-style Hinglish romanisation via Harvard-Kyoto with final schwa deletion & single-pass mapping."""
+    norm = (
+        word.replace("\u0911", "\u0913")  # ऑ -> ओ
+        .replace("\u0949", "\u094b")      # ॉ -> ो
+        .replace("\u090d", "\u090f")      # ऍ -> ए
+        .replace("\u0945", "\u0947")      # ॅ -> े
+    )
+    hk = sans_transliterate(norm, sanscript.DEVANAGARI, sanscript.HK)
     # Strip implicit word-final short schwa 'a' (explicit 'aa'/'ा' is uppercase 'A' in HK)
     if len(hk) > 2 and hk.endswith("a") and hk[-2] not in "aAiIuUeEoOMH":
         hk = hk[:-1]
     elif len(hk) > 3 and hk.endswith("aM") and hk[-3] not in "aAiIuUeEoOMH":
         hk = hk[:-2] + "n"
-    hk = hk.replace("ch", "chh").replace("c", "ch").replace("S", "sh").replace("z", "sh")
-    hk = hk.replace("M", "n").replace("H", "h").replace("R", "ri")
+    hk = _HINGLISH_RE.sub(lambda m: _HINGLISH_SUBS[m.group(0)], hk)
     return _LATIN_CLEAN_RE.sub("", hk.lower())
 
 

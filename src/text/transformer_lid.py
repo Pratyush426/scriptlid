@@ -287,6 +287,53 @@ def eval_on_comi_test(
     }
 
 
+def _aggregate_seed_dicts(runs: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Recursively compute mean and sample-std across a list of nested metric dicts."""
+    if not runs:
+        return {}, {}
+    first = runs[0]
+    if isinstance(first, dict):
+        means, stds = {}, {}
+        for k in first:
+            m, s = _aggregate_seed_dicts([r[k] for r in runs])
+            means[k] = m
+            stds[k] = s
+        return means, stds
+    if isinstance(first, (int, float)) and not isinstance(first, bool):
+        vals = [float(r) for r in runs]
+        mean = sum(vals) / len(vals)
+        var = sum((v - mean) ** 2 for v in vals) / max(1, len(vals) - 1) if len(vals) > 1 else 0.0
+        return round(mean, 4), round(var ** 0.5, 4)
+    return first, 0.0
+
+
+def _run_one_seed(
+    model_id: str,
+    train_samples: list[tuple[list[str], list[str]]],
+    epochs: int,
+    seed: int,
+    blind_rows: list[dict[str, Any]],
+    dev_rows: list[dict[str, Any]],
+    en_to_dev: dict[str, str],
+    te_comi: list[tuple[list[str], list[str]]],
+    whisper_dev_jsonl: Path,
+    whisper_blind_jsonl: Path,
+) -> dict[str, Any]:
+    tok, mod = train_model(model_id, train_samples, epochs=epochs, seed=seed)
+    res: dict[str, Any] = {
+        "mucs_blind": eval_on_mucs_blind(blind_rows, en_to_dev, tok, mod),
+        "comi_lingua_test": eval_on_comi_test(te_comi, tok, mod),
+    }
+    if whisper_dev_jsonl.exists():
+        res["whisper_dev"] = eval_on_whisper(whisper_dev_jsonl, dev_rows, tok, mod)
+    if whisper_blind_jsonl.exists():
+        res["whisper_blind"] = eval_on_whisper(whisper_blind_jsonl, blind_rows, tok, mod)
+    del mod
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return res
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train & evaluate XLM-R/MuRIL on natural vs script-randomised LID.")
     parser.add_argument("--model-id", default="xlm-roberta-base")
@@ -294,6 +341,8 @@ def main() -> None:
     parser.add_argument("--mucs-labeled", type=Path, default=Path("data/manifests/mucs_core_labeled.jsonl"))
     parser.add_argument("--lexicon", type=Path, default=Path("results/phase2/en_in_dev_lexicon.json"))
     parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
+    parser.add_argument("--whisper-dev-jsonl", type=Path, default=Path("cache/whisper_dev_auto_clean.jsonl"))
     parser.add_argument("--whisper-blind-jsonl", type=Path, default=Path("cache/whisper_blind_auto_clean.jsonl"))
     parser.add_argument("--out-json", type=Path, default=Path("results/phase5/xlmr_blind_summary.json"))
     args = parser.parse_args()
@@ -301,35 +350,47 @@ def main() -> None:
     ensure_comi_lingua_clean(args.comi_lingua, args.mucs_labeled)
     en_to_dev = build_en_to_dev_map(args.lexicon)
     tr_nat = load_comi_samples(args.comi_lingua, "train", en_to_dev, randomise=False)
-    tr_rnd = load_comi_samples(args.comi_lingua, "train", en_to_dev, randomise=True)
     te_comi = load_comi_samples(args.comi_lingua, "test", en_to_dev, randomise=False)
-    blind_rows = [
-        r for r in (json.loads(l) for l in args.mucs_labeled.open("r", encoding="utf-8") if l.strip())
-        if r["core_split"] == "blind"
-    ]
+    all_mucs = [json.loads(l) for l in args.mucs_labeled.open("r", encoding="utf-8") if l.strip()]
+    dev_rows = [r for r in all_mucs if r["core_split"] == "dev"]
+    blind_rows = [r for r in all_mucs if r["core_split"] == "blind"]
 
-    tok_n, mod_n = train_model(args.model_id, tr_nat, epochs=args.epochs)
-    res_n = {
-        "mucs_blind": eval_on_mucs_blind(blind_rows, en_to_dev, tok_n, mod_n),
-        "comi_lingua_test": eval_on_comi_test(te_comi, tok_n, mod_n),
+    nat_runs, rnd_runs = [], []
+    for s in args.seeds:
+        print(f"=== Natural XLM-R seed={s} ===")
+        nat_runs.append(
+            _run_one_seed(
+                args.model_id, tr_nat, args.epochs, s,
+                blind_rows, dev_rows, en_to_dev, te_comi,
+                args.whisper_dev_jsonl, args.whisper_blind_jsonl,
+            )
+        )
+        print(f"=== Script-Randomised XLM-R seed={s} ===")
+        tr_rnd = load_comi_samples(args.comi_lingua, "train", en_to_dev, randomise=True, seed=s)
+        rnd_runs.append(
+            _run_one_seed(
+                args.model_id, tr_rnd, args.epochs, s,
+                blind_rows, dev_rows, en_to_dev, te_comi,
+                args.whisper_dev_jsonl, args.whisper_blind_jsonl,
+            )
+        )
+
+    nat_mean, nat_std = _aggregate_seed_dicts(nat_runs)
+    rnd_mean, rnd_std = _aggregate_seed_dicts(rnd_runs)
+    report = {
+        "model_id": args.model_id,
+        "epochs": args.epochs,
+        "seeds": args.seeds,
+        "natural_trained": nat_mean,
+        "natural_trained_std": nat_std,
+        "natural_trained_by_seed": nat_runs,
+        "script_randomised": rnd_mean,
+        "script_randomised_std": rnd_std,
+        "script_randomised_by_seed": rnd_runs,
     }
-    if args.whisper_blind_jsonl.exists():
-        res_n["whisper_blind"] = eval_on_whisper(args.whisper_blind_jsonl, blind_rows, tok_n, mod_n)
-    del mod_n
-    torch.cuda.empty_cache()
-
-    tok_r, mod_r = train_model(args.model_id, tr_rnd, epochs=args.epochs)
-    res_r = {
-        "mucs_blind": eval_on_mucs_blind(blind_rows, en_to_dev, tok_r, mod_r),
-        "comi_lingua_test": eval_on_comi_test(te_comi, tok_r, mod_r),
-    }
-    if args.whisper_blind_jsonl.exists():
-        res_r["whisper_blind"] = eval_on_whisper(args.whisper_blind_jsonl, blind_rows, tok_r, mod_r)
-
-    report = {"model_id": args.model_id, "epochs": args.epochs, "natural_trained": res_n, "script_randomised": res_r}
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(json.dumps(report, indent=2))
+    print(json.dumps({"model_id": args.model_id, "seeds": args.seeds, "out": str(args.out_json)}, indent=2))
 
 
 if __name__ == "__main__":

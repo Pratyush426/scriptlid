@@ -12,10 +12,11 @@ gates_dev:
   g3_acoustic_probe:
     model_id: "facebook/wav2vec2-xls-r-300m"
     selected_layer: 18
+    note: "Layer 12 achieved slightly higher dev mean (0.8773 MLP / 0.8693 LR); Layer 18 retained as exploratory."
     selected_head: "mlp"
     seeds: [42, 43, 44]
-    dev_mlp_macro_f1_by_seed: [0.8876, 0.8809, 0.8845]
-    dev_lr_macro_f1: 0.8680
+    dev_mlp_macro_f1_by_seed: [0.8779, 0.8664, 0.8769]
+    dev_lr_macro_f1: 0.8678
     pass_ge_0.80: true
   g4_text_romanised:
     dev_t1_romanised_macro_f1: 0.9855

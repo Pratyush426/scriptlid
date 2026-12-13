@@ -16,13 +16,18 @@ from src.text.baselines import build_word_context_strings, train_t1
 
 
 def build_en_to_dev_map(lexicon_path: Path) -> dict[str, str]:
-    """Invert EN_in_Devanagari lexicon (English word -> Devanagari spelling)."""
+    """Invert EN_in_Devanagari lexicon (English word -> Devanagari spelling), preferring human spellings."""
     lex = json.loads(lexicon_path.read_text(encoding="utf-8"))
     out: dict[str, str] = {}
+    out_src: dict[str, str] = {}
     for dev_w, info in lex.items():
         en_w = info.get("indicate_en", "").strip().lower()
-        if en_w and en_w not in out:
+        src = info.get("source", "")
+        if not en_w:
+            continue
+        if en_w not in out or (out_src[en_w] != "comi_lingua_human" and src == "comi_lingua_human"):
             out[en_w] = dev_w
+            out_src[en_w] = src
     return out
 
 
