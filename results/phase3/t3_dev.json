@@ -1,23 +1,23 @@
 {
   "t3_natural": {
-    "macro_f1": 0.9938,
-    "balanced_acc": 0.9949,
-    "recall_hi": 0.9942,
+    "macro_f1": 0.9932,
+    "balanced_acc": 0.9945,
+    "recall_hi": 0.9935,
     "recall_en": 0.9955,
     "n": 7804
   },
   "t3_all_latin_romanised": {
-    "macro_f1": 0.9844,
-    "balanced_acc": 0.9874,
-    "recall_hi": 0.9847,
-    "recall_en": 0.9902,
+    "macro_f1": 0.9861,
+    "balanced_acc": 0.9889,
+    "recall_hi": 0.9863,
+    "recall_en": 0.9915,
     "n": 7804
   },
   "t3_sdr_nat_vs_all_latin": {
-    "sdr": 0.0123,
-    "sdr_en_to_dev": 0.0069,
-    "sdr_hi_to_lat": 0.0148,
-    "script_gap": 0.0094,
+    "sdr": 0.0105,
+    "sdr_en_to_dev": 0.0065,
+    "sdr_hi_to_lat": 0.0123,
+    "script_gap": 0.0071,
     "n": 7804
   }
 }

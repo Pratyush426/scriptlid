@@ -12,8 +12,9 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForTokenClassification, AutoTokenizer
 
+from src.align.lexicon import romanise_itran_clean
 from src.align.normalise import word_script
-from src.eval.metrics import compute_lid_metrics, compute_sdr
+from src.eval.metrics import compute_lid_metrics, compute_sdr, levenshtein_align_words
 from src.text.script_intervention import render_word
 from src.text.script_randomised import build_en_to_dev_map, script_randomise_tokens
 
@@ -201,26 +202,65 @@ def eval_on_mucs_blind(
     model: Any,
 ) -> dict[str, Any]:
     y_true: list[str] = []
-    nat_w, lat_w, swp_w = [], [], []
+    nat_w, lat_hg_w, lat_it_w, swp_hg_w = [], [], [], []
     for r in rows:
         if not r["words"]:
             continue
         y_true.extend(r["word_labels"])
         nat_w.append(r["words"])
-        lat_w.append([render_word(w, "all_lat", en_to_dev) for w in r["words"]])
-        swp_w.append([render_word(w, "swapped", en_to_dev) for w in r["words"]])
+        lat_hg_w.append([render_word(w, "all_lat", en_to_dev, romaniser="hinglish") for w in r["words"]])
+        lat_it_w.append([render_word(w, "all_lat", en_to_dev, romaniser="itrans") for w in r["words"]])
+        swp_hg_w.append([render_word(w, "swapped", en_to_dev, romaniser="hinglish") for w in r["words"]])
 
     p_nat = [p for row in predict_words_list(nat_w, tokenizer, model) for p in row]
-    p_lat = [p for row in predict_words_list(lat_w, tokenizer, model) for p in row]
-    p_swp = [p for row in predict_words_list(swp_w, tokenizer, model) for p in row]
+    p_lat_hg = [p for row in predict_words_list(lat_hg_w, tokenizer, model) for p in row]
+    p_lat_it = [p for row in predict_words_list(lat_it_w, tokenizer, model) for p in row]
+    p_swp_hg = [p for row in predict_words_list(swp_hg_w, tokenizer, model) for p in row]
 
     return {
         "natural": compute_lid_metrics(y_true, p_nat),
-        "all_latin": compute_lid_metrics(y_true, p_lat),
-        "swapped": compute_lid_metrics(y_true, p_swp),
-        "sdr_nat_vs_all_latin": compute_sdr(y_true, p_nat, p_lat),
-        "sdr_nat_vs_swapped": compute_sdr(y_true, p_nat, p_swp),
+        "all_latin_hinglish": compute_lid_metrics(y_true, p_lat_hg),
+        "all_latin_itrans": compute_lid_metrics(y_true, p_lat_it),
+        "swapped_hinglish": compute_lid_metrics(y_true, p_swp_hg),
+        "sdr_nat_vs_all_latin_hinglish": compute_sdr(y_true, p_nat, p_lat_hg),
+        "sdr_nat_vs_all_latin_itrans": compute_sdr(y_true, p_nat, p_lat_it),
+        "sdr_nat_vs_swapped_hinglish": compute_sdr(y_true, p_nat, p_swp_hg),
     }
+
+
+def eval_on_whisper(
+    whisper_jsonl: Path,
+    blind_rows: list[dict[str, Any]],
+    tokenizer: Any,
+    model: Any,
+) -> dict[str, Any]:
+    ref_map = {r["utt_id"]: r for r in blind_rows}
+    hyps, refs = [], []
+    for line in whisper_jsonl.open("r", encoding="utf-8"):
+        if not line.strip():
+            continue
+        h = json.loads(line)
+        ref = ref_map.get(h["utt_id"])
+        if not ref:
+            continue
+        hw = h.get("hyp_words") or [w for w in h.get("hyp_text", "").strip().split() if w]
+        if not hw:
+            continue
+        hyps.append((hw, h.get("hyp_rom") or [romanise_itran_clean(w) or w.lower() for w in hw]))
+        refs.append(ref)
+
+    preds_list = predict_words_list([hw for hw, _ in hyps], tokenizer, model)
+    matched_gold, matched_pred = [], []
+    for (hw, h_rom), ref, preds in zip(hyps, refs, preds_list):
+        r_rom = [romanise_itran_clean(w) or w.lower() for w in ref["words"]]
+        gold = ref["word_labels"]
+        for r_idx, h_idx in levenshtein_align_words(r_rom, h_rom):
+            if r_idx is None or h_idx is None:
+                continue
+            if gold[r_idx] in ("HI", "EN"):
+                matched_gold.append(gold[r_idx])
+                matched_pred.append(preds[h_idx])
+    return compute_lid_metrics(matched_gold, matched_pred)
 
 
 def eval_on_comi_test(
@@ -254,6 +294,7 @@ def main() -> None:
     parser.add_argument("--mucs-labeled", type=Path, default=Path("data/manifests/mucs_core_labeled.jsonl"))
     parser.add_argument("--lexicon", type=Path, default=Path("results/phase2/en_in_dev_lexicon.json"))
     parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--whisper-blind-jsonl", type=Path, default=Path("cache/whisper_blind_auto_clean.jsonl"))
     parser.add_argument("--out-json", type=Path, default=Path("results/phase5/xlmr_blind_summary.json"))
     args = parser.parse_args()
 
@@ -272,6 +313,8 @@ def main() -> None:
         "mucs_blind": eval_on_mucs_blind(blind_rows, en_to_dev, tok_n, mod_n),
         "comi_lingua_test": eval_on_comi_test(te_comi, tok_n, mod_n),
     }
+    if args.whisper_blind_jsonl.exists():
+        res_n["whisper_blind"] = eval_on_whisper(args.whisper_blind_jsonl, blind_rows, tok_n, mod_n)
     del mod_n
     torch.cuda.empty_cache()
 
@@ -280,6 +323,8 @@ def main() -> None:
         "mucs_blind": eval_on_mucs_blind(blind_rows, en_to_dev, tok_r, mod_r),
         "comi_lingua_test": eval_on_comi_test(te_comi, tok_r, mod_r),
     }
+    if args.whisper_blind_jsonl.exists():
+        res_r["whisper_blind"] = eval_on_whisper(args.whisper_blind_jsonl, blind_rows, tok_r, mod_r)
 
     report = {"model_id": args.model_id, "epochs": args.epochs, "natural_trained": res_n, "script_randomised": res_r}
     args.out_json.parent.mkdir(parents=True, exist_ok=True)

@@ -3,8 +3,8 @@
     "whisper_jsonl": "cache\\whisper_dev_auto_clean.jsonl",
     "num_utts": 612,
     "asr_script_policy": {
-      "en_in_dev_rate": 0.753,
-      "hi_in_lat_rate": 0.0092,
+      "en_in_dev_rate": 0.7517,
+      "hi_in_lat_rate": 0.0087,
       "deletion_rate": 0.0861,
       "en_matched": 2215,
       "hi_matched": 4917
@@ -12,24 +12,24 @@
     "matched_lid": {
       "n_matched": 7132,
       "t0": {
-        "macro_f1": 0.5858,
-        "balanced_acc": 0.5884,
-        "recall_hi": 0.9298,
-        "recall_en": 0.247,
+        "macro_f1": 0.5871,
+        "balanced_acc": 0.5894,
+        "recall_hi": 0.9304,
+        "recall_en": 0.2483,
         "n": 7132
       },
       "t1": {
-        "macro_f1": 0.8174,
-        "balanced_acc": 0.7905,
-        "recall_hi": 0.9742,
-        "recall_en": 0.6068,
+        "macro_f1": 0.816,
+        "balanced_acc": 0.7892,
+        "recall_hi": 0.9734,
+        "recall_en": 0.605,
         "n": 7132
       },
       "t3": {
-        "macro_f1": 0.8059,
-        "balanced_acc": 0.794,
-        "recall_hi": 0.9176,
-        "recall_en": 0.6704,
+        "macro_f1": 0.8055,
+        "balanced_acc": 0.7927,
+        "recall_hi": 0.9205,
+        "recall_en": 0.665,
         "n": 7132
       }
     }
@@ -61,10 +61,10 @@
         "n": 43006
       },
       "t3": {
-        "macro_f1": 0.8416,
-        "balanced_acc": 0.827,
-        "recall_hi": 0.9432,
-        "recall_en": 0.7108,
+        "macro_f1": 0.8396,
+        "balanced_acc": 0.8252,
+        "recall_hi": 0.9414,
+        "recall_en": 0.7091,
         "n": 43006
       }
     }

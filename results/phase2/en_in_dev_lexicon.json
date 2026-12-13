@@ -146,6 +146,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "बोर्ड": {
+    "devanagari": "बोर्ड",
+    "indicate_en": "bord",
+    "itrans_rom": "borda",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "सीबीआई": {
     "devanagari": "सीबीआई",
     "indicate_en": "cbi",
@@ -206,13 +213,6 @@
     "devanagari": "लिस्ट",
     "indicate_en": "list",
     "itrans_rom": "lista",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एफआईआर": {
-    "devanagari": "एफआईआर",
-    "indicate_en": "fir",
-    "itrans_rom": "ephaaiara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -290,6 +290,13 @@
     "devanagari": "द",
     "indicate_en": "dad",
     "itrans_rom": "da",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
+  "स्टेडियम": {
+    "devanagari": "स्टेडियम",
+    "indicate_en": "stadium",
+    "itrans_rom": "stediyama",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -657,13 +664,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पर्ल": {
-    "devanagari": "पर्ल",
-    "indicate_en": "parl",
-    "itrans_rom": "parla",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वेरिएबल": {
     "devanagari": "वेरिएबल",
     "indicate_en": "veriable",
@@ -762,13 +762,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इंटर्नल": {
-    "devanagari": "इंटर्नल",
-    "indicate_en": "internal",
-    "itrans_rom": "imtarnala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "फीचर्स": {
     "devanagari": "फीचर्स",
     "indicate_en": "feachers",
@@ -811,13 +804,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "टैक्‍स": {
-    "devanagari": "टैक्‍स",
-    "indicate_en": "tax",
-    "itrans_rom": "taiksa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रजिस्ट्रेशन": {
     "devanagari": "रजिस्ट्रेशन",
     "indicate_en": "registration",
@@ -836,13 +822,6 @@
     "devanagari": "टॉप",
     "indicate_en": "top",
     "itrans_rom": "tapa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "क्लास": {
-    "devanagari": "क्लास",
-    "indicate_en": "classes",
-    "itrans_rom": "klasa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -934,13 +913,6 @@
     "devanagari": "जज",
     "indicate_en": "jaj",
     "itrans_rom": "jaja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "हेयर": {
-    "devanagari": "हेयर",
-    "indicate_en": "heyar",
-    "itrans_rom": "heyara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -1252,13 +1224,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "जनरेटर": {
-    "devanagari": "जनरेटर",
-    "indicate_en": "janaretar",
-    "itrans_rom": "janaretara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "नोटिस": {
     "devanagari": "नोटिस",
     "indicate_en": "notice",
@@ -1434,13 +1399,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "लिव": {
-    "devanagari": "लिव",
-    "indicate_en": "liv",
-    "itrans_rom": "liva",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रिलेशनशिप": {
     "devanagari": "रिलेशनशिप",
     "indicate_en": "relationaship",
@@ -1452,13 +1410,6 @@
     "devanagari": "एटीएम",
     "indicate_en": "atm",
     "itrans_rom": "etiema",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रेन": {
-    "devanagari": "ट्रेन",
-    "indicate_en": "train",
-    "itrans_rom": "trena",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -2029,6 +1980,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "टेंट": {
+    "devanagari": "टेंट",
+    "indicate_en": "tent",
+    "itrans_rom": "temta",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "यूज़र": {
     "devanagari": "यूज़र",
     "indicate_en": "user",
@@ -2152,13 +2110,6 @@
     "devanagari": "हेल्थ",
     "indicate_en": "helth",
     "itrans_rom": "heltha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कंट्रीब्यूशन": {
-    "devanagari": "कंट्रीब्यूशन",
-    "indicate_en": "contribution",
-    "itrans_rom": "kamtribyushana",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -2792,13 +2743,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कमांडर": {
-    "devanagari": "कमांडर",
-    "indicate_en": "commander",
-    "itrans_rom": "kamamdara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "होस्ट": {
     "devanagari": "होस्ट",
     "indicate_en": "host",
@@ -2817,13 +2761,6 @@
     "devanagari": "मार्शल",
     "indicate_en": "marshal",
     "itrans_rom": "marshala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एसीबी": {
-    "devanagari": "एसीबी",
-    "indicate_en": "acb",
-    "itrans_rom": "esibi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -3044,13 +2981,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "लिबरेशन": {
-    "devanagari": "लिबरेशन",
-    "indicate_en": "liberation",
-    "itrans_rom": "libareshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "मर्डर": {
     "devanagari": "मर्डर",
     "indicate_en": "murder",
@@ -3184,13 +3114,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "लैस": {
-    "devanagari": "लैस",
-    "indicate_en": "lais",
-    "itrans_rom": "laisa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कनेक्टिविटी": {
     "devanagari": "कनेक्टिविटी",
     "indicate_en": "connectivity",
@@ -3272,13 +3195,6 @@
     "devanagari": "फर्म",
     "indicate_en": "ferm",
     "itrans_rom": "pharma",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एक्सप्रेशन": {
-    "devanagari": "एक्सप्रेशन",
-    "indicate_en": "expression",
-    "itrans_rom": "eksapreshana",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -3583,13 +3499,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "साइड": {
-    "devanagari": "साइड",
-    "indicate_en": "side",
-    "itrans_rom": "saida",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वाइस": {
     "devanagari": "वाइस",
     "indicate_en": "vais",
@@ -3678,13 +3587,6 @@
     "devanagari": "डाउनलोड",
     "indicate_en": "downloaded",
     "itrans_rom": "daunaloda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आइसोलेट": {
-    "devanagari": "आइसोलेट",
-    "indicate_en": "isolate",
-    "itrans_rom": "aisoleta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -3947,24 +3849,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "किंग": {
-    "devanagari": "किंग",
-    "indicate_en": "king",
-    "itrans_rom": "kimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कार्पोरेशन": {
     "devanagari": "कार्पोरेशन",
     "indicate_en": "corporation",
     "itrans_rom": "karporeshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पोस्टपेड": {
-    "devanagari": "पोस्टपेड",
-    "indicate_en": "postpaid",
-    "itrans_rom": "postapeda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -4105,13 +3993,6 @@
     "devanagari": "मार्जिन",
     "indicate_en": "marzin",
     "itrans_rom": "marjina",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एसटीएफ": {
-    "devanagari": "एसटीएफ",
-    "indicate_en": "stf",
-    "itrans_rom": "esatiepha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -4332,13 +4213,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पॉपअप": {
-    "devanagari": "पॉपअप",
-    "indicate_en": "poppa",
-    "itrans_rom": "papaapa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "करियर": {
     "devanagari": "करियर",
     "indicate_en": "kariyar",
@@ -4486,17 +4360,17 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "इंजीनियर": {
+    "devanagari": "इंजीनियर",
+    "indicate_en": "engineeyar",
+    "itrans_rom": "imjiniyara",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "ट्रेनी": {
     "devanagari": "ट्रेनी",
     "indicate_en": "traini",
     "itrans_rom": "treni",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एनपीसीआई": {
-    "devanagari": "एनपीसीआई",
-    "indicate_en": "npci",
-    "itrans_rom": "enapisiai",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -4976,13 +4850,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "विंडोज": {
-    "devanagari": "विंडोज",
-    "indicate_en": "window",
-    "itrans_rom": "vimdoja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "क्रिप्टोकरेंसी": {
     "devanagari": "क्रिप्टोकरेंसी",
     "indicate_en": "kriptocysche",
@@ -5130,6 +4997,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "टी": {
+    "devanagari": "टी",
+    "indicate_en": "t",
+    "itrans_rom": "ti",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "ग्रैंड": {
     "devanagari": "ग्रैंड",
     "indicate_en": "grand",
@@ -5207,13 +5081,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "अंडरग्रेजुएट": {
-    "devanagari": "अंडरग्रेजुएट",
-    "indicate_en": "undergraduate",
-    "itrans_rom": "amdaragrejueta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "हॉस्पिटैलिटी": {
     "devanagari": "हॉस्पिटैलिटी",
     "indicate_en": "hospitality",
@@ -5284,13 +5151,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मोटर": {
-    "devanagari": "मोटर",
-    "indicate_en": "motor",
-    "itrans_rom": "motara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सीएससी": {
     "devanagari": "सीएससी",
     "indicate_en": "cscs",
@@ -5309,13 +5169,6 @@
     "devanagari": "लावा",
     "indicate_en": "lava",
     "itrans_rom": "lava",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्‍मार्टफोन": {
-    "devanagari": "स्‍मार्टफोन",
-    "indicate_en": "smartphone",
-    "itrans_rom": "smartaphona",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -5344,13 +5197,6 @@
     "devanagari": "स्पीकर",
     "indicate_en": "speaker",
     "itrans_rom": "spikara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फिल्ड": {
-    "devanagari": "फिल्ड",
-    "indicate_en": "field",
-    "itrans_rom": "philda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -5613,10 +5459,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सीएस": {
-    "devanagari": "सीएस",
-    "indicate_en": "cs",
-    "itrans_rom": "siesa",
+  "सीए": {
+    "devanagari": "सीए",
+    "indicate_en": "sea",
+    "itrans_rom": "sie",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -5655,13 +5501,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्पीकर्स": {
-    "devanagari": "स्पीकर्स",
-    "indicate_en": "speakers",
-    "itrans_rom": "spikarsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "ऑडियो": {
     "devanagari": "ऑडियो",
     "indicate_en": "audio",
@@ -5680,6 +5519,13 @@
     "devanagari": "मिनिस्ट्री",
     "indicate_en": "ministry",
     "itrans_rom": "ministri",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
+  "वन": {
+    "devanagari": "वन",
+    "indicate_en": "van",
+    "itrans_rom": "vana",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -5809,13 +5655,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कोल": {
-    "devanagari": "कोल",
-    "indicate_en": "kol",
-    "itrans_rom": "kola",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सेक्टर-31": {
     "devanagari": "सेक्टर-31",
     "indicate_en": "",
@@ -5886,13 +5725,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पार्किंग": {
-    "devanagari": "पार्किंग",
-    "indicate_en": "parking",
-    "itrans_rom": "parkimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्टार्ट": {
     "devanagari": "स्टार्ट",
     "indicate_en": "start",
@@ -5918,13 +5750,6 @@
     "devanagari": "ट्रिपल",
     "indicate_en": "trippel",
     "itrans_rom": "tripala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आईटी": {
-    "devanagari": "आईटी",
-    "indicate_en": "it",
-    "itrans_rom": "aiti",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -6107,6 +5932,13 @@
     "devanagari": "एस्टेट",
     "indicate_en": "astate",
     "itrans_rom": "esteta",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
+  "टेलीफोन": {
+    "devanagari": "टेलीफोन",
+    "indicate_en": "telephone",
+    "itrans_rom": "teliphona",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -6306,13 +6138,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डेयरी": {
-    "devanagari": "डेयरी",
-    "indicate_en": "deyri",
-    "itrans_rom": "deyari",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एएसआई": {
     "devanagari": "एएसआई",
     "indicate_en": "asi",
@@ -6338,13 +6163,6 @@
     "devanagari": "रियलिटी",
     "indicate_en": "reality",
     "itrans_rom": "riyaliti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रॉफी": {
-    "devanagari": "ट्रॉफी",
-    "indicate_en": "trophy",
-    "itrans_rom": "traphi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -6523,13 +6341,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फंक्शन्स": {
-    "devanagari": "फंक्शन्स",
-    "indicate_en": "functions",
-    "itrans_rom": "phamkshansa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "प्लेइंग": {
     "devanagari": "प्लेइंग",
     "indicate_en": "playing",
@@ -6569,13 +6380,6 @@
     "devanagari": "बॉक्स",
     "indicate_en": "box",
     "itrans_rom": "baksa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एक्स्ट्रैक्ट": {
-    "devanagari": "एक्स्ट्रैक्ट",
-    "indicate_en": "extract",
-    "itrans_rom": "ekstraikta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -6684,13 +6488,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "प्राइम": {
-    "devanagari": "प्राइम",
-    "indicate_en": "prime",
-    "itrans_rom": "praima",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "डोमेन": {
     "devanagari": "डोमेन",
     "indicate_en": "domain",
@@ -6716,13 +6513,6 @@
     "devanagari": "अटैक",
     "indicate_en": "ataik",
     "itrans_rom": "ataika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कॉर्पोरेट": {
-    "devanagari": "कॉर्पोरेट",
-    "indicate_en": "corporate",
-    "itrans_rom": "karporeta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -6828,13 +6618,6 @@
     "devanagari": "फ्रेमवर्क",
     "indicate_en": "framework",
     "itrans_rom": "phremavarka",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एनआईआरएफ": {
-    "devanagari": "एनआईआरएफ",
-    "indicate_en": "nirf",
-    "itrans_rom": "enaaiaraepha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7111,13 +6894,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इंडो": {
-    "devanagari": "इंडो",
-    "indicate_en": "indo",
-    "itrans_rom": "imdo",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "डॉक्टर्स": {
     "devanagari": "डॉक्टर्स",
     "indicate_en": "doctors",
@@ -7174,13 +6950,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सीबीटी": {
-    "devanagari": "सीबीटी",
-    "indicate_en": "cbt",
-    "itrans_rom": "sibiti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "अनलॉक": {
     "devanagari": "अनलॉक",
     "indicate_en": "unlaw",
@@ -7192,13 +6961,6 @@
     "devanagari": "ट्रेसिंग",
     "indicate_en": "tracing",
     "itrans_rom": "tresimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सर्विलांस": {
-    "devanagari": "सर्विलांस",
-    "indicate_en": "sarvilans",
-    "itrans_rom": "sarvilamsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7223,24 +6985,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मेथड": {
-    "devanagari": "मेथड",
-    "indicate_en": "method",
-    "itrans_rom": "methada",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "बीएचयू": {
     "devanagari": "बीएचयू",
     "indicate_en": "bhu",
     "itrans_rom": "biechayu",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेल्‍फ": {
-    "devanagari": "सेल्‍फ",
-    "indicate_en": "self",
-    "itrans_rom": "selpha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7293,13 +7041,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इक्वल्स": {
-    "devanagari": "इक्वल्स",
-    "indicate_en": "iquals",
-    "itrans_rom": "ikvalsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "टू": {
     "devanagari": "टू",
     "indicate_en": "tu",
@@ -7339,13 +7080,6 @@
     "devanagari": "टिप्स",
     "indicate_en": "tips",
     "itrans_rom": "tipsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "चैट": {
-    "devanagari": "चैट",
-    "indicate_en": "chat",
-    "itrans_rom": "chaita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7496,13 +7230,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फेयरवेल": {
-    "devanagari": "फेयरवेल",
-    "indicate_en": "feyarvel",
-    "itrans_rom": "pheyaravela",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सोसाइटी": {
     "devanagari": "सोसाइटी",
     "indicate_en": "societies",
@@ -7542,13 +7269,6 @@
     "devanagari": "मटेरियल",
     "indicate_en": "materiyal",
     "itrans_rom": "materiyala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सप्लायर": {
-    "devanagari": "सप्लायर",
-    "indicate_en": "supplier",
-    "itrans_rom": "saplayara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7748,13 +7468,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "टेक्नीशियन": {
-    "devanagari": "टेक्नीशियन",
-    "indicate_en": "technician",
-    "itrans_rom": "teknishiyana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "साइन्स": {
     "devanagari": "साइन्स",
     "indicate_en": "signs",
@@ -7804,13 +7517,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "आईएफएस": {
-    "devanagari": "आईएफएस",
-    "indicate_en": "ifs",
-    "itrans_rom": "aiephaesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "मेडल": {
     "devanagari": "मेडल",
     "indicate_en": "medal",
@@ -7843,13 +7549,6 @@
     "devanagari": "लेफ्टिनेंट",
     "indicate_en": "leftinant",
     "itrans_rom": "lephtinemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मॉल": {
-    "devanagari": "मॉल",
-    "indicate_en": "mall",
-    "itrans_rom": "mala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7888,24 +7587,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ग्लव्स": {
-    "devanagari": "ग्लव्स",
-    "indicate_en": "glavs",
-    "itrans_rom": "glavsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सीएनजी": {
     "devanagari": "सीएनजी",
     "indicate_en": "cng",
     "itrans_rom": "sienaji",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्पेशियलिटी": {
-    "devanagari": "स्पेशियलिटी",
-    "indicate_en": "specialty",
-    "itrans_rom": "speshiyaliti",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -7937,13 +7622,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "रेस्टोरेंट": {
-    "devanagari": "रेस्टोरेंट",
-    "indicate_en": "restaurant",
-    "itrans_rom": "restoremta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "यूजरनेम": {
     "devanagari": "यूजरनेम",
     "indicate_en": "ugername",
@@ -7969,13 +7647,6 @@
     "devanagari": "स्‍कीम",
     "indicate_en": "skim",
     "itrans_rom": "skima",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एडिट": {
-    "devanagari": "एडिट",
-    "indicate_en": "edit",
-    "itrans_rom": "edita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8126,13 +7797,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "वेकैंसी": {
-    "devanagari": "वेकैंसी",
-    "indicate_en": "vekansi",
-    "itrans_rom": "vekaimsi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वीवो": {
     "devanagari": "वीवो",
     "indicate_en": "veevo",
@@ -8175,13 +7839,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्नेक": {
-    "devanagari": "स्नेक",
-    "indicate_en": "snake",
-    "itrans_rom": "sneka",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "टर्न": {
     "devanagari": "टर्न",
     "indicate_en": "turn",
@@ -8193,13 +7850,6 @@
     "devanagari": "एक्सीडेंट",
     "indicate_en": "accident",
     "itrans_rom": "eksidemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सब्सिडी": {
-    "devanagari": "सब्सिडी",
-    "indicate_en": "subsidizing",
-    "itrans_rom": "sabsidi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8256,13 +7906,6 @@
     "devanagari": "एनटीईएस",
     "indicate_en": "ntes",
     "itrans_rom": "enatiiesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वर्ल्डवाइड": {
-    "devanagari": "वर्ल्डवाइड",
-    "indicate_en": "worldwide",
-    "itrans_rom": "varldavaida",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8336,31 +7979,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सुपरस्‍टार": {
-    "devanagari": "सुपरस्‍टार",
-    "indicate_en": "supersatar",
-    "itrans_rom": "suparastara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "शेड्यूल": {
     "devanagari": "शेड्यूल",
     "indicate_en": "schedule",
     "itrans_rom": "shedyula",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ई-बजट": {
-    "devanagari": "ई-बजट",
-    "indicate_en": "e bajat",
-    "itrans_rom": "ibajata",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेंसेक्स": {
-    "devanagari": "सेंसेक्स",
-    "indicate_en": "sensekse",
-    "itrans_rom": "semseksa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8406,6 +8028,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "क्रेज": {
+    "devanagari": "क्रेज",
+    "indicate_en": "craze",
+    "itrans_rom": "kreja",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "इंटेल": {
     "devanagari": "इंटेल",
     "indicate_en": "intel",
@@ -8445,13 +8074,6 @@
     "devanagari": "ऑटोमोटिव",
     "indicate_en": "automotive",
     "itrans_rom": "tomotiva",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डीलरशिप": {
-    "devanagari": "डीलरशिप",
-    "indicate_en": "deelership",
-    "itrans_rom": "dilarashipa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8574,13 +8196,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फाइनेंसियल": {
-    "devanagari": "फाइनेंसियल",
-    "indicate_en": "financial",
-    "itrans_rom": "phainemsiyala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सेन्टर": {
     "devanagari": "सेन्टर",
     "indicate_en": "centre",
@@ -8630,13 +8245,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कस्टडी": {
-    "devanagari": "कस्टडी",
-    "indicate_en": "kastadi",
-    "itrans_rom": "kastadi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "प्रो": {
     "devanagari": "प्रो",
     "indicate_en": "pro",
@@ -8648,20 +8256,6 @@
     "devanagari": "हेरिटेज",
     "indicate_en": "heritage",
     "itrans_rom": "heriteja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कल्चरल": {
-    "devanagari": "कल्चरल",
-    "indicate_en": "cultural",
-    "itrans_rom": "kalcharala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कलेक्ट": {
-    "devanagari": "कलेक्ट",
-    "indicate_en": "collect",
-    "itrans_rom": "kalekta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8798,13 +8392,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फेज-3": {
-    "devanagari": "फेज-3",
-    "indicate_en": "fejuv",
-    "itrans_rom": "pheja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सेक्टर्स": {
     "devanagari": "सेक्टर्स",
     "indicate_en": "sectors",
@@ -8816,13 +8403,6 @@
     "devanagari": "कॉम्पैक्ट",
     "indicate_en": "compact",
     "itrans_rom": "kampaikta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लॉगआउट": {
-    "devanagari": "लॉगआउट",
-    "indicate_en": "loguut",
-    "itrans_rom": "lagaauta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -8910,13 +8490,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्कीम।": {
-    "devanagari": "स्कीम।",
-    "indicate_en": "scheme",
-    "itrans_rom": "skima",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "परफॉर्मेंस": {
     "devanagari": "परफॉर्मेंस",
     "indicate_en": "performance",
@@ -9001,13 +8574,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "प्राइवेसी": {
-    "devanagari": "प्राइवेसी",
-    "indicate_en": "privacy",
-    "itrans_rom": "praivesi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सेटिंग": {
     "devanagari": "सेटिंग",
     "indicate_en": "setting",
@@ -9085,13 +8651,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "चार्जर": {
-    "devanagari": "चार्जर",
-    "indicate_en": "charger",
-    "itrans_rom": "charjara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लिट्रेचर": {
     "devanagari": "लिट्रेचर",
     "indicate_en": "litracher",
@@ -9117,20 +8676,6 @@
     "devanagari": "थैंक्यू",
     "indicate_en": "thanker",
     "itrans_rom": "thaimkyu",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ईको": {
-    "devanagari": "ईको",
-    "indicate_en": "echo",
-    "itrans_rom": "iko",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आइटम्स": {
-    "devanagari": "आइटम्स",
-    "indicate_en": "items",
-    "itrans_rom": "aitamsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -9211,17 +8756,17 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "ट्रैकर": {
+    "devanagari": "ट्रैकर",
+    "indicate_en": "tracker",
+    "itrans_rom": "traikara",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "शॉट": {
     "devanagari": "शॉट",
     "indicate_en": "shot",
     "itrans_rom": "shata",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एनालिसिस": {
-    "devanagari": "एनालिसिस",
-    "indicate_en": "analysis",
-    "itrans_rom": "enalisisa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -9309,13 +8854,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मेट": {
-    "devanagari": "मेट",
-    "indicate_en": "met",
-    "itrans_rom": "meta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "राउंडर": {
     "devanagari": "राउंडर",
     "indicate_en": "rounder",
@@ -9334,13 +8872,6 @@
     "devanagari": "ड्रिलिंग",
     "indicate_en": "drilling",
     "itrans_rom": "drilimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कोल्ड": {
-    "devanagari": "कोल्ड",
-    "indicate_en": "colled",
-    "itrans_rom": "kolda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -9498,13 +9029,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "एफडी": {
-    "devanagari": "एफडी",
-    "indicate_en": "fd",
-    "itrans_rom": "ephadi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "जेनरेशन": {
     "devanagari": "जेनरेशन",
     "indicate_en": "generation",
@@ -9582,13 +9106,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "अलॉटमेंट": {
-    "devanagari": "अलॉटमेंट",
-    "indicate_en": "alatment",
-    "itrans_rom": "alatamemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "आउटफिट": {
     "devanagari": "आउटफिट",
     "indicate_en": "outfit",
@@ -9610,13 +9127,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बंपर": {
-    "devanagari": "बंपर",
-    "indicate_en": "bampar",
-    "itrans_rom": "bampara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "ड्रामा": {
     "devanagari": "ड्रामा",
     "indicate_en": "drama",
@@ -9631,31 +9141,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पीएस": {
-    "devanagari": "पीएस",
-    "indicate_en": "pees",
-    "itrans_rom": "piesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रिपेयरिंग": {
     "devanagari": "रिपेयरिंग",
     "indicate_en": "reparing",
     "itrans_rom": "ripeyarimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आइपीएल": {
-    "devanagari": "आइपीएल",
-    "indicate_en": "ipl",
-    "itrans_rom": "aipiela",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्राइबल": {
-    "devanagari": "ट्राइबल",
-    "indicate_en": "tribal",
-    "itrans_rom": "traibala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -9670,13 +9159,6 @@
     "devanagari": "डेवलपर्स",
     "indicate_en": "developers",
     "itrans_rom": "devalaparsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "असाइन": {
-    "devanagari": "असाइन",
-    "indicate_en": "assign",
-    "itrans_rom": "asaina",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -9876,13 +9358,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "हेडर": {
-    "devanagari": "हेडर",
-    "indicate_en": "header",
-    "itrans_rom": "hedara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "‘इंडियन": {
     "devanagari": "‘इंडियन",
     "indicate_en": "",
@@ -9894,20 +9369,6 @@
     "devanagari": "इण्डिया",
     "indicate_en": "india",
     "itrans_rom": "indiya",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आईसीयू": {
-    "devanagari": "आईसीयू",
-    "indicate_en": "icu",
-    "itrans_rom": "aisiyu",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वेंटिलेटर": {
-    "devanagari": "वेंटिलेटर",
-    "indicate_en": "venterators",
-    "itrans_rom": "vemtiletara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10009,6 +9470,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "पेपर": {
+    "devanagari": "पेपर",
+    "indicate_en": "paper",
+    "itrans_rom": "pepara",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "सेकंडरी": {
     "devanagari": "सेकंडरी",
     "indicate_en": "secondary",
@@ -10034,13 +9502,6 @@
     "devanagari": "कमिटी",
     "indicate_en": "committed",
     "itrans_rom": "kamiti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पैरामीटर्स": {
-    "devanagari": "पैरामीटर्स",
-    "indicate_en": "parameters",
-    "itrans_rom": "pairamitarsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10086,13 +9547,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डीजीपी": {
-    "devanagari": "डीजीपी",
-    "indicate_en": "dgp",
-    "itrans_rom": "dijipi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "होटल्स": {
     "devanagari": "होटल्स",
     "indicate_en": "hotels",
@@ -10121,13 +9575,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "रेसलर्स": {
-    "devanagari": "रेसलर्स",
-    "indicate_en": "reslars",
-    "itrans_rom": "resalarsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "टैक्स": {
     "devanagari": "टैक्स",
     "indicate_en": "tax",
@@ -10139,13 +9586,6 @@
     "devanagari": "सर्जिकल",
     "indicate_en": "surgical",
     "itrans_rom": "sarjikala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रैवल": {
-    "devanagari": "ट्रैवल",
-    "indicate_en": "travel",
-    "itrans_rom": "traivala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10226,13 +9666,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ईंटरनल": {
-    "devanagari": "ईंटरनल",
-    "indicate_en": "internal",
-    "itrans_rom": "imtaranala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "प्रिंसिपल": {
     "devanagari": "प्रिंसिपल",
     "indicate_en": "principal",
@@ -10293,13 +9726,6 @@
     "devanagari": "वाइल्ड",
     "indicate_en": "wild",
     "itrans_rom": "vailda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कमेंट्री": {
-    "devanagari": "कमेंट्री",
-    "indicate_en": "commantation",
-    "itrans_rom": "kamemtri",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10384,13 +9810,6 @@
     "devanagari": "पैसेंजर",
     "indicate_en": "passenger",
     "itrans_rom": "paisemjara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फिज़िकल": {
-    "devanagari": "फिज़िकल",
-    "indicate_en": "physical",
-    "itrans_rom": "phizikala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10548,13 +9967,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "वेलेंटाइन": {
-    "devanagari": "वेलेंटाइन",
-    "indicate_en": "valentine",
-    "itrans_rom": "velemtaina",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "चार्टर्ड": {
     "devanagari": "चार्टर्ड",
     "indicate_en": "chartered",
@@ -10604,13 +10016,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फॉरवर्ड": {
-    "devanagari": "फॉरवर्ड",
-    "indicate_en": "forward",
-    "itrans_rom": "pharavarda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्लैश": {
     "devanagari": "स्लैश",
     "indicate_en": "slash",
@@ -10653,13 +10058,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बॉय": {
-    "devanagari": "बॉय",
-    "indicate_en": "boy",
-    "itrans_rom": "baya",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एक्सपो": {
     "devanagari": "एक्सपो",
     "indicate_en": "expo",
@@ -10685,13 +10083,6 @@
     "devanagari": "पीक",
     "indicate_en": "peek",
     "itrans_rom": "pika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एपल": {
-    "devanagari": "एपल",
-    "indicate_en": "apple",
-    "itrans_rom": "epala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10737,20 +10128,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इनबिल्ट": {
-    "devanagari": "इनबिल्ट",
-    "indicate_en": "inbilt",
-    "itrans_rom": "inabilta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सी-ब्रिज": {
-    "devanagari": "सी-ब्रिज",
-    "indicate_en": "seeubridge",
-    "itrans_rom": "sibrija",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्पोर्ट": {
     "devanagari": "स्पोर्ट",
     "indicate_en": "sport",
@@ -10762,20 +10139,6 @@
     "devanagari": "प्रमोटर",
     "indicate_en": "promoter",
     "itrans_rom": "pramotara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एनिमेटेड": {
-    "devanagari": "एनिमेटेड",
-    "indicate_en": "animated",
-    "itrans_rom": "enimeteda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "नेम": {
-    "devanagari": "नेम",
-    "indicate_en": "nem",
-    "itrans_rom": "nema",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10797,13 +10160,6 @@
     "devanagari": "एलबम",
     "indicate_en": "album",
     "itrans_rom": "elabama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "अपोजिट": {
-    "devanagari": "अपोजिट",
-    "indicate_en": "upogit",
-    "itrans_rom": "apojita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10856,24 +10212,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "टैक्‍नोलॉजी": {
-    "devanagari": "टैक्‍नोलॉजी",
-    "indicate_en": "technology",
-    "itrans_rom": "taiknolaji",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वॉक": {
     "devanagari": "वॉक",
     "indicate_en": "walk",
     "itrans_rom": "vaka",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रिम": {
-    "devanagari": "ट्रिम",
-    "indicate_en": "trim",
-    "itrans_rom": "trima",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -10909,6 +10251,13 @@
     "devanagari": "बॉम्बर",
     "indicate_en": "bombar",
     "itrans_rom": "bambara",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
+  "आरएसएस": {
+    "devanagari": "आरएसएस",
+    "indicate_en": "rss",
+    "itrans_rom": "araesaesa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11031,13 +10380,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कपल्स": {
-    "devanagari": "कपल्स",
-    "indicate_en": "cuples",
-    "itrans_rom": "kapalsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एनआईए": {
     "devanagari": "एनआईए",
     "indicate_en": "nia",
@@ -11073,13 +10415,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "काउंसिलिंग": {
-    "devanagari": "काउंसिलिंग",
-    "indicate_en": "counciling",
-    "itrans_rom": "kaumsilimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कंफर्म": {
     "devanagari": "कंफर्म",
     "indicate_en": "comferm",
@@ -11105,6 +10440,13 @@
     "devanagari": "ई-गवर्नेंस",
     "indicate_en": "evvarnes",
     "itrans_rom": "igavarnemsa",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
+  "वीडियोज": {
+    "devanagari": "वीडियोज",
+    "indicate_en": "vediod",
+    "itrans_rom": "vidiyoja",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11199,24 +10541,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कंज्यूमर": {
-    "devanagari": "कंज्यूमर",
-    "indicate_en": "consumer",
-    "itrans_rom": "kamjyumara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सैंपल": {
     "devanagari": "सैंपल",
     "indicate_en": "sample",
     "itrans_rom": "saimpala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डीईओ": {
-    "devanagari": "डीईओ",
-    "indicate_en": "deo",
-    "itrans_rom": "diio",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11437,13 +10765,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सीन": {
-    "devanagari": "सीन",
-    "indicate_en": "seen",
-    "itrans_rom": "sina",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंजॉय": {
     "devanagari": "इंजॉय",
     "indicate_en": "injoy",
@@ -11532,13 +10853,6 @@
     "devanagari": "गेम्स",
     "indicate_en": "games",
     "itrans_rom": "gemsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीटी": {
-    "devanagari": "सीटी",
-    "indicate_en": "cety",
-    "itrans_rom": "siti",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11682,24 +10996,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डीवा": {
-    "devanagari": "डीवा",
-    "indicate_en": "deewa",
-    "itrans_rom": "diva",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कॉम्पिटिशन": {
     "devanagari": "कॉम्पिटिशन",
     "indicate_en": "compitition",
     "itrans_rom": "kampitishana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कंसल्टैंसी": {
-    "devanagari": "कंसल्टैंसी",
-    "indicate_en": "consultancy",
-    "itrans_rom": "kamsaltaimsi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11710,24 +11010,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "शेयरहोल्डर": {
-    "devanagari": "शेयरहोल्डर",
-    "indicate_en": "shareholder",
-    "itrans_rom": "sheyaraholdara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंस्टीट्यूट्स": {
     "devanagari": "इंस्टीट्यूट्स",
     "indicate_en": "institutes",
     "itrans_rom": "imstityutsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "टार्क": {
-    "devanagari": "टार्क",
-    "indicate_en": "tark",
-    "itrans_rom": "tarka",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11766,13 +11052,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ग्रुप्स": {
-    "devanagari": "ग्रुप्स",
-    "indicate_en": "groups",
-    "itrans_rom": "grupsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कॉरपोरेट": {
     "devanagari": "कॉरपोरेट",
     "indicate_en": "corporate",
@@ -11784,13 +11063,6 @@
     "devanagari": "चिल्ड्रन",
     "indicate_en": "children",
     "itrans_rom": "childrana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीटर": {
-    "devanagari": "सीटर",
-    "indicate_en": "seeter",
-    "itrans_rom": "sitara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11864,13 +11136,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्टेप": {
-    "devanagari": "स्टेप",
-    "indicate_en": "stap",
-    "itrans_rom": "stepa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सेल्स": {
     "devanagari": "सेल्स",
     "indicate_en": "sell",
@@ -11892,13 +11157,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इंगेजमेंट": {
-    "devanagari": "इंगेजमेंट",
-    "indicate_en": "ingeggagent",
-    "itrans_rom": "imgejamemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सिस्‍टम": {
     "devanagari": "सिस्‍टम",
     "indicate_en": "sistam",
@@ -11910,13 +11168,6 @@
     "devanagari": "एडवांस",
     "indicate_en": "advance",
     "itrans_rom": "edavamsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वेंडर्स": {
-    "devanagari": "वेंडर्स",
-    "indicate_en": "wenders",
-    "itrans_rom": "vemdarsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -11959,34 +11210,6 @@
     "devanagari": "डायमेंशन",
     "indicate_en": "diamention",
     "itrans_rom": "dayamemshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बीपीएससी": {
-    "devanagari": "बीपीएससी",
-    "indicate_en": "bpsc",
-    "itrans_rom": "bipiesasi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "जुडिशियल": {
-    "devanagari": "जुडिशियल",
-    "indicate_en": "juditial",
-    "itrans_rom": "judishiyala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "‘केसी": {
-    "devanagari": "‘केसी",
-    "indicate_en": "",
-    "itrans_rom": "kesi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मीडिया’": {
-    "devanagari": "मीडिया’",
-    "indicate_en": "medium",
-    "itrans_rom": "midiya",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12039,13 +11262,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "क्लासिक": {
-    "devanagari": "क्लासिक",
-    "indicate_en": "classic",
-    "itrans_rom": "klasika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एमएचआरडी": {
     "devanagari": "एमएचआरडी",
     "indicate_en": "mhrd",
@@ -12057,13 +11273,6 @@
     "devanagari": "आईसीटी",
     "indicate_en": "ict",
     "itrans_rom": "aisiti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "जेन": {
-    "devanagari": "जेन",
-    "indicate_en": "jen",
-    "itrans_rom": "jena",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12102,13 +11311,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फोल्ड": {
-    "devanagari": "फोल्ड",
-    "indicate_en": "fold",
-    "itrans_rom": "pholda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लिक्विड": {
     "devanagari": "लिक्विड",
     "indicate_en": "liquid",
@@ -12116,31 +11318,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कूल्ड": {
-    "devanagari": "कूल्ड",
-    "indicate_en": "coold",
-    "itrans_rom": "kulda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पेजेस": {
-    "devanagari": "पेजेस",
-    "indicate_en": "pages",
-    "itrans_rom": "pejesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रिएक्शन": {
     "devanagari": "रिएक्शन",
     "indicate_en": "reaction",
     "itrans_rom": "riekshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेलिब्रिटीज": {
-    "devanagari": "सेलिब्रिटीज",
-    "indicate_en": "celebritise",
-    "itrans_rom": "selibritija",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12225,13 +11406,6 @@
     "devanagari": "अंडर-19",
     "indicate_en": "",
     "itrans_rom": "amdara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "टीबी": {
-    "devanagari": "टीबी",
-    "indicate_en": "tb",
-    "itrans_rom": "tibi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12508,20 +11682,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सिटीजन": {
-    "devanagari": "सिटीजन",
-    "indicate_en": "citizens",
-    "itrans_rom": "sitijana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फिल्ममेकर": {
-    "devanagari": "फिल्ममेकर",
-    "indicate_en": "filmmaker",
-    "itrans_rom": "philmamekara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्‍टेट": {
     "devanagari": "स्‍टेट",
     "indicate_en": "state",
@@ -12571,13 +11731,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बिज़नेस": {
-    "devanagari": "बिज़नेस",
-    "indicate_en": "busines",
-    "itrans_rom": "bizanesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंटीग्रेटेड": {
     "devanagari": "इंटीग्रेटेड",
     "indicate_en": "integrated",
@@ -12613,13 +11766,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ऑक्टा-कोर": {
-    "devanagari": "ऑक्टा-कोर",
-    "indicate_en": "oktaulkor",
-    "itrans_rom": "ktakora",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "चिपसेट": {
     "devanagari": "चिपसेट",
     "indicate_en": "chipset",
@@ -12641,13 +11787,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "रिकॉर्डिंग": {
-    "devanagari": "रिकॉर्डिंग",
-    "indicate_en": "recording",
-    "itrans_rom": "rikardimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्‍कूल": {
     "devanagari": "स्‍कूल",
     "indicate_en": "school",
@@ -12659,13 +11798,6 @@
     "devanagari": "पार्ट",
     "indicate_en": "part",
     "itrans_rom": "parta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फास्टैग": {
-    "devanagari": "फास्टैग",
-    "indicate_en": "fastag",
-    "itrans_rom": "phastaiga",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12711,13 +11843,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "नोकिया": {
-    "devanagari": "नोकिया",
-    "indicate_en": "nokiya",
-    "itrans_rom": "nokiya",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लल्लनटॉप": {
     "devanagari": "लल्लनटॉप",
     "indicate_en": "lallan taop",
@@ -12739,31 +11864,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "वर्कआउट": {
-    "devanagari": "वर्कआउट",
-    "indicate_en": "workout",
-    "itrans_rom": "varkaauta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "अर्निंग": {
-    "devanagari": "अर्निंग",
-    "indicate_en": "arning",
-    "itrans_rom": "arnimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "केआरके": {
     "devanagari": "केआरके",
     "indicate_en": "kearake",
     "itrans_rom": "kearake",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एजेन्सी": {
-    "devanagari": "एजेन्सी",
-    "indicate_en": "agency",
-    "itrans_rom": "ejensi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12778,13 +11882,6 @@
     "devanagari": "डीजी",
     "indicate_en": "dj",
     "itrans_rom": "diji",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रीडिंग": {
-    "devanagari": "रीडिंग",
-    "indicate_en": "reeding",
-    "itrans_rom": "ridimga",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12900,13 +11997,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "नेटवर्क।": {
-    "devanagari": "नेटवर्क।",
-    "indicate_en": "network",
-    "itrans_rom": "netavarka",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "यूएनडीपी": {
     "devanagari": "यूएनडीपी",
     "indicate_en": "undp",
@@ -12928,24 +12018,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "प्रपोज": {
-    "devanagari": "प्रपोज",
-    "indicate_en": "prapos",
-    "itrans_rom": "prapoja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "न्यूरोलॉजिस्ट": {
     "devanagari": "न्यूरोलॉजिस्ट",
     "indicate_en": "neurologist",
     "itrans_rom": "nyurolajista",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एलीट": {
-    "devanagari": "एलीट",
-    "indicate_en": "alit",
-    "itrans_rom": "elita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -12960,13 +12036,6 @@
     "devanagari": "एलिजिबिलिटी",
     "indicate_en": "aligibility",
     "itrans_rom": "elijibiliti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्मूद": {
-    "devanagari": "स्मूद",
-    "indicate_en": "smood",
-    "itrans_rom": "smuda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13131,13 +12200,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "हार्डवेयर": {
-    "devanagari": "हार्डवेयर",
-    "indicate_en": "hardware",
-    "itrans_rom": "hardaveyara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कोड्स": {
     "devanagari": "कोड्स",
     "indicate_en": "codes",
@@ -13215,13 +12277,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "प्रोवाइडर": {
-    "devanagari": "प्रोवाइडर",
-    "indicate_en": "provider",
-    "itrans_rom": "provaidara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंडिसेस": {
     "devanagari": "इंडिसेस",
     "indicate_en": "indindices",
@@ -13285,24 +12340,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फीडबैक": {
-    "devanagari": "फीडबैक",
-    "indicate_en": "feedback",
-    "itrans_rom": "phidabaika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लीगल": {
     "devanagari": "लीगल",
     "indicate_en": "legal",
     "itrans_rom": "ligala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डिटेल": {
-    "devanagari": "डिटेल",
-    "indicate_en": "ditail",
-    "itrans_rom": "ditela",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13355,10 +12396,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "शोरूम": {
-    "devanagari": "शोरूम",
-    "indicate_en": "shorum",
-    "itrans_rom": "shoruma",
+  "विप्रो": {
+    "devanagari": "विप्रो",
+    "indicate_en": "vipro",
+    "itrans_rom": "vipro",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13366,13 +12407,6 @@
     "devanagari": "एजीएम",
     "indicate_en": "agm",
     "itrans_rom": "ejiema",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "प्‍लेइंग-11": {
-    "devanagari": "प्‍लेइंग-11",
-    "indicate_en": "",
-    "itrans_rom": "pleimga",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13432,13 +12466,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पेंट्स": {
-    "devanagari": "पेंट्स",
-    "indicate_en": "paints",
-    "itrans_rom": "pemtsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इन्वेस्टमेंट": {
     "devanagari": "इन्वेस्टमेंट",
     "indicate_en": "inmentment",
@@ -13446,24 +12473,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पीजीआई": {
-    "devanagari": "पीजीआई",
-    "indicate_en": "pgi",
-    "itrans_rom": "pijiai",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "थिएटर": {
     "devanagari": "थिएटर",
     "indicate_en": "theatre",
     "itrans_rom": "thietara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेल्समैन": {
-    "devanagari": "सेल्समैन",
-    "indicate_en": "salesman",
-    "itrans_rom": "selsamaina",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13506,13 +12519,6 @@
     "devanagari": "वर्किंग",
     "indicate_en": "working",
     "itrans_rom": "varkimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मीडियाटेक": {
-    "devanagari": "मीडियाटेक",
-    "indicate_en": "mediatech",
-    "itrans_rom": "midiyateka",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13569,13 +12575,6 @@
     "devanagari": "ऑर्गेनाइजेशन",
     "indicate_en": "organization",
     "itrans_rom": "rgenaijeshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इमोशनल": {
-    "devanagari": "इमोशनल",
-    "indicate_en": "imoshanal",
-    "itrans_rom": "imoshanala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13726,13 +12725,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कैफे": {
-    "devanagari": "कैफे",
-    "indicate_en": "cafe",
-    "itrans_rom": "kaiphe",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "मेंटर": {
     "devanagari": "मेंटर",
     "indicate_en": "manter",
@@ -13796,13 +12788,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "एग्‍जाम": {
-    "devanagari": "एग्‍जाम",
-    "indicate_en": "egjam",
-    "itrans_rom": "egjama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "टैक्सी": {
     "devanagari": "टैक्सी",
     "indicate_en": "taxi",
@@ -13814,13 +12799,6 @@
     "devanagari": "ऑफि‍सर",
     "indicate_en": "ofisar",
     "itrans_rom": "phisara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बेंज": {
-    "devanagari": "बेंज",
-    "indicate_en": "benj",
-    "itrans_rom": "bemja",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13866,13 +12844,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "विजिट": {
-    "devanagari": "विजिट",
-    "indicate_en": "vijit",
-    "itrans_rom": "vijita",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्टिक": {
     "devanagari": "स्टिक",
     "indicate_en": "stick",
@@ -13884,13 +12855,6 @@
     "devanagari": "पासपोर्ट",
     "indicate_en": "passport",
     "itrans_rom": "pasaporta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एस-क्रॉस": {
-    "devanagari": "एस-क्रॉस",
-    "indicate_en": "eshoose",
-    "itrans_rom": "esakrasa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -13978,13 +12942,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इक्वल": {
-    "devanagari": "इक्वल",
-    "indicate_en": "iqual",
-    "itrans_rom": "ikvala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "हेवी": {
     "devanagari": "हेवी",
     "indicate_en": "hevi",
@@ -13992,31 +12949,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पोज़ीशन": {
-    "devanagari": "पोज़ीशन",
-    "indicate_en": "position",
-    "itrans_rom": "pozishana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "क्रिसेंट": {
     "devanagari": "क्रिसेंट",
     "indicate_en": "criscent",
     "itrans_rom": "krisemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एंटी-लॉक": {
-    "devanagari": "एंटी-लॉक",
-    "indicate_en": "antiholock",
-    "itrans_rom": "emtilaka",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्टेबिलिटी": {
-    "devanagari": "स्टेबिलिटी",
-    "indicate_en": "stabilitation",
-    "itrans_rom": "stebiliti",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14038,13 +12974,6 @@
     "devanagari": "क्रोना",
     "indicate_en": "krona",
     "itrans_rom": "krona",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मैथड": {
-    "devanagari": "मैथड",
-    "indicate_en": "maithad",
-    "itrans_rom": "maithada",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14083,13 +13012,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "वेलकम": {
-    "devanagari": "वेलकम",
-    "indicate_en": "velkam",
-    "itrans_rom": "velakama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "पोजीशन": {
     "devanagari": "पोजीशन",
     "indicate_en": "position",
@@ -14108,13 +13030,6 @@
     "devanagari": "सप्लाई",
     "indicate_en": "supply",
     "itrans_rom": "saplai",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सब-कॉम्पैक्ट": {
-    "devanagari": "सब-कॉम्पैक्ट",
-    "indicate_en": "subeompact",
-    "itrans_rom": "sabakampaikta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14146,24 +13061,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फोकस्ड": {
-    "devanagari": "फोकस्ड",
-    "indicate_en": "focasd",
-    "itrans_rom": "phokasda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एमएएच": {
     "devanagari": "एमएएच",
     "indicate_en": "mah",
     "itrans_rom": "emaeecha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पोस्टग्रेजुएट": {
-    "devanagari": "पोस्टग्रेजुएट",
-    "indicate_en": "postgrageat",
-    "itrans_rom": "postagrejueta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14213,20 +13114,6 @@
     "devanagari": "मल्टीपल",
     "indicate_en": "multiple",
     "itrans_rom": "maltipala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ग्रेजुएट्स": {
-    "devanagari": "ग्रेजुएट्स",
-    "indicate_en": "graduates",
-    "itrans_rom": "grejuetsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सस्पेंशन": {
-    "devanagari": "सस्पेंशन",
-    "indicate_en": "suspension",
-    "itrans_rom": "saspemshana",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14314,13 +13201,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ड्राई": {
-    "devanagari": "ड्राई",
-    "indicate_en": "dry",
-    "itrans_rom": "drai",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "प्रमोट": {
     "devanagari": "प्रमोट",
     "indicate_en": "pramot",
@@ -14349,20 +13229,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मेम्बर": {
-    "devanagari": "मेम्बर",
-    "indicate_en": "member",
-    "itrans_rom": "membara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "यूआईडीएआई": {
-    "devanagari": "यूआईडीएआई",
-    "indicate_en": "uidai",
-    "itrans_rom": "yuaidieai",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लविंग": {
     "devanagari": "लविंग",
     "indicate_en": "laving",
@@ -14374,34 +13240,6 @@
     "devanagari": "एलईडी",
     "indicate_en": "led",
     "itrans_rom": "elaidi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रनिंग": {
-    "devanagari": "रनिंग",
-    "indicate_en": "raning",
-    "itrans_rom": "ranimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पेट्रोकेमिकल्स": {
-    "devanagari": "पेट्रोकेमिकल्स",
-    "indicate_en": "petrochemicals",
-    "itrans_rom": "petrokemikalsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेबी": {
-    "devanagari": "सेबी",
-    "indicate_en": "sebi",
-    "itrans_rom": "sebi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मैक्स": {
-    "devanagari": "मैक्स",
-    "indicate_en": "max",
-    "itrans_rom": "maiksa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14451,13 +13289,6 @@
     "devanagari": "मैरिज",
     "indicate_en": "mairij",
     "itrans_rom": "mairija",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फ्रेंडली": {
-    "devanagari": "फ्रेंडली",
-    "indicate_en": "friendly",
-    "itrans_rom": "phremdali",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14517,24 +13348,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मीडिल": {
-    "devanagari": "मीडिल",
-    "indicate_en": "medil",
-    "itrans_rom": "midila",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एल्युमीनियम": {
     "devanagari": "एल्युमीनियम",
     "indicate_en": "alumnium",
     "itrans_rom": "elyuminiyama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इफ़ेक्ट": {
-    "devanagari": "इफ़ेक्ट",
-    "indicate_en": "iffect",
-    "itrans_rom": "ifekta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14594,13 +13411,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डेस्क।": {
-    "devanagari": "डेस्क।",
-    "indicate_en": "desk",
-    "itrans_rom": "deska",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "मेडिसिन": {
     "devanagari": "मेडिसिन",
     "indicate_en": "medicine",
@@ -14615,20 +13425,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ब्यूरो)।": {
-    "devanagari": "ब्यूरो)।",
-    "indicate_en": "bureope",
-    "itrans_rom": "byuro",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लेआउट": {
-    "devanagari": "लेआउट",
-    "indicate_en": "lauut",
-    "itrans_rom": "leauta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "ब्यूटी": {
     "devanagari": "ब्यूटी",
     "indicate_en": "butie",
@@ -14640,20 +13436,6 @@
     "devanagari": "चैंबर",
     "indicate_en": "chamber",
     "itrans_rom": "chaimbara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ऑटोफोकस": {
-    "devanagari": "ऑटोफोकस",
-    "indicate_en": "autophokas",
-    "itrans_rom": "tophokasa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डे-नाइट": {
-    "devanagari": "डे-नाइट",
-    "indicate_en": "devnite",
-    "itrans_rom": "denaita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14727,13 +13509,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मैन्यू": {
-    "devanagari": "मैन्यू",
-    "indicate_en": "manu",
-    "itrans_rom": "mainyu",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कारपोरेट": {
     "devanagari": "कारपोरेट",
     "indicate_en": "corporate",
@@ -14769,13 +13544,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डीएलएड": {
-    "devanagari": "डीएलएड",
-    "indicate_en": "dlad",
-    "itrans_rom": "dielaeda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "अवार्ड्स": {
     "devanagari": "अवार्ड्स",
     "indicate_en": "awards",
@@ -14801,13 +13569,6 @@
     "devanagari": "इन्फॉर्मेशन",
     "indicate_en": "information",
     "itrans_rom": "inpharmeshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्टॉफ": {
-    "devanagari": "स्टॉफ",
-    "indicate_en": "stoff",
-    "itrans_rom": "stapha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14839,20 +13600,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मैकेनिक": {
-    "devanagari": "मैकेनिक",
-    "indicate_en": "mechanic",
-    "itrans_rom": "maikenika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सिग्नल": {
-    "devanagari": "सिग्नल",
-    "indicate_en": "signal",
-    "itrans_rom": "signala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "मेमोरेंडम": {
     "devanagari": "मेमोरेंडम",
     "indicate_en": "memorandam",
@@ -14864,13 +13611,6 @@
     "devanagari": "ट्रांजैक्शन",
     "indicate_en": "transaction",
     "itrans_rom": "tramjaikshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पॉइंट्स": {
-    "devanagari": "पॉइंट्स",
-    "indicate_en": "points",
-    "itrans_rom": "paimtsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14895,27 +13635,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "एक्सट्रीम": {
-    "devanagari": "एक्सट्रीम",
-    "indicate_en": "extreme",
-    "itrans_rom": "eksatrima",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पेरेंट्स": {
-    "devanagari": "पेरेंट्स",
-    "indicate_en": "parents",
-    "itrans_rom": "peremtsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एकेडमिक": {
-    "devanagari": "एकेडमिक",
-    "indicate_en": "aqedmic",
-    "itrans_rom": "ekedamika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वेल्थ": {
     "devanagari": "वेल्थ",
     "indicate_en": "wealth",
@@ -14937,24 +13656,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सिनेमैटिक": {
-    "devanagari": "सिनेमैटिक",
-    "indicate_en": "cematic",
-    "itrans_rom": "sinemaitika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एंकर": {
     "devanagari": "एंकर",
     "indicate_en": "enkar",
     "itrans_rom": "emkara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इनवेस्टर्स": {
-    "devanagari": "इनवेस्टर्स",
-    "indicate_en": "investors",
-    "itrans_rom": "inavestarsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -14993,31 +13698,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "एक्स्ट्रा": {
-    "devanagari": "एक्स्ट्रा",
-    "indicate_en": "extra",
-    "itrans_rom": "ekstra",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "फंड्स": {
     "devanagari": "फंड्स",
     "indicate_en": "funds",
     "itrans_rom": "phamdsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बैलेंसमिस्ड": {
-    "devanagari": "बैलेंसमिस्ड",
-    "indicate_en": "balanced",
-    "itrans_rom": "bailemsamisda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वैल्यूएशन": {
-    "devanagari": "वैल्यूएशन",
-    "indicate_en": "valuesion",
-    "itrans_rom": "vailyueshana",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15056,31 +13740,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ऐट": {
-    "devanagari": "ऐट",
-    "indicate_en": "ait",
-    "itrans_rom": "aita",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "सोर्स": {
     "devanagari": "सोर्स",
     "indicate_en": "source",
     "itrans_rom": "sorsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ब्रॉन्ज": {
-    "devanagari": "ब्रॉन्ज",
-    "indicate_en": "bronge",
-    "itrans_rom": "branja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एडॉप्टर": {
-    "devanagari": "एडॉप्टर",
-    "indicate_en": "adopter",
-    "itrans_rom": "edaptara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15203,45 +13866,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "मेगापिक्सल": {
-    "devanagari": "मेगापिक्सल",
-    "indicate_en": "megapics",
-    "itrans_rom": "megapiksala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "पब्लिश": {
     "devanagari": "पब्लिश",
     "indicate_en": "publish",
     "itrans_rom": "pablisha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कैरियर": {
-    "devanagari": "कैरियर",
-    "indicate_en": "carrier",
-    "itrans_rom": "kairiyara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "चेन": {
-    "devanagari": "चेन",
-    "indicate_en": "chen",
-    "itrans_rom": "chena",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रिटेलर": {
-    "devanagari": "रिटेलर",
-    "indicate_en": "retailer",
-    "itrans_rom": "ritelara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्ट्रिंग": {
-    "devanagari": "स्ट्रिंग",
-    "indicate_en": "string",
-    "itrans_rom": "strimga",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15294,13 +13922,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इलेक्टोरल": {
-    "devanagari": "इलेक्टोरल",
-    "indicate_en": "electrol",
-    "itrans_rom": "ilektorala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंश्‍योरेंस": {
     "devanagari": "इंश्‍योरेंस",
     "indicate_en": "insurance",
@@ -15350,31 +13971,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ऑब्जेक्शन": {
-    "devanagari": "ऑब्जेक्शन",
-    "indicate_en": "objection",
-    "itrans_rom": "bjekshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कमेंटेटर": {
-    "devanagari": "कमेंटेटर",
-    "indicate_en": "commentator",
-    "itrans_rom": "kamemtetara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंटरकॉन्टिनेंटल": {
     "devanagari": "इंटरकॉन्टिनेंटल",
     "indicate_en": "interconnetinatina",
     "itrans_rom": "imtarakantinemtala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "पोस्टमार्टम": {
-    "devanagari": "पोस्टमार्टम",
-    "indicate_en": "postmartm",
-    "itrans_rom": "postamartama",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15462,13 +14062,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "हाईलाइट": {
-    "devanagari": "हाईलाइट",
-    "indicate_en": "highlight",
-    "itrans_rom": "hailaita",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "डिस्पैच": {
     "devanagari": "डिस्पैच",
     "indicate_en": "dispatch",
@@ -15522,13 +14115,6 @@
     "devanagari": "कॉउंसिल",
     "indicate_en": "council",
     "itrans_rom": "kaumsila",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "हीमैन": {
-    "devanagari": "हीमैन",
-    "indicate_en": "heemain",
-    "itrans_rom": "himaina",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15588,13 +14174,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "‘नो": {
-    "devanagari": "‘नो",
-    "indicate_en": "",
-    "itrans_rom": "no",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एडमिनिस्ट्रेटिव": {
     "devanagari": "एडमिनिस्ट्रेटिव",
     "indicate_en": "administrative",
@@ -15616,27 +14195,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बैश": {
-    "devanagari": "बैश",
-    "indicate_en": "baish",
-    "itrans_rom": "baisha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "प्लेऑफ़": {
-    "devanagari": "प्लेऑफ़",
-    "indicate_en": "playf",
-    "itrans_rom": "plefa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रेडेड": {
-    "devanagari": "ट्रेडेड",
-    "indicate_en": "traded",
-    "itrans_rom": "trededa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "हाइस्पीड": {
     "devanagari": "हाइस्पीड",
     "indicate_en": "hysped",
@@ -15655,13 +14213,6 @@
     "devanagari": "आइलैंड",
     "indicate_en": "island",
     "itrans_rom": "ailaimda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रूमर्ड": {
-    "devanagari": "रूमर्ड",
-    "indicate_en": "rumard",
-    "itrans_rom": "rumarda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15707,20 +14258,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "प्रेसीडेंट": {
-    "devanagari": "प्रेसीडेंट",
-    "indicate_en": "president",
-    "itrans_rom": "presidemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मैनजमेंट": {
-    "devanagari": "मैनजमेंट",
-    "indicate_en": "manjment",
-    "itrans_rom": "mainajamemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लीजेंडरी": {
     "devanagari": "लीजेंडरी",
     "indicate_en": "legendary",
@@ -15728,24 +14265,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्टैक": {
-    "devanagari": "स्टैक",
-    "indicate_en": "stack",
-    "itrans_rom": "staika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "बर्थ": {
     "devanagari": "बर्थ",
     "indicate_en": "barth",
     "itrans_rom": "bartha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ऐक्‍टर": {
-    "devanagari": "ऐक्‍टर",
-    "indicate_en": "aiktar",
-    "itrans_rom": "aiktara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15760,13 +14283,6 @@
     "devanagari": "सोसायटी",
     "indicate_en": "societies",
     "itrans_rom": "sosayati",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ट्रांसफॉर्म": {
-    "devanagari": "ट्रांसफॉर्म",
-    "indicate_en": "transform",
-    "itrans_rom": "tramsapharma",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -15854,13 +14370,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "लक्जरी": {
-    "devanagari": "लक्जरी",
-    "indicate_en": "lakjari",
-    "itrans_rom": "lakjari",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रिफॉर्म्‍स": {
     "devanagari": "रिफॉर्म्‍स",
     "indicate_en": "reforms",
@@ -15900,13 +14409,6 @@
     "devanagari": "सीएसआइआर",
     "indicate_en": "csir",
     "itrans_rom": "siesaaiara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मशीनरी": {
-    "devanagari": "मशीनरी",
-    "indicate_en": "machinery",
-    "itrans_rom": "mashinari",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16134,6 +14636,13 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "क्राउन": {
+    "devanagari": "क्राउन",
+    "indicate_en": "crown",
+    "itrans_rom": "krauna",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "एथिक्स": {
     "devanagari": "एथिक्स",
     "indicate_en": "athics",
@@ -16169,13 +14678,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सेलिंग": {
-    "devanagari": "सेलिंग",
-    "indicate_en": "selling",
-    "itrans_rom": "selimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "लॉजिस्टिक्स": {
     "devanagari": "लॉजिस्टिक्स",
     "indicate_en": "logistics",
@@ -16194,20 +14696,6 @@
     "devanagari": "एग्रीमेंट",
     "indicate_en": "agreement",
     "itrans_rom": "egrimemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इंस्ट्रूमेंट": {
-    "devanagari": "इंस्ट्रूमेंट",
-    "indicate_en": "instrument",
-    "itrans_rom": "imstrumemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "जीडीपी": {
-    "devanagari": "जीडीपी",
-    "indicate_en": "gdp",
-    "itrans_rom": "jidipi",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16267,31 +14755,17 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
+  "एबीवीपी": {
+    "devanagari": "एबीवीपी",
+    "indicate_en": "abp",
+    "itrans_rom": "ebivipi",
+    "source": "comi_lingua_human",
+    "assigned_label": "EN"
+  },
   "फोर्ट": {
     "devanagari": "फोर्ट",
     "indicate_en": "fort",
     "itrans_rom": "phorta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रैप": {
-    "devanagari": "रैप",
-    "indicate_en": "rap",
-    "itrans_rom": "raipa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फोटोशूट": {
-    "devanagari": "फोटोशूट",
-    "indicate_en": "photoshode",
-    "itrans_rom": "photoshuta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मिस्ट्री": {
-    "devanagari": "मिस्ट्री",
-    "indicate_en": "mistri",
-    "itrans_rom": "mistri",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16351,13 +14825,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सेमिनार": {
-    "devanagari": "सेमिनार",
-    "indicate_en": "seminar",
-    "itrans_rom": "seminara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इम्यूनोलॉजिकल्स": {
     "devanagari": "इम्यूनोलॉजिकल्स",
     "indicate_en": "immunological",
@@ -16404,13 +14871,6 @@
     "devanagari": "मोबिलिटी",
     "indicate_en": "mobility",
     "itrans_rom": "mobiliti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्‍ट्रेन": {
-    "devanagari": "स्‍ट्रेन",
-    "indicate_en": "strane",
-    "itrans_rom": "strena",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16708,24 +15168,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "माय": {
-    "devanagari": "माय",
-    "indicate_en": "may",
-    "itrans_rom": "maya",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "गॉड": {
     "devanagari": "गॉड",
     "indicate_en": "god",
     "itrans_rom": "gada",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फ्रेश": {
-    "devanagari": "फ्रेश",
-    "indicate_en": "fresh",
-    "itrans_rom": "phresha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16754,13 +15200,6 @@
     "devanagari": "प्रोड्यूसर्स",
     "indicate_en": "producers",
     "itrans_rom": "prodyusarsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीएफओ": {
-    "devanagari": "सीएफओ",
-    "indicate_en": "cfo",
-    "itrans_rom": "siephao",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -16911,20 +15350,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बैंकर्स": {
-    "devanagari": "बैंकर्स",
-    "indicate_en": "bankers",
-    "itrans_rom": "baimkarsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बिजनस": {
-    "devanagari": "बिजनस",
-    "indicate_en": "bijanas",
-    "itrans_rom": "bijanasa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्‍ट्रीम": {
     "devanagari": "स्‍ट्रीम",
     "indicate_en": "streem",
@@ -17023,13 +15448,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कॉन्टैक्टलेस": {
-    "devanagari": "कॉन्टैक्टलेस",
-    "indicate_en": "contactorase",
-    "itrans_rom": "kantaiktalesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "होलिडेज": {
     "devanagari": "होलिडेज",
     "indicate_en": "holidage",
@@ -17041,13 +15459,6 @@
     "devanagari": "फाइल्स",
     "indicate_en": "files",
     "itrans_rom": "phailsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एनवायरनमेंट": {
-    "devanagari": "एनवायरनमेंट",
-    "indicate_en": "environment",
-    "itrans_rom": "enavayaranamemta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17097,13 +15508,6 @@
     "devanagari": "पीएफआइ",
     "indicate_en": "pfis",
     "itrans_rom": "piephaai",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बीटा": {
-    "devanagari": "बीटा",
-    "indicate_en": "beeta",
-    "itrans_rom": "bita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17240,13 +15644,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "रिकंस्ट्रक्शन": {
-    "devanagari": "रिकंस्ट्रक्शन",
-    "indicate_en": "reconstruction",
-    "itrans_rom": "rikamstrakshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "वर्कर्स": {
     "devanagari": "वर्कर्स",
     "indicate_en": "workers",
@@ -17254,24 +15651,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "कॉस्ट्यूम": {
-    "devanagari": "कॉस्ट्यूम",
-    "indicate_en": "costume",
-    "itrans_rom": "kastyuma",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इंजिनियरिंग": {
     "devanagari": "इंजिनियरिंग",
     "indicate_en": "engineeyaring",
     "itrans_rom": "imjiniyarimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ओरिजनल": {
-    "devanagari": "ओरिजनल",
-    "indicate_en": "orijanal",
-    "itrans_rom": "orijanala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17310,13 +15693,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "क्लियर": {
-    "devanagari": "क्लियर",
-    "indicate_en": "clear",
-    "itrans_rom": "kliyara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "पिलर्स": {
     "devanagari": "पिलर्स",
     "indicate_en": "pilars",
@@ -17342,13 +15718,6 @@
     "devanagari": "इंपोर्टर",
     "indicate_en": "importer",
     "itrans_rom": "importara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "माइलस्टोन": {
-    "devanagari": "माइलस्टोन",
-    "indicate_en": "milestone",
-    "itrans_rom": "mailastona",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17384,20 +15753,6 @@
     "devanagari": "सैचुरेशन",
     "indicate_en": "saturation",
     "itrans_rom": "saichureshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ब्रदर": {
-    "devanagari": "ब्रदर",
-    "indicate_en": "bradar",
-    "itrans_rom": "bradara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वोटर": {
-    "devanagari": "वोटर",
-    "indicate_en": "votar",
-    "itrans_rom": "votara",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17499,13 +15854,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सॉफ्ट": {
-    "devanagari": "सॉफ्ट",
-    "indicate_en": "soft",
-    "itrans_rom": "saphta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कम्यूनिटी": {
     "devanagari": "कम्यूनिटी",
     "indicate_en": "community",
@@ -17534,17 +15882,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डॉक्यूमेंट": {
-    "devanagari": "डॉक्यूमेंट",
-    "indicate_en": "document",
-    "itrans_rom": "dakyumemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "टूरिज्‍म": {
-    "devanagari": "टूरिज्‍म",
-    "indicate_en": "turizhm",
-    "itrans_rom": "turijma",
+  "आईएमएफ": {
+    "devanagari": "आईएमएफ",
+    "indicate_en": "imf",
+    "itrans_rom": "aiemaepha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17562,27 +15903,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "फ्रूट": {
-    "devanagari": "फ्रूट",
-    "indicate_en": "froot",
-    "itrans_rom": "phruta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लिटिल": {
-    "devanagari": "लिटिल",
-    "indicate_en": "little",
-    "itrans_rom": "litila",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लाइफस्टाइल": {
-    "devanagari": "लाइफस्टाइल",
-    "indicate_en": "lifestyle",
-    "itrans_rom": "laiphastaila",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "फार्मिंग": {
     "devanagari": "फार्मिंग",
     "indicate_en": "forming",
@@ -17590,31 +15910,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "इनोवेटिव": {
-    "devanagari": "इनोवेटिव",
-    "indicate_en": "inovative",
-    "itrans_rom": "inovetiva",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डिश": {
-    "devanagari": "डिश",
-    "indicate_en": "dish",
-    "itrans_rom": "disha",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्टार्टअप्स": {
     "devanagari": "स्टार्टअप्स",
     "indicate_en": "startups",
     "itrans_rom": "startaapsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "टैप": {
-    "devanagari": "टैप",
-    "indicate_en": "tap",
-    "itrans_rom": "taipa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17629,20 +15928,6 @@
     "devanagari": "ट्रांजिशन",
     "indicate_en": "transision",
     "itrans_rom": "tramjishana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "प्रॉसेस": {
-    "devanagari": "प्रॉसेस",
-    "indicate_en": "proses",
-    "itrans_rom": "prasesa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "टेक्नालजी": {
-    "devanagari": "टेक्नालजी",
-    "indicate_en": "technolizy",
-    "itrans_rom": "teknalaji",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17688,24 +15973,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "नॉर्मल": {
-    "devanagari": "नॉर्मल",
-    "indicate_en": "normal",
-    "itrans_rom": "narmala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एक्‍शन": {
     "devanagari": "एक्‍शन",
     "indicate_en": "ekshan",
     "itrans_rom": "ekshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "बैट": {
-    "devanagari": "बैट",
-    "indicate_en": "bait",
-    "itrans_rom": "baita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17786,13 +16057,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "पोलर": {
-    "devanagari": "पोलर",
-    "indicate_en": "polar",
-    "itrans_rom": "polara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्नाइपर": {
     "devanagari": "स्नाइपर",
     "indicate_en": "sniper",
@@ -17821,24 +16085,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "स्टेंट": {
-    "devanagari": "स्टेंट",
-    "indicate_en": "staten",
-    "itrans_rom": "stemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "आर्म्ड": {
     "devanagari": "आर्म्ड",
     "indicate_en": "armed",
     "itrans_rom": "armda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "जर्नलिस्ट्स": {
-    "devanagari": "जर्नलिस्ट्स",
-    "indicate_en": "gernalists",
-    "itrans_rom": "jarnalistsa",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17874,13 +16124,6 @@
     "devanagari": "फ्रीज",
     "indicate_en": "freez",
     "itrans_rom": "phrija",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्विच": {
-    "devanagari": "स्विच",
-    "indicate_en": "switch",
-    "itrans_rom": "svicha",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -17947,13 +16190,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "अनलॉफुल": {
-    "devanagari": "अनलॉफुल",
-    "indicate_en": "unlawfull",
-    "itrans_rom": "analaphula",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "रिसाइक्लिंग": {
     "devanagari": "रिसाइक्लिंग",
     "indicate_en": "recycling",
@@ -17979,13 +16215,6 @@
     "devanagari": "आट्र्स",
     "indicate_en": "autrs",
     "itrans_rom": "atrsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इस्टेट": {
-    "devanagari": "इस्टेट",
-    "indicate_en": "istate",
-    "itrans_rom": "isteta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -18045,20 +16274,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "बॉन्डिंग": {
-    "devanagari": "बॉन्डिंग",
-    "indicate_en": "bonding",
-    "itrans_rom": "bandimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्टॉक्स": {
-    "devanagari": "स्टॉक्स",
-    "indicate_en": "stocks",
-    "itrans_rom": "staksa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "माडर्न": {
     "devanagari": "माडर्न",
     "indicate_en": "madarn",
@@ -18080,13 +16295,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "ट्रांसपोर्टेशन": {
-    "devanagari": "ट्रांसपोर्टेशन",
-    "indicate_en": "transportation",
-    "itrans_rom": "tramsaporteshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "कोस्टल": {
     "devanagari": "कोस्टल",
     "indicate_en": "costal",
@@ -18101,13 +16309,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "डॉक्युमेंट्स": {
-    "devanagari": "डॉक्युमेंट्स",
-    "indicate_en": "documents",
-    "itrans_rom": "dakyumemtsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "माइक्रोब्लागिंग": {
     "devanagari": "माइक्रोब्लागिंग",
     "indicate_en": "microblagsing",
@@ -18119,13 +16320,6 @@
     "devanagari": "एसोसिएट्स",
     "indicate_en": "associates",
     "itrans_rom": "esosietsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डिजीटल": {
-    "devanagari": "डिजीटल",
-    "indicate_en": "digital",
-    "itrans_rom": "dijitala",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -18164,24 +16358,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "सॉन्‍ग": {
-    "devanagari": "सॉन्‍ग",
-    "indicate_en": "song",
-    "itrans_rom": "sanga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "इन्फेन्ट्री": {
     "devanagari": "इन्फेन्ट्री",
     "indicate_en": "infantry",
     "itrans_rom": "inphentri",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ऑटोमेटेड": {
-    "devanagari": "ऑटोमेटेड",
-    "indicate_en": "autemated",
-    "itrans_rom": "tometeda",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -18196,13 +16376,6 @@
     "devanagari": "पॉजीटिव",
     "indicate_en": "positive",
     "itrans_rom": "pajitiva",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "क्लाइंट": {
-    "devanagari": "क्लाइंट",
-    "indicate_en": "client",
-    "itrans_rom": "klaimta",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -18227,13 +16400,6 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "वैक्‍सीनेशन": {
-    "devanagari": "वैक्‍सीनेशन",
-    "indicate_en": "vaccinations",
-    "itrans_rom": "vaiksineshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "एक्ट्रसे": {
     "devanagari": "एक्ट्रसे",
     "indicate_en": "aktrase",
@@ -18241,318 +16407,10 @@
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
-  "शोज": {
-    "devanagari": "शोज",
-    "indicate_en": "shoj",
-    "itrans_rom": "shoja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
   "स्ट्रेटजिक": {
     "devanagari": "स्ट्रेटजिक",
     "indicate_en": "strategic",
     "itrans_rom": "stretajika",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "वेटलिफ्टर": {
-    "devanagari": "वेटलिफ्टर",
-    "indicate_en": "wetelifter",
-    "itrans_rom": "vetaliphtara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मिनिस्ट्रियल": {
-    "devanagari": "मिनिस्ट्रियल",
-    "indicate_en": "ministrial",
-    "itrans_rom": "ministriyala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आइसोलेटेड": {
-    "devanagari": "आइसोलेटेड",
-    "indicate_en": "isolated",
-    "itrans_rom": "aisoleteda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सेरेमनी": {
-    "devanagari": "सेरेमनी",
-    "indicate_en": "seremani",
-    "itrans_rom": "seremani",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीसीटीवी": {
-    "devanagari": "सीसीटीवी",
-    "indicate_en": "cctv",
-    "itrans_rom": "sisitivi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फुटेज": {
-    "devanagari": "फुटेज",
-    "indicate_en": "footage",
-    "itrans_rom": "phuteja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "अलायंस": {
-    "devanagari": "अलायंस",
-    "indicate_en": "alayans",
-    "itrans_rom": "alayamsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रेगुलेटर": {
-    "devanagari": "रेगुलेटर",
-    "indicate_en": "regulator",
-    "itrans_rom": "reguletara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीपीसीटी": {
-    "devanagari": "सीपीसीटी",
-    "indicate_en": "cpct",
-    "itrans_rom": "sipisiti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सिटीजंस": {
-    "devanagari": "सिटीजंस",
-    "indicate_en": "citizens",
-    "itrans_rom": "sitijamsa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आर्किटेक्चर": {
-    "devanagari": "आर्किटेक्चर",
-    "indicate_en": "architecture",
-    "itrans_rom": "arkitekchara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "करेक्शन": {
-    "devanagari": "करेक्शन",
-    "indicate_en": "correction",
-    "itrans_rom": "karekshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एप्टीट्यूट": {
-    "devanagari": "एप्टीट्यूट",
-    "indicate_en": "aptitute",
-    "itrans_rom": "eptityuta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रेट-लिस्ट": {
-    "devanagari": "रेट-लिस्ट",
-    "indicate_en": "ratebalists",
-    "itrans_rom": "retalista",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "फील्डिंग": {
-    "devanagari": "फील्डिंग",
-    "indicate_en": "fielding",
-    "itrans_rom": "phildimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सीडी": {
-    "devanagari": "सीडी",
-    "indicate_en": "cd",
-    "itrans_rom": "sidi",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मिलाग्रो": {
-    "devanagari": "मिलाग्रो",
-    "indicate_en": "milagro",
-    "itrans_rom": "milagro",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मर्चेंट": {
-    "devanagari": "मर्चेंट",
-    "indicate_en": "merchant",
-    "itrans_rom": "marchemta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "परफॉर्मेन्स": {
-    "devanagari": "परफॉर्मेन्स",
-    "indicate_en": "performance",
-    "itrans_rom": "parapharmensa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "प्रिंटर": {
-    "devanagari": "प्रिंटर",
-    "indicate_en": "printer",
-    "itrans_rom": "primtara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लीकेज": {
-    "devanagari": "लीकेज",
-    "indicate_en": "leakes",
-    "itrans_rom": "likeja",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ब्रांड": {
-    "devanagari": "ब्रांड",
-    "indicate_en": "brand",
-    "itrans_rom": "bramda",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सैनिटेशन": {
-    "devanagari": "सैनिटेशन",
-    "indicate_en": "sanitation",
-    "itrans_rom": "sainiteshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एक्टिविटी": {
-    "devanagari": "एक्टिविटी",
-    "indicate_en": "activity",
-    "itrans_rom": "ektiviti",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मिनिमम": {
-    "devanagari": "मिनिमम",
-    "indicate_en": "minimom",
-    "itrans_rom": "minimama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "हॉप": {
-    "devanagari": "हॉप",
-    "indicate_en": "hop",
-    "itrans_rom": "hapa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "सब्सक्राइबर": {
-    "devanagari": "सब्सक्राइबर",
-    "indicate_en": "subscribed",
-    "itrans_rom": "sabsakraibara",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "रेप": {
-    "devanagari": "रेप",
-    "indicate_en": "rep",
-    "itrans_rom": "repa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लेंडिंग": {
-    "devanagari": "लेंडिंग",
-    "indicate_en": "lending",
-    "itrans_rom": "lemdimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लिस्टिंग": {
-    "devanagari": "लिस्टिंग",
-    "indicate_en": "listing",
-    "itrans_rom": "listimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मैन्युअल": {
-    "devanagari": "मैन्युअल",
-    "indicate_en": "manuel",
-    "itrans_rom": "mainyuala",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "यूरेनियम": {
-    "devanagari": "यूरेनियम",
-    "indicate_en": "uranium",
-    "itrans_rom": "yureniyama",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "डाइमेंशन": {
-    "devanagari": "डाइमेंशन",
-    "indicate_en": "dimension",
-    "itrans_rom": "daimemshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "लॉगिन": {
-    "devanagari": "लॉगिन",
-    "indicate_en": "login",
-    "itrans_rom": "lagina",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्टीरियो": {
-    "devanagari": "स्टीरियो",
-    "indicate_en": "stereo",
-    "itrans_rom": "stiriyo",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "ऑल-न्यू": {
-    "devanagari": "ऑल-न्यू",
-    "indicate_en": "allonyu",
-    "itrans_rom": "lanyu",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "यूनिवर्सिटीज": {
-    "devanagari": "यूनिवर्सिटीज",
-    "indicate_en": "universities",
-    "itrans_rom": "yunivarsitija",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "एप्लिकेशन्स": {
-    "devanagari": "एप्लिकेशन्स",
-    "indicate_en": "applications",
-    "itrans_rom": "eplikeshansa",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "कैसीनो": {
-    "devanagari": "कैसीनो",
-    "indicate_en": "cassino",
-    "itrans_rom": "kaisino",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "आर्गेनाईजेशन": {
-    "devanagari": "आर्गेनाईजेशन",
-    "indicate_en": "organization",
-    "itrans_rom": "argenaijeshana",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "मैपिंग": {
-    "devanagari": "मैपिंग",
-    "indicate_en": "mapping",
-    "itrans_rom": "maipimga",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "इनवर्ट": {
-    "devanagari": "इनवर्ट",
-    "indicate_en": "invert",
-    "itrans_rom": "inavarta",
-    "source": "comi_lingua_human",
-    "assigned_label": "EN"
-  },
-  "स्प्लिट": {
-    "devanagari": "स्प्लिट",
-    "indicate_en": "split",
-    "itrans_rom": "splita",
     "source": "comi_lingua_human",
     "assigned_label": "EN"
   },
@@ -18570,6 +16428,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "असाइन": {
+    "devanagari": "असाइन",
+    "indicate_en": "assign",
+    "itrans_rom": "asaina",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "असाइनमेंट": {
     "devanagari": "असाइनमेंट",
     "indicate_en": "assignment",
@@ -18577,10 +16442,17 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "आदर": {
-    "devanagari": "आदर",
-    "indicate_en": "adar",
-    "itrans_rom": "adara",
+  "आइटम्स": {
+    "devanagari": "आइटम्स",
+    "indicate_en": "items",
+    "itrans_rom": "aitamsa",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "आगे": {
+    "devanagari": "आगे",
+    "indicate_en": "age",
+    "itrans_rom": "age",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -18738,6 +16610,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "एक्स्ट्रैक्ट": {
+    "devanagari": "एक्स्ट्रैक्ट",
+    "indicate_en": "extract",
+    "itrans_rom": "ekstraikta",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "एक्स्पोर्ट": {
     "devanagari": "एक्स्पोर्ट",
     "indicate_en": "export",
@@ -18759,6 +16638,20 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "एडिट": {
+    "devanagari": "एडिट",
+    "indicate_en": "edit",
+    "itrans_rom": "edita",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "एनालिसिस": {
+    "devanagari": "एनालिसिस",
+    "indicate_en": "analysis",
+    "itrans_rom": "enalisisa",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "एनोटेशन्स": {
     "devanagari": "एनोटेशन्स",
     "indicate_en": "annotations",
@@ -18770,6 +16663,13 @@
     "devanagari": "एप्लिकेशन",
     "indicate_en": "application",
     "itrans_rom": "eplikeshana",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "एप्लिकेशन्स": {
+    "devanagari": "एप्लिकेशन्स",
+    "indicate_en": "applications",
+    "itrans_rom": "eplikeshansa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -18829,13 +16729,6 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "कनेक्टर्स": {
-    "devanagari": "कनेक्टर्स",
-    "indicate_en": "connectors",
-    "itrans_rom": "kanektarsa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
   "कमांड्स": {
     "devanagari": "कमांड्स",
     "indicate_en": "command",
@@ -18847,13 +16740,6 @@
     "devanagari": "कम्पोज़ीशन्स",
     "indicate_en": "compositions",
     "itrans_rom": "kampozishansa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "करे्ं": {
-    "devanagari": "करे्ं",
-    "indicate_en": "karen",
-    "itrans_rom": "karem",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -18941,13 +16827,6 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "क्लिक्क": {
-    "devanagari": "क्लिक्क",
-    "indicate_en": "click",
-    "itrans_rom": "klikka",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
   "क्लिपिंग": {
     "devanagari": "क्लिपिंग",
     "indicate_en": "clipping",
@@ -18973,13 +16852,6 @@
     "devanagari": "क्लोजिंग",
     "indicate_en": "closing",
     "itrans_rom": "klojimga",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "क्लोराइड": {
-    "devanagari": "क्लोराइड",
-    "indicate_en": "chlorine",
-    "itrans_rom": "kloraida",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19025,6 +16897,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "ग्रुप्स": {
+    "devanagari": "ग्रुप्स",
+    "indicate_en": "groups",
+    "itrans_rom": "grupsa",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "जम्पर": {
     "devanagari": "जम्पर",
     "indicate_en": "jumper",
@@ -19036,13 +16915,6 @@
     "devanagari": "ज़िप",
     "indicate_en": "zip",
     "itrans_rom": "zipa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "ज़ीरो": {
-    "devanagari": "ज़ीरो",
-    "indicate_en": "zero",
-    "itrans_rom": "ziro",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19092,13 +16964,6 @@
     "devanagari": "टूल्स",
     "indicate_en": "tools",
     "itrans_rom": "tulsa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "टैग्स": {
-    "devanagari": "टैग्स",
-    "indicate_en": "tags",
-    "itrans_rom": "taigsa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19200,6 +17065,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "डॉक्यूमेंट": {
+    "devanagari": "डॉक्यूमेंट",
+    "indicate_en": "document",
+    "itrans_rom": "dakyumemta",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "डॉट्स": {
     "devanagari": "डॉट्स",
     "indicate_en": "dots",
@@ -19249,6 +17121,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "नोट": {
+    "devanagari": "नोट",
+    "indicate_en": "note",
+    "itrans_rom": "nota",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "पाथ": {
     "devanagari": "पाथ",
     "indicate_en": "path",
@@ -19270,10 +17149,10 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "पीरिऑडिक": {
-    "devanagari": "पीरिऑडिक",
-    "indicate_en": "periodic",
-    "itrans_rom": "piridika",
+  "पेजेस": {
+    "devanagari": "पेजेस",
+    "indicate_en": "pages",
+    "itrans_rom": "pejesa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19281,13 +17160,6 @@
     "devanagari": "पेनल",
     "indicate_en": "penal",
     "itrans_rom": "penala",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "पेपर": {
-    "devanagari": "पेपर",
-    "indicate_en": "paper",
-    "itrans_rom": "pepara",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19312,10 +17184,24 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "पैरामीटर्स": {
+    "devanagari": "पैरामीटर्स",
+    "indicate_en": "parameters",
+    "itrans_rom": "pairamitarsa",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "पॉइंटर": {
     "devanagari": "पॉइंटर",
     "indicate_en": "pointer",
     "itrans_rom": "paimtara",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "पॉइंट्स": {
+    "devanagari": "पॉइंट्स",
+    "indicate_en": "points",
+    "itrans_rom": "paimtsa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19333,10 +17219,10 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "पोजिशन": {
-    "devanagari": "पोजिशन",
-    "indicate_en": "position",
-    "itrans_rom": "pojishana",
+  "पोलर": {
+    "devanagari": "पोलर",
+    "indicate_en": "polar",
+    "itrans_rom": "polara",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19361,10 +17247,10 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "प्रोटॉन": {
-    "devanagari": "प्रोटॉन",
-    "indicate_en": "proton",
-    "itrans_rom": "protana",
+  "प्रोटीन": {
+    "devanagari": "प्रोटीन",
+    "indicate_en": "protien",
+    "itrans_rom": "protina",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19414,6 +17300,13 @@
     "devanagari": "प्वाइंट्स",
     "indicate_en": "points",
     "itrans_rom": "pvaimtsa",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "फंक्शन्स": {
+    "devanagari": "फंक्शन्स",
+    "indicate_en": "functions",
+    "itrans_rom": "phamkshansa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19487,6 +17380,20 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "फिज़िकल": {
+    "devanagari": "फिज़िकल",
+    "indicate_en": "physical",
+    "itrans_rom": "phizikala",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "फिल्ड": {
+    "devanagari": "फिल्ड",
+    "indicate_en": "field",
+    "itrans_rom": "philda",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "फिल्ड्स": {
     "devanagari": "फिल्ड्स",
     "indicate_en": "fields",
@@ -19494,17 +17401,24 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "फीडबैक": {
+    "devanagari": "फीडबैक",
+    "indicate_en": "feedback",
+    "itrans_rom": "phidabaika",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "फॉरवर्ड": {
+    "devanagari": "फॉरवर्ड",
+    "indicate_en": "forward",
+    "itrans_rom": "pharavarda",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "फॉर्मेटेड": {
     "devanagari": "फॉर्मेटेड",
     "indicate_en": "formatted",
     "itrans_rom": "pharmeteda",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "फॉर्म्स": {
-    "devanagari": "फॉर्म्स",
-    "indicate_en": "forms",
-    "itrans_rom": "pharmsa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19648,6 +17562,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "मेथड": {
+    "devanagari": "मेथड",
+    "indicate_en": "method",
+    "itrans_rom": "methada",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "मेनू": {
     "devanagari": "मेनू",
     "indicate_en": "menu",
@@ -19662,17 +17583,10 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "मैनिप्युलेशन": {
-    "devanagari": "मैनिप्युलेशन",
-    "indicate_en": "manipulation",
-    "itrans_rom": "mainipyuleshana",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "मॉलिक्यूल्स": {
-    "devanagari": "मॉलिक्यूल्स",
-    "indicate_en": "molecules",
-    "itrans_rom": "malikyulsa",
+  "मैन्यू": {
+    "devanagari": "मैन्यू",
+    "indicate_en": "manu",
+    "itrans_rom": "mainyu",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19715,13 +17629,6 @@
     "devanagari": "रिंग्स",
     "indicate_en": "rings",
     "itrans_rom": "rimgsa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
-  "रिकार्ड्स": {
-    "devanagari": "रिकार्ड्स",
-    "indicate_en": "records",
-    "itrans_rom": "rikardsa",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19837,6 +17744,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "लॉगिन": {
+    "devanagari": "लॉगिन",
+    "indicate_en": "login",
+    "itrans_rom": "lagina",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "लोंगिट्यूड": {
     "devanagari": "लोंगिट्यूड",
     "indicate_en": "longitude",
@@ -19865,10 +17779,10 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "विन्डोज़": {
-    "devanagari": "विन्डोज़",
-    "indicate_en": "windows",
-    "itrans_rom": "vindoza",
+  "विंडोज": {
+    "devanagari": "विंडोज",
+    "indicate_en": "window",
+    "itrans_rom": "vimdoja",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -19928,6 +17842,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "सम": {
+    "devanagari": "सम",
+    "indicate_en": "sam",
+    "itrans_rom": "sama",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "सर्कल": {
     "devanagari": "सर्कल",
     "indicate_en": "circle",
@@ -19949,6 +17870,13 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "साइड": {
+    "devanagari": "साइड",
+    "indicate_en": "side",
+    "itrans_rom": "saida",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "साईलैब": {
     "devanagari": "साईलैब",
     "indicate_en": "scilab",
@@ -19960,6 +17888,13 @@
     "devanagari": "साल्वेंट",
     "indicate_en": "solvent",
     "itrans_rom": "salvemta",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "सिग्नल": {
+    "devanagari": "सिग्नल",
+    "indicate_en": "signal",
+    "itrans_rom": "signala",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
@@ -20089,13 +18024,6 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
-  "स्ट्रिंग्स": {
-    "devanagari": "स्ट्रिंग्स",
-    "indicate_en": "strings",
-    "itrans_rom": "strimgsa",
-    "source": "indicate+en_vocab",
-    "assigned_label": "EN"
-  },
   "स्पेलिंग": {
     "devanagari": "स्पेलिंग",
     "indicate_en": "spelling",
@@ -20145,10 +18073,31 @@
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },
+  "स्विच": {
+    "devanagari": "स्विच",
+    "indicate_en": "switch",
+    "itrans_rom": "svicha",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
   "हटे": {
     "devanagari": "हटे",
     "indicate_en": "hate",
     "itrans_rom": "hate",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "हाईलाइट": {
+    "devanagari": "हाईलाइट",
+    "indicate_en": "highlight",
+    "itrans_rom": "hailaita",
+    "source": "indicate+en_vocab",
+    "assigned_label": "EN"
+  },
+  "हार्डवेयर": {
+    "devanagari": "हार्डवेयर",
+    "indicate_en": "hardware",
+    "itrans_rom": "hardaveyara",
     "source": "indicate+en_vocab",
     "assigned_label": "EN"
   },

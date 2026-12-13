@@ -26,10 +26,23 @@ def romanise_itran_clean(word: str) -> str:
     return _LATIN_CLEAN_RE.sub("", rom)
 
 
+def romanise_hinglish(word: str) -> str:
+    """Human-style Hinglish romanisation via Harvard-Kyoto with final schwa deletion & nasal n."""
+    hk = sans_transliterate(word, sanscript.DEVANAGARI, sanscript.HK)
+    # Strip implicit word-final short schwa 'a' (explicit 'aa'/'ा' is uppercase 'A' in HK)
+    if len(hk) > 2 and hk.endswith("a") and hk[-2] not in "aAiIuUeEoOMH":
+        hk = hk[:-1]
+    elif len(hk) > 3 and hk.endswith("aM") and hk[-3] not in "aAiIuUeEoOMH":
+        hk = hk[:-2] + "n"
+    hk = hk.replace("ch", "chh").replace("c", "ch").replace("S", "sh").replace("z", "sh")
+    hk = hk.replace("M", "n").replace("H", "h").replace("R", "ri")
+    return _LATIN_CLEAN_RE.sub("", hk.lower())
+
+
 def build_comi_lingua_priors(
     cl_path: Path,
 ) -> tuple[dict[str, str], set[str], set[str]]:
-    """Extract majority-label Devanagari words and English/Hindi vocabularies from COMI-LINGUA."""
+    """Extract majority-label Devanagari words and English/Hindi vocabularies from COMI-LINGUA train only."""
     dev_counts: dict[str, Counter[str]] = defaultdict(Counter)
     en_vocab: set[str] = set()
     hi_vocab: set[str] = set()
@@ -39,6 +52,8 @@ def build_comi_lingua_priors(
             if not line.strip():
                 continue
             row = json.loads(line)
+            if row.get("split") != "train":
+                continue
             for tok in row["tokens"]:
                 w = tok["token"].strip(".,?!|\"'()[]{}:;")
                 lbl = tok["label"]
@@ -77,17 +92,17 @@ def main() -> None:
         if line.strip()
     ]
 
-    # Collect Latin English words from mucs_core train/dev as well
+    # Collect Latin English words from mucs_core train only (no dev/blind leakage)
     for r in core_rows:
-        if r["core_split"] in ("train", "dev"):
+        if r["core_split"] == "train":
             for w in tokenise_words(r["transcript"]):
                 if word_script(w) == "Latin" and len(w) >= 3:
                     en_vocab.add(w.lower())
 
-    # Identify unique Devanagari words in train/dev not already in dev_prior
+    # Identify unique Devanagari words in train not already in dev_prior
     unknown_dev: set[str] = set()
     for r in core_rows:
-        if r["core_split"] in ("train", "dev"):
+        if r["core_split"] == "train":
             for w in tokenise_words(r["transcript"]):
                 if word_script(w) == "Devanagari" and w not in dev_prior:
                     unknown_dev.add(w)
@@ -125,21 +140,22 @@ def main() -> None:
     lex_path = args.results_dir / "en_in_dev_lexicon.json"
     lex_path.write_text(json.dumps(en_in_dev_lexicon, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Sample 200 pairs for F6 audit
+    # Sample 200 pairs for F6 audit (preserve existing human-audited sample if present)
     rng = random.Random(args.seed)
     all_pairs = list(en_in_dev_lexicon.values())
     sample_200 = rng.sample(all_pairs, min(200, len(all_pairs)))
     audit_path = args.results_dir / "lexicon_audit_200.csv"
-    with audit_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(
-            f,
-            fieldnames=["devanagari", "indicate_en", "itrans_rom", "source", "assigned_label", "human_ok"],
-        )
-        writer.writeheader()
-        for item in sample_200:
-            row = dict(item)
-            row["human_ok"] = ""
-            writer.writerow(row)
+    if not audit_path.exists():
+        with audit_path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["devanagari", "indicate_en", "itrans_rom", "source", "assigned_label", "human_ok"],
+            )
+            writer.writeheader()
+            for item in sample_200:
+                row = dict(item)
+                row["human_ok"] = ""
+                writer.writerow(row)
 
     # Label every word in mucs_core (train/dev corrected by lexicon; blind untouched except OTHER tagging)
     stats: Counter[str] = Counter()

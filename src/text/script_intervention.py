@@ -9,25 +9,31 @@ from typing import Any
 
 import joblib
 
-from src.align.lexicon import romanise_itran_clean
+from src.align.lexicon import romanise_hinglish, romanise_itran_clean
 from src.align.normalise import word_script
 from src.eval.metrics import compute_lid_metrics, compute_sdr
 from src.text.baselines import build_word_context_strings
 from src.text.script_randomised import build_en_to_dev_map
 
 
-def render_word(word: str, mode: str, en_to_dev: dict[str, str]) -> str:
+def render_word(
+    word: str,
+    mode: str,
+    en_to_dev: dict[str, str],
+    romaniser: str = "hinglish",
+) -> str:
     """Render a word under natural, all_dev, all_lat, or swapped."""
     if mode == "natural":
         return word
     scr = word_script(word)
+    rom_fn = romanise_hinglish if romaniser == "hinglish" else romanise_itran_clean
     if mode == "all_dev":
         return en_to_dev.get(word.lower(), word) if scr == "Latin" else word
     if mode == "all_lat":
-        return (romanise_itran_clean(word) or word) if scr == "Devanagari" else word
+        return (rom_fn(word) or word) if scr == "Devanagari" else word
     if mode == "swapped":
         if scr == "Devanagari":
-            return romanise_itran_clean(word) or word
+            return rom_fn(word) or word
         if scr == "Latin":
             return en_to_dev.get(word.lower(), word)
         return word
@@ -39,6 +45,7 @@ def predict_utterance_modes(
     vec: Any,
     clf: Any,
     en_to_dev: dict[str, str],
+    romaniser: str = "hinglish",
 ) -> dict[str, list[str]]:
     """Predict word labels under natural, full-utterance interventions, and target-word-only interventions."""
     modes = ("natural", "all_dev", "all_lat", "swapped")
@@ -52,7 +59,7 @@ def predict_utterance_modes(
 
     # Full-utterance interventions
     for m in modes:
-        rw = [render_word(w, m, en_to_dev) for w in words]
+        rw = [render_word(w, m, en_to_dev, romaniser=romaniser) for w in words]
         ctx = build_word_context_strings(rw, romanise=False)
         preds[f"full_{m}"] = clf.predict(vec.transform(ctx)).tolist()
 
@@ -61,7 +68,7 @@ def predict_utterance_modes(
         ctx_batch = []
         for i in range(len(words)):
             rw = list(words)
-            rw[i] = render_word(words[i], m, en_to_dev)
+            rw[i] = render_word(words[i], m, en_to_dev, romaniser=romaniser)
             ctx_batch.append(build_word_context_strings(rw, romanise=False)[i])
         preds[f"target_only_{m}"] = clf.predict(vec.transform(ctx_batch)).tolist()
 
@@ -72,6 +79,7 @@ def evaluate_model_interventions(
     rows: list[dict[str, Any]],
     model_path: Path,
     en_to_dev: dict[str, str],
+    romaniser: str = "hinglish",
 ) -> dict[str, Any]:
     bundle = joblib.load(model_path)
     vec, clf = bundle["vec"], bundle["clf"]
@@ -80,7 +88,7 @@ def evaluate_model_interventions(
     agg: dict[str, list[str]] = {}
     for r in rows:
         y_true.extend(r["word_labels"])
-        p = predict_utterance_modes(r["words"], vec, clf, en_to_dev)
+        p = predict_utterance_modes(r["words"], vec, clf, en_to_dev, romaniser=romaniser)
         for k, v in p.items():
             agg.setdefault(k, []).extend(v)
 
@@ -104,6 +112,7 @@ def main() -> None:
     parser.add_argument("--lexicon", type=Path, default=Path("results/phase2/en_in_dev_lexicon.json"))
     parser.add_argument("--t1-model", type=Path, default=Path("cache/t1_clean.joblib"))
     parser.add_argument("--t3-model", type=Path, default=Path("cache/t3_script_rand.joblib"))
+    parser.add_argument("--romaniser", default="hinglish", choices=["hinglish", "itrans"])
     parser.add_argument("--out-json", type=Path, default=Path("results/phase4/rq1_interventions_dev.json"))
     args = parser.parse_args()
 
@@ -117,9 +126,10 @@ def main() -> None:
 
     report = {
         "split": args.split,
+        "romaniser": args.romaniser,
         "num_utts": len(rows),
-        "t1": evaluate_model_interventions(rows, args.t1_model, en_to_dev),
-        "t3": evaluate_model_interventions(rows, args.t3_model, en_to_dev),
+        "t1": evaluate_model_interventions(rows, args.t1_model, en_to_dev, romaniser=args.romaniser),
+        "t3": evaluate_model_interventions(rows, args.t3_model, en_to_dev, romaniser=args.romaniser),
     }
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
