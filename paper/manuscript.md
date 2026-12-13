@@ -1,115 +1,112 @@
-# Language or Script? Word-Level Language Identification in Hindi–English Code-Switched Speech
+# Synthetic Script Swaps Overstate Script Augmentation in Hindi–English Word-Level Language Identification
 
-**Author:** Pratyush (Sole Author, Final-Year B.Tech. ECE)  
+**Author:** Pratyush (Final-Year B.Tech. ECE)  
 **Code & Reproducibility:** [github.com/Pratyush426/scriptlid](https://github.com/Pratyush426/scriptlid)
 
 ---
 
 ## Abstract
 
-Word-level language identification (LID) in Hindi–English (Hinglish) code-switched speech is commonly evaluated on mixed-script reference transcripts where Hindi is written in Devanagari and English in Latin. Under such conditions, text-based classifiers can achieve near-perfect accuracy simply by detecting Unicode script rather than language identity. We test this hypothesis through pre-registered, causal script-swap interventions (`natural`, `all-Devanagari`, `all-Latin`, and `swapped`), real-world ASR evaluation (`openai/whisper-medium` with `language=auto`), a pretrained multilingual transformer baseline (`xlm-roberta-base`), and a frozen self-supervised acoustic probe (`facebook/wav2vec2-xls-r-300m`) on a strictly speaker-disjoint split of MUCS 2021 Hindi–English (`8,963` train, `612` dev, `4,026` blind utterances across `35` lectures) alongside `4,996` naturally script-mismatched utterances from `COMI-LINGUA` (`97,908` tokens).
-
-On `mucs_blind` reference text (`46,711` tokens), a character n-gram classifier (`T1`) drops from **0.9957** Macro-F1 (natural) to **0.8122** (all-Latin) and **0.6552** (target-word-only swapped), exhibiting an **18.00%** Script Dependence Rate (SDR; **24.57%** full swap, $p_{\text{Holm}} < 0.001$). Even a pretrained `xlm-roberta-base` classifier exhibits a **2.55%** SDR (**5.77%** on English-to-Devanagari swaps). Script-randomised training (`T3`) cuts all-Latin SDR to **1.12%** in both `TF-IDF` (`0.9813` all-Latin F1, only `0.38` pts natural loss) and `XLM-R` (`0.9826` all-Latin F1). On **real Whisper ASR hypotheses** (`43,006` matched blind words), Whisper transcribes **73.96%** of English words in Devanagari (`75.30%` on dev), causing the script heuristic (`T0`) to collapse from `1.0000` to **0.6064** (`recall_en = 0.2604`) and `T1` to drop to **0.8457** (`recall_en = 0.6636`), while `T3` improves English recall to **0.7108** (`balanced_acc = 0.8270`). Similarly, on `COMI-LINGUA` test's `16,734` naturally script-mismatched tokens, `T3` improves Macro-F1 from **0.9118** to **0.9167** (`T0 = 0.0000`). Finally, without text or ASR, an `XLS-R-300M` Layer 18 MLP probe (`A1`) achieves **0.9171** Macro-F1 on `mucs_blind` (`46,707` aligned words)—outperforming text LID on Whisper ASR by **+7.14** points—but drops to **0.7481** (**−16.90** points, $p_{\text{Holm}} < 0.001$) when surrounding utterance audio is removed.
+Mixed-script Hindi–English (Hinglish) speech benchmarks such as MUCS 2021 transcribe Hindi in Devanagari and English in Latin, making a trivial Unicode script rule achieve **1.0000** Macro-F1 on `mucs_blind` by construction. When script conventions break—as in real `Whisper-medium` (`auto`) ASR outputs, where **73.96%** of spoken English words on `mucs_blind` are transcribed in Devanagari—script-based rules collapse (**0.6064** Macro-F1; English recall **0.2604**) and linear character $n$-gram classifiers (`T1`) degrade to **0.8457**. To test whether script-randomised training (`T3`) solves this failure, we evaluate `TF-IDF+LR` and `xlm-roberta-base` across (i) the same `ITRANS` romaniser used during training, (ii) an unseen human-style Hinglish romaniser, (iii) `16,734` naturally script-mismatched tokens in `COMI-LINGUA` (`4,996` test utterances), and (iv) `43,006` matched blind words from `Whisper-medium`. We find that **same-romaniser evaluation substantially overstates script augmentation**: `T3` reaches **0.9813** Macro-F1 on `ITRANS` but drops to **0.8909** on unseen Hinglish (`SDR = 9.54%`), while script-randomised `XLM-R` improves on `ITRANS` (`0.9688 → 0.9816`) yet **underperforms** un-randomised `XLM-R` on both unseen Hinglish (`0.9399` vs. `0.9486`) and naturally mismatched `COMI-LINGUA` (`0.9309` vs. `0.9444`). On `Whisper` blind transcripts, `T3` raises English recall (`0.6636 → 0.7091`) without beating `T1` in Macro-F1 (`0.8396` vs. `0.8457`). Finally, an `XLS-R-300M` Layer 18 acoustic probe using oracle `MMS_FA` word boundaries achieves **0.9171** Macro-F1 on full utterances and **0.8941** when both trained and tested on isolated word clips—showing that an earlier `-16.90`-point drop (`0.7481`) was largely train/test mismatch and the true utterance-context effect is **−2.30** points.
 
 ---
 
 ## 1. Introduction
 
-Code-switching—alternating between Hindi and English within a single utterance—is pervasive in Indian technical tutorials and conversational speech. Word-level Language Identification (LID) is an essential component for code-switched Automatic Speech Recognition (ASR), pronunciation modelling, and downstream NLP.
+Word-level Language Identification (LID) in Hindi–English (Hinglish) code-switched speech is an important component for multilingual ASR and downstream NLP. In standard benchmarks such as MUCS 2021 (Diwan et al., 2021), Hindi tokens are written in Devanagari and English tokens in Latin; indeed, on `mucs_blind`, a deterministic Unicode script heuristic (`T0`) achieves **1.0000** Macro-F1 by construction.
 
-However, standard code-switched speech benchmarks such as MUCS 2021 (Diwan et al., 2021) transcribe Hindi in Devanagari and English in Latin. On `mucs_blind`, a trivial Unicode script rule (`T0`: Devanagari $\to$ `HI`, Latin $\to$ `EN`) achieves **1.0000** Macro-F1. In real-world ASR outputs and romanised Hinglish, this assumption breaks down dramatically: as we show empirically, `Whisper-medium` (`language=auto`) transcribes **73.96%** of spoken English words on `mucs_blind` in Devanagari (e.g., *टूटूरियल* for *tutorial*, *वेब्साइट* for *website*).
+In real-world pipelines, however, script and language diverge. We show that `openai/whisper-medium` (`language=auto`, Radford et al., 2023) transcribes **73.96%** of spoken English words on `mucs_blind` in Devanagari, collapsing `T0` to **0.6064** Macro-F1. A natural remedy is **script-randomised training**: augmenting training text with transliterated tokens so classifiers ignore script. Yet our leak-free empirical evaluation reveals a cautionary finding: **synthetic swaps using the training romaniser (`ITRANS`) overstate what script augmentation achieves on unseen romanisation and real text.**
 
-We isolate **language identification** from **script identification** via five contributions:
-1. **Speaker- and sentence-disjoint MUCS audit:** ECAPA-TDNN speaker clustering (`0.65` cosine threshold) and exact text/audio-hash deduplication yield `core_train` (`16.26 h`), `core_dev` (`1.22 h`), and `core_blind` (`6.24 h`), plus a `2,882`-entry `EN_in_Devanagari` lexicon.
-2. **Causal script-swap interventions (RQ1):** Evaluating both `TF-IDF + LR` (`T1`) and `xlm-roberta-base` across `natural`, `all-Devanagari`, `all-Latin`, and `swapped` renderings.
-3. **Script-randomised training (RQ5):** Showing that independent per-token script randomisation ($p_{\text{swap}} = 0.5$) reduces SDR to **1.12%** in both `T3` and `XLM-R-Rand`, while improving accuracy on `16,734` naturally script-mismatched tokens in `COMI-LINGUA`.
-4. **Real Whisper ASR evaluation:** Quantifying `Whisper-medium` (`auto`) script policy on `4,026` blind utterances and showing `T0`/`T1` degradation on real ASR transcripts.
-5. **Acoustic probing & context ablation (RQ4):** Probing `XLS-R-300M` layers `{6, 12, 18, 24}` on `MMS_FA` forced-aligned word intervals and demonstrating via isolated-word ablation that acoustic word-level LID depends heavily on utterance-level context (`0.9171 → 0.7481`).
+Our contributions are:
+1. **Leak-free evaluation across synthetic and real script mismatches:** We pair a speaker- and sentence-disjoint split of MUCS 2021 (`4,026` blind utterances, `35` lectures) with `COMI-LINGUA` (`4,996` test utterances containing `16,734` naturally script-mismatched tokens) and real `Whisper-medium` ASR hypotheses (`43,006` matched blind words), fixing a prior lexicon leak so only training splits inform auxiliary vocabularies.
+2. **Exposing same-romaniser evaluation bias:** We compare `TF-IDF+LR` (`T1`/`T3`) and `xlm-roberta-base` (`XLM-R`/`XLM-R-Rand`, Conneau et al., 2020) on both `ITRANS` (seen during training) and an unseen human-style Hinglish romaniser, showing that `T3` loses `+9.04` Macro-F1 points (`0.9813 → 0.8909`) and `XLM-R-Rand` falls behind plain `XLM-R` on unseen Hinglish and real `COMI-LINGUA`.
+3. **Unconfounded acoustic probing:** Using `XLS-R-300M` (Babu et al., 2022) with oracle `MMS_FA` (Pratap et al., 2024) word boundaries, we separate train/test distribution mismatch (`0.7481`) from true utterance-context reliance (`0.9171` full-trained/full-tested vs. `0.8941` isolated-trained/isolated-tested).
 
 ---
 
 ## 2. Related Work
 
-- **Code-Switched Speech Benchmarks:** MUCS 2021 (Diwan et al., 2021) established Hindi–English code-switched ASR benchmarks from Spoken Tutorials, though prior analyses noted speaker/sentence overlaps between train and test (Wiesner et al., 2021). `COMI-LINGUA` provides human-annotated token-level LID in the same Spoken Tutorial domain, capturing naturally occurring `EN_in_Devanagari` and `HI_in_Latin`.
-- **Script Shortcuts vs. Multilingual Encoders:** Character n-gram classifiers and multilingual transformers (`XLM-R`; Conneau et al., 2020) are widely used for code-switched text LID, yet mixed-script training can induce spurious reliance on Unicode block identity.
-- **Self-Supervised Acoustic Probing:** `XLS-R-300M` (Babu et al., 2022) encodes cross-lingual phonetic and lexical cues in intermediate-to-upper layers, making it a natural script-free alternative to text LID—provided utterance-level context leakage is explicitly measured.
+- **MUCS 2021 & Transliteration Noise:** Diwan et al. (2021) introduced the MUCS 2021 Hindi–English Spoken Tutorial ASR benchmark, editing blind references so English words appear in Latin. Wiesner et al. (2021) documented noisy transliterations and training timestamp misalignments in MUCS 2021 and used Transliterated WER to evaluate across inconsistent scripts.
+- **Naturally Code-Mixed Text (`COMI-LINGUA`):** `COMI-LINGUA` (LingoIITGN, 2024) provides human-annotated token-level LID across **news portals, X, YouTube, and political/government channels** (a different domain from MUCS Spoken Tutorials), explicitly preserving English borrowings in Devanagari and romanised Hindi in Latin.
+- **Self-Supervised Speech Probing:** `XLS-R-300M` (Babu et al., 2022) learns cross-lingual acoustic representations across transformer layers, which we probe at the word level under both full-utterance and matched isolated-word training.
 
 ---
 
-## 3. Dataset Audit & Speaker-Disjoint Splits
+## 3. Datasets, Audits & Splits
 
-### 3.1 MUCS 2021 Audit & Overlap Removal
-From raw `MUCS` train (`52,825` utterances, `89.55 h`) and `MUCS` blind (`4,026` utterances, `6.24 h`, `35` lectures), we computed `speechbrain/spkrec-ecapa-voxceleb` embeddings over `586` recordings. At a conservative cosine distance threshold of `0.65`, we removed all `5` blind-speaker clusters (`41,427` utterances / `70.27 h`) and duplicate sentences/audio hashes, leaving:
-- **Core Train:** `8,963` utterances (`16.2581 h`, conservative ECAPA-merged cluster `spk_0005`).
-- **Core Dev:** `612` utterances (`1.2233 h`, `4` unseen speakers).
-- **Core Blind:** `4,026` utterances (`6.2353 h`, `5` unseen speakers, `35` lectures).
+### 3.1 MUCS 2021 Speaker- and Text-Disjoint Split
+From raw MUCS 2021 (`52,825` train utterances / `89.55 h`, `4,026` blind utterances / `6.24 h`, `35` lectures), we extracted `ECAPA-TDNN` (`speechbrain/spkrec-ecapa-voxceleb`, Desplanques et al., 2020) embeddings over `586` recordings (one representative segment per recording). At a conservative cosine distance threshold of `0.65`, we removed all `5` blind-speaker clusters (`41,427` utterances / `70.27 h`) and `1,823` text-overlapping utterances from training, leaving:
+- **Core Train:** `8,963` utterances (`16.26 h`, merged cluster `spk_0005`).
+- **Core Dev:** `612` utterances (`1.22 h`, `4` unseen speaker clusters across `6` recordings).
+- **Core Blind:** `4,026` utterances (`6.24 h`, `5` unseen speaker clusters, `35` lectures).
 
-### 3.2 Lexicon Correction & `COMI-LINGUA` Deduplication
-A pre-fix `500`-word stratified audit (`Gate G1`) yielded `0.8825` script-vs-gold agreement (`15` `OTHER` excluded), failing `>= 0.97` solely because `55` `EN_in_Devanagari` tokens had `0.0` script agreement. We built `en_in_dev_lexicon.json` (`2,882` entries: `2,651` from `COMI-LINGUA` human majority-vote annotations + `231` from `IndicATE`), correcting `7,331` tokens in `core_train` and `169` in `core_dev`. A `200`-entry manual audit (`lexicon_audit_200.csv` / `lexicon_audit_zero_reasons.csv`) showed `125/200` (`62.5%`) exact `indicate_en` gloss matches, `58` noisy/misspelled English transliterations, `11` inflectional form mismatches, and only `6/200` (`3.0%`) wrong or ambiguous `EN` assignments (`194/200 = 97.0%` `EN` label validity). `COMI-LINGUA` (`LID`) was deduplicated against MUCS test/blind, retaining `26,239` train and `4,996` test utterances (`97,908` binary `HI`/`EN` test tokens, including `6,021` `EN_in_Devanagari` and `10,713` `HI_in_Latin`).
+### 3.2 Lexicon & Audit Records
+A pre-fix `500`-word sample (`label_audit_500.csv`, AI-pre-annotated and spot-checked by the author) showed `0.8825` script-vs-gold agreement (`15` `OTHER` excluded), failing `>= 0.97` because `55` `EN_in_Devanagari` tokens had `0.0` script agreement. To correct training/dev Devanagari English loanwords without test leakage, we built `en_in_dev_lexicon.json` (`2,589` entries: `2,345` from `COMI-LINGUA` **train only** + `244` from `IndicATE` matched against `MUCS` train), correcting `7,329` tokens in `core_train` and `170` in `core_dev` (blind labels remain untouched). A manual `200`-entry audit (`lexicon_audit_200.csv` / `lexicon_audit_zero_reasons.csv`) found `125/200` (`62.5%`) exact `IndicATE` glosses, `58` noisy English transliterations, `11` form mismatches, and `6/200` (`3.0%`) wrong/ambiguous entries (`194/200 = 97.0%` `EN` label validity). `COMI-LINGUA` (`LID`) was deduplicated against MUCS test/blind, retaining `26,239` train and `4,996` test utterances (`97,908` binary `HI`/`EN` test tokens, including `6,021` `EN_in_Devanagari` and `10,713` `HI_in_Latin`).
 
 ---
 
-## 4. Methodology & Pre-Registered Protocol
+## 4. Models, Interventions & Evaluation
 
-- **Metrics:** For binary tokens ($y_i \in \{\text{HI}, \text{EN}\}$), we report Macro-F1, Balanced Accuracy, per-class recall, **Script Dependence Rate** ($\text{SDR} = \frac{1}{N}\sum \mathbb{I}[\hat{y}_i(\text{nat}) \neq \hat{y}_i(r)]$), **Script Gap** ($\Delta_{\text{script}} = \text{MacroF1}(\text{nat}) - \text{MacroF1}(r)$), and **ASR Script Policy** (`en_in_dev_rate`, `hi_in_lat_rate`, `deletion_rate` via Levenshtein alignment on romanised forms).
-- **Text & Transformer Models:**
+- **Models:**
   - `T0`: Unicode script rule (`Devanagari -> HI`, else `EN`).
-  - `T1`: Char n-gram TF-IDF (`2–5` target, `2–4` $\pm 1$ context) + balanced Logistic Regression ($C=2.0$) on `COMI-LINGUA` train.
-  - `T3`: Script-randomised `T1` ($p_{\text{swap}} = 0.5$ per token).
-  - `XLM-R` / `XLM-R-Rand`: `xlm-roberta-base` token classification (`2` epochs, `lr=3e-5`, `fp16`) trained on natural vs. script-randomised `COMI-LINGUA` train.
-- **Acoustic Probe (`A1`) & Whisper ASR:**
-  - `A1`: Frozen `facebook/wav2vec2-xls-r-300m` mean-pooled over `MMS_FA` forced-aligned word intervals (`105,883` train, `7,692` dev, `46,707` blind words), classified by standardised LR and 256-unit MLP across seeds `{42, 43, 44}`.
-  - `Whisper`: `openai/whisper-medium` (`language=auto`, `beam_size=1`) on `core_dev` (`612` utts) and `core_blind` (`4,026` utts).
-- **Statistics:** `1,000`-resample lecture-level cluster bootstrap (`35` blind lectures, seed `42`) for 95% CIs and Holm–Bonferroni step-down correction ($\alpha=0.05$).
+  - `T1`: Char $n$-gram TF-IDF (`2–5` target, `2–4` $\pm 1$ context) + balanced Logistic Regression ($C=2.0$) trained on `COMI-LINGUA` train.
+  - `T3`: `T1` trained with per-token script randomisation ($p_{\text{swap}} = 0.5$) using `ITRANS` (`romanise_itran_clean`) and `en_in_dev_lexicon.json`.
+  - `XLM-R` & `XLM-R-Rand`: `xlm-roberta-base` token classification (`2` epochs, `lr=3e-5`) trained on natural vs. script-randomised `COMI-LINGUA` train.
+  - `A1`: Frozen `XLS-R-300M` Layer 18 hidden states mean-pooled over oracle `MMS_FA` forced-aligned word intervals (`105,883` train, `7,692` dev, `46,707` blind words), classified via standardised LR and 256-unit MLP (`3` seeds). Evaluated in both **Full $\to$ Full** and **Isolated $\to$ Isolated** regimes.
+  - `Whisper`: `openai/whisper-medium` (`language=auto`, `beam_size=1`) aligned via Levenshtein distance on romanised forms.
+- **Romanisers & Metrics:** Alongside `ITRANS` (which turns *में* $\to$ `mem`, *हम* $\to$ `hama`), we evaluate on an unseen human-style Hinglish romaniser (`romanise_hinglish`, via Harvard-Kyoto with final schwa deletion and nasal `n`: *में* $\to$ `men`, *हम* $\to$ `ham`, *और* $\to$ `aur`, *हैं* $\to$ `hain`). We report Macro-F1, Script Dependence Rate ($\text{SDR}$, fraction of predictions that flip relative to natural text), and lecture-cluster bootstrap 95% CIs (`1,000` resamples over `35` blind lectures).
 
 ---
 
 ## 5. Results & Analysis
 
-### 5.1 Blind Script Interventions (`T1`, `T3`, `XLM-R`)
-![Script Interventions on mucs_blind](figures/fig1_script_interventions.png)
+### 5.1 Synthetic Same-Romaniser vs. Unseen Hinglish (`mucs_blind`, `n=46,711`)
+![Same-Romaniser vs Unseen Hinglish](figures/fig1_script_interventions.png)
 
-| Model / Condition | Macro-F1 | 95% Cluster CI | Bal-Acc | Recall HI | Recall EN | SDR (vs. Nat) |
-|---|---|---|---|---|---|---|
-| `T0` Natural | 1.0000 | — | 1.0000 | 1.0000 | 1.0000 | — |
-| `T0` All-Latin | 0.2467 | — | 0.5000 | 0.0000 | 1.0000 | — |
-| `T1` Natural | 0.9957 | [0.9943, 0.9970] | 0.9959 | 0.9969 | 0.9948 | — |
-| `T1` All-Latin | 0.8122 | [0.8043, 0.8192] | 0.8591 | 0.7404 | 0.9777 | 0.1800 |
-| `T1` Swapped | 0.7419 | — | 0.7728 | 0.7163 | 0.8293 | 0.2457 |
-| `T3` Natural | 0.9919 | [0.9897, 0.9938] | 0.9913 | 0.9959 | 0.9867 | — |
-| `T3` All-Latin | 0.9813 | [0.9788, 0.9835] | 0.9840 | 0.9824 | 0.9856 | 0.0112 |
-| `T3` Swapped | 0.9802 | — | 0.9824 | 0.9828 | 0.9820 | 0.0140 |
-| `XLM-R` Natural / All-Lat / Swap | 0.9959 / 0.9715 / 0.9679 | — | — | — | — | 0.0255 / 0.0288 |
-| `XLM-R-Rand` Nat / All-Lat / Swap | 0.9904 / 0.9826 / 0.9827 | — | — | — | — | 0.0112 / 0.0122 |
-| `A1` (XLS-R L18 MLP, Full-utt) | 0.9171 | [0.9120, 0.9223] | 0.9145 | 0.9520 | 0.8769 | — |
-| `A1` (XLS-R L18 MLP, Isolated) | 0.7481 | [0.7371, 0.7592] | 0.7388 | 0.8809 | 0.5967 | — |
+| Model | Natural F1 | All-Latin (`ITRANS`) | All-Latin (`Hinglish`) | Swapped (`Hinglish`) | SDR (`ITRANS` / `Hinglish`) |
+|---|---|---|---|---|---|
+| `T0` (Script Rule) | 1.0000 | 0.2467 | 0.2467 | — | — |
+| `T1` (TF-IDF+LR) | 0.9957 | 0.8122 | 0.8268 | 0.7598 | — / 0.1641 |
+| `T3` (TF-IDF Rand) | 0.9902 | **0.9813** | **0.8909** | **0.8906** | 0.0112 / **0.0954** |
+| `XLM-R` (Natural) | 0.9958 | 0.9688 | **0.9486** | **0.9489** | 0.0279 / **0.0457** |
+| `XLM-R-Rand` | 0.9910 | **0.9816** | 0.9399 | 0.9428 | 0.0125 / 0.0504 |
 
-Both pre-registered clean hypotheses are confirmed ($p_{\text{Holm}} = 0.0$): `T1` exhibits **18.00%** all-Latin SDR (**33.47%** target-only), while `T3` cuts SDR by **93.8%** (`1.12%`) with only **0.38** pts natural loss. `XLM-R-base` also benefits from script randomisation, cutting SDR from `2.55%` to `1.12%` (`EN->Dev` SDR `5.77% → 2.27%`) and raising swapped Macro-F1 from `0.9679` to `0.9827`.
+- **Same-romaniser testing overstates `T3`:** On `ITRANS` (seen in training), `T3` reaches `0.9813` (`SDR = 1.12%`). On unseen human-style Hinglish, `T3` drops by **−9.04** points to `0.8909` (`SDR = 9.54%`, `13.94%` Hindi flip rate).
+- **Script randomisation hurts `XLM-R` out-of-distribution:** `XLM-R-Rand` improves on `ITRANS` (`0.9688 → 0.9816`) but **underperforms** plain `XLM-R` on unseen Hinglish (`0.9399` vs. `0.9486`, SDR `5.04%` vs. `4.57%`), and plain `XLM-R` outperforms `T3` (`0.9486` vs. `0.8909`).
 
-### 5.2 Real-World Whisper ASR & `COMI-LINGUA` Natural Mismatch
-![COMI-LINGUA Mismatch & Whisper ASR](figures/fig3_natural_mismatch_and_whisper.png)
+### 5.2 Real `COMI-LINGUA` Mismatch & `Whisper-medium` ASR
+![COMI-LINGUA & Whisper](figures/fig3_natural_mismatch_and_whisper.png)
 
-- **Whisper-medium (`language=auto`):** On `mucs_blind` (`4,026` utterances, `43,006` matched words), Whisper transcribes **73.96%** of English words in Devanagari (`75.30%` on `dev`), with only `0.66%` `HI->Lat` and `7.93%` deletion rate. Consequently, `T0` drops to **0.6064** Macro-F1 (`recall_en = 0.2604`). `T1` achieves `0.8457` (`recall_en = 0.6636`), whereas `T3` achieves `0.8416` with higher balanced accuracy (`0.8270` vs `0.8210`) and **+4.72** points higher English recall (`0.7108`).
-- **`COMI-LINGUA` Test (`97,908` tokens, `16,734` script-mismatched):** `T0` scores **0.0000** on mismatched tokens; `T3` improves over `T1` (`0.9118 → 0.9167`), while `XLM-R` reaches `0.9381` (`0.9302` with randomisation).
+| Evaluation | Subset / Split | n | T0 F1 | T1 F1 | T3 F1 | XLM-R F1 | XLM-R-Rand F1 |
+|---|---|---|---|---|---|---|---|
+| `COMI-LINGUA` Test | Overall | 97,908 | 0.8008 | 0.9651 | 0.9613 | **0.9785** | 0.9768 |
+| `COMI-LINGUA` Test | Script-Mismatched | 16,734 | 0.0000 | 0.9118 | 0.9172 | **0.9444** | 0.9309 |
+| `Whisper-medium` (`auto`) | `core_dev` (75.17% EN→Dev) | 7,132 | 0.5871 | **0.8160** | 0.8055 | — | — |
+| `Whisper-medium` (`auto`) | `core_blind` (73.96% EN→Dev) | 43,006 | 0.6064 | **0.8457** | 0.8396 | — | — |
 
-### 5.3 Acoustic Probe Layer Sweep & Context Ablation (RQ4)
-![XLS-R Layer Sweep & Context Ablation](figures/fig2_acoustic_ablation.png)
+On real `COMI-LINGUA` mismatched tokens (`16,734` tokens), plain `XLM-R` (**0.9444**) beats both `XLM-R-Rand` (`0.9309`) and `T3` (`0.9172`). On `Whisper-medium` (`blind`), Whisper writes **73.96%** of English words in Devanagari (`7.93%` deletion rate), collapsing `T0` to `0.6064` (`recall_en = 0.2604`) while `T3` raises English recall (`0.6636 → 0.7091`) at a small Macro-F1 cost (`0.8396` vs. `0.8457`).
 
-`A1` (XLS-R Layer 18 MLP) reaches **0.9171** Macro-F1 on `mucs_blind`, beating `T1` all-Latin (**0.8122**) by **+10.49** points and text LID on real Whisper ASR (**0.8457**) by **+7.14** points. However, removing surrounding utterance audio drops `A1` by **−16.90** points (`[0.1590, 0.1790]`, $p_{\text{Holm}} = 0.0$) to **0.7481** (`recall_en`: `0.8769 → 0.5967`), proving XLS-R's word-level predictions rely heavily on utterance-level acoustic context.
+### 5.3 Unconfounded Acoustic Probing (`XLS-R-300M`, Oracle `MMS_FA` Boundaries)
+![Unconfounded Acoustic Ablation](figures/fig2_acoustic_ablation.png)
+
+On `mucs_blind` (`n = 46,707` aligned words), `A1` Layer 18 MLP trained and tested on full utterances achieves **0.9171** Macro-F1 (`[0.9120, 0.9223]`, LR `0.9022`). Testing that full-trained model on isolated word clips drops to `0.7481` (`-16.90` points). However, when **trained and tested on isolated word clips** (`train_isolated → blind_isolated`), `A1` Layer 18 MLP achieves **0.8941** Macro-F1 (`recall_hi = 0.9612`, `recall_en = 0.8037`; LR `0.8698`). Thus, `14.6` of the `16.9` points was train/test distribution mismatch, and the true utterance-context contribution is **2.30** Macro-F1 points.
 
 ---
 
-## 6. Limitations & Disclosure
-
-1. **Clean Audio Only:** Acoustic channel/noise degradations (MUSAN) were deferred to future work; `A1` is evaluated on clean MUCS audio.
-2. **Unfilled Alignment Sub-Audit & Single-Cluster Training:** The sampled `100`-word forced-alignment sheet (`boundary_audit_100.csv`) remains unfilled (`Gate G2` is not claimed), though alignment quality is supported indirectly by `A1`'s `0.9171` blind Macro-F1. `core_train` is a single conservative ECAPA cluster (`spk_0005`), though `A1` generalises to `5` unseen blind speakers.
-3. **AI Assistance Disclosure:** An AI coding assistant (Antigravity / Gemini) assisted with pipeline implementation, debugging, and manuscript drafting under full author verification (`AI_DISCLOSURE.md`).
+## 6. Limitations
+1. **Oracle Segmentation for `A1`:** `A1` uses `MMS_FA` forced-aligned word boundaries from reference transcripts rather than acoustic-only segmentation.
+2. **MUCS Dataset Constraints:** Training timestamps in MUCS 2021 have known misalignment noise (Wiesner et al., 2021) that was not re-segmented; `core_dev` spans `6` recordings (`4` speaker clusters), and `core_train` is a single conservative ECAPA cluster (`spk_0005`).
+3. **Unfilled Audit Columns & Deferred Work:** `boundary_audit_100.csv` (`human_midpoint_ok`) and `error_analysis_50.csv` (`error_category`) remain unfilled; `XLM-R` was not run on `Whisper` hypotheses, and MUSAN noise degradations are deferred to future work.
+4. **AI Assistance Disclosure:** An AI coding assistant (Antigravity / Gemini) assisted with implementation, debugging, AI-pre-annotation of `label_audit_500.csv`, and manuscript drafting under author review (`AI_DISCLOSURE.md`).
 
 ---
 
 ## References
-- Diwan, A., et al. (2021). *MUCS 2021: Multilingual and Code-Switching ASR Challenges for Low Resource Indian Languages.* Proc. Interspeech.
-- Wiesner, M., et al. (2021). *Overlap considerations in MUCS 2021.*
 - Babu, A., et al. (2022). *XLS-R: Self-supervised Cross-lingual Speech Representation Learning at Scale.* Proc. Interspeech.
 - Conneau, A., et al. (2020). *Unsupervised Cross-lingual Representation Learning at Scale.* Proc. ACL.
+- Desplanques, B., Thienpondt, J., & Demuynck, K. (2020). *ECAPA-TDNN: Emphasized Channel Attention, Propagation and Aggregation in TDNN Based Speaker Verification.* Proc. Interspeech.
+- Diwan, A., et al. (2021). *MUCS 2021: Multilingual and Code-Switching ASR Challenges for Low Resource Indian Languages.* Proc. Interspeech.
 - LingoIITGN (2024). *COMI-LINGUA: Code-Mixed Linguistic Annotations.* HuggingFace Datasets.
+- Pratap, V., et al. (2024). *Scaling Speech Technology to 1,000+ Languages.* JMLR (`MMS_FA`).
+- Radford, A., et al. (2023). *Robust Speech Recognition via Large-Scale Weak Supervision.* Proc. ICML (`Whisper`).
+- Wiesner, M., et al. (2021). *Training Hybrid Models on Noisy Transliterated Transcripts for Code-Switched Speech Recognition.* Proc. Interspeech.

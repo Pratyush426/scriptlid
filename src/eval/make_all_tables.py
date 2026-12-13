@@ -129,7 +129,15 @@ def main() -> None:
             f"| T3 Natural | {tm['t3_natural']['macro_f1']} | [{tm['t3_natural']['ci_low']}, {tm['t3_natural']['ci_high']}] | {tm['t3_natural']['balanced_acc']} | {tm['t3_natural']['recall_hi']} | {tm['t3_natural']['recall_en']} |",
             f"| T3 All-Latin | {tm['t3_all_latin']['macro_f1']} | [{tm['t3_all_latin']['ci_low']}, {tm['t3_all_latin']['ci_high']}] | {tm['t3_all_latin']['balanced_acc']} | {tm['t3_all_latin']['recall_hi']} | {tm['t3_all_latin']['recall_en']} |",
             f"| A1 (XLS-R L{ap['layer']} MLP, Full-utt) | {ap['full_utterance']['mlp']['macro_f1']} | [{ap['full_utterance']['mlp']['ci_low']}, {ap['full_utterance']['mlp']['ci_high']}] | {ap['full_utterance']['mlp']['balanced_acc']} | {ap['full_utterance']['mlp']['recall_hi']} | {ap['full_utterance']['mlp']['recall_en']} |",
-            f"| A1 (XLS-R L{ap['layer']} MLP, Isolated) | {ap['isolated_word']['mlp']['macro_f1']} | [{ap['isolated_word']['mlp']['ci_low']}, {ap['isolated_word']['mlp']['ci_high']}] | {ap['isolated_word']['mlp']['balanced_acc']} | {ap['isolated_word']['mlp']['recall_hi']} | {ap['isolated_word']['mlp']['recall_en']} |",
+            f"| A1 (XLS-R L{ap['layer']} MLP, Iso-eval-only) | {ap['isolated_word']['mlp']['macro_f1']} | [{ap['isolated_word']['mlp']['ci_low']}, {ap['isolated_word']['mlp']['ci_high']}] | {ap['isolated_word']['mlp']['balanced_acc']} | {ap['isolated_word']['mlp']['recall_hi']} | {ap['isolated_word']['mlp']['recall_en']} |",
+        ])
+        iso_unc_p = results_dir / "phase5/a1_isolated_unconfounded.json"
+        if iso_unc_p.exists():
+            iu = json.loads(iso_unc_p.read_text(encoding="utf-8"))
+            lines.append(
+                f"| A1 (XLS-R L{iu['layer']} MLP, Iso-trained+eval) | {iu['mlp']['macro_f1']} | - | {iu['mlp']['balanced_acc']} | {iu['mlp']['recall_hi']} | {iu['mlp']['recall_en']} |"
+            )
+        lines.extend([
             "",
             "## Table 6: Blind Paired Comparisons & Holm-Bonferroni Correction",
             "",
@@ -197,14 +205,14 @@ def main() -> None:
         lines.extend([
             f"## Table 9: Transformer Baseline ({xr['model_id']}, {xr['epochs']} epochs)",
             "",
-            "| Training | MUCS Nat F1 | MUCS All-Lat F1 | MUCS Swapped F1 | SDR (All-Lat) | COMI Overall F1 | COMI Mismatch F1 |",
-            "|---|---|---|---|---|---|---|",
+            "| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 |",
+            "|---|---|---|---|---|---|---|---|",
         ])
         for key, label in (("natural_trained", "XLM-R Natural"), ("script_randomised", "XLM-R Script-Rand")):
             mb = xr[key]["mucs_blind"]
             ct = xr[key]["comi_lingua_test"]
             lines.append(
-                f"| {label} | {mb['natural']['macro_f1']} | {mb['all_latin']['macro_f1']} | {mb['swapped']['macro_f1']} | {mb['sdr_nat_vs_all_latin']['sdr']} | {ct['overall']['macro_f1']} | {ct['script_mismatched_combined']['macro_f1']} |"
+                f"| {label} | {mb['natural']['macro_f1']} | {mb['all_latin_hinglish']['macro_f1']} | {mb['all_latin_itrans']['macro_f1']} | {mb['swapped_hinglish']['macro_f1']} | {mb['sdr_nat_vs_all_latin_hinglish']['sdr']} | {ct['overall']['macro_f1']} | {ct['script_mismatched_combined']['macro_f1']} |"
             )
         lines.append("")
 

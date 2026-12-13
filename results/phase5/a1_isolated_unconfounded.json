@@ -1,0 +1,19 @@
+{
+  "layer": 18,
+  "eval_npz": "cache/xlsr_blind_isolated.npz",
+  "n": 46707,
+  "lr": {
+    "macro_f1": 0.8698,
+    "balanced_acc": 0.877,
+    "recall_hi": 0.8949,
+    "recall_en": 0.8592,
+    "n": 46707
+  },
+  "mlp": {
+    "macro_f1": 0.8941,
+    "balanced_acc": 0.8824,
+    "recall_hi": 0.9612,
+    "recall_en": 0.8037,
+    "n": 46707
+  }
+}

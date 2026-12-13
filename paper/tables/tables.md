@@ -66,7 +66,8 @@
 | T3 Natural | 0.9902 | [0.9879, 0.9922] | 0.99 | 0.994 | 0.986 |
 | T3 All-Latin | 0.8909 | [0.8844, 0.8968] | 0.9202 | 0.8556 | 0.9848 |
 | A1 (XLS-R L18 MLP, Full-utt) | 0.9171 | [0.912, 0.9223] | 0.9145 | 0.952 | 0.8769 |
-| A1 (XLS-R L18 MLP, Isolated) | 0.7481 | [0.7371, 0.7592] | 0.7388 | 0.8809 | 0.5967 |
+| A1 (XLS-R L18 MLP, Iso-eval-only) | 0.7481 | [0.7371, 0.7592] | 0.7388 | 0.8809 | 0.5967 |
+| A1 (XLS-R L18 MLP, Iso-trained+eval) | 0.8941 | - | 0.8824 | 0.9612 | 0.8037 |
 
 ## Table 6: Blind Paired Comparisons & Holm-Bonferroni Correction
 
@@ -110,10 +111,10 @@
 
 ## Table 9: Transformer Baseline (xlm-roberta-base, 2 epochs)
 
-| Training | MUCS Nat F1 | MUCS All-Lat F1 | MUCS Swapped F1 | SDR (All-Lat) | COMI Overall F1 | COMI Mismatch F1 |
-|---|---|---|---|---|---|---|
-| XLM-R Natural | 0.9959 | 0.9715 | 0.9679 | 0.0255 | 0.9782 | 0.9381 |
-| XLM-R Script-Rand | 0.9904 | 0.9826 | 0.9827 | 0.0112 | 0.9764 | 0.9302 |
+| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 |
+|---|---|---|---|---|---|---|---|
+| XLM-R Natural | 0.9958 | 0.9486 | 0.9688 | 0.9489 | 0.0457 | 0.9785 | 0.9444 |
+| XLM-R Script-Rand | 0.991 | 0.9399 | 0.9816 | 0.9428 | 0.0504 | 0.9768 | 0.9309 |
 
 ## Table 10: Whisper-medium (language=auto) ASR Script Policy & Downstream LID
 
