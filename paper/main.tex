@@ -19,7 +19,7 @@ Word-level language identification (LID) in Hindi--English (Hinglish) code-switc
 \end{abstract}
 
 \section{Introduction}
-Code-switching between Hindi and English (Hinglish) is pervasive in Indian technical tutorials and conversational speech. Word-level Language Identification (LID) is critical for code-switched ASR, pronunciation modelling, and downstream NLP. However, standard benchmarks such as MUCS 2021~\cite{diwan2021mucs} transcribe Hindi in Devanagari and English in Latin, creating a severe script--language confound: on \texttt{mucs\_blind}, a trivial Unicode script rule (\texttt{T0}) achieves \textbf{1.0000} Macro-F1. In real-world ASR hypotheses, this assumption collapses: as we show empirically, \texttt{Whisper-medium} (\texttt{language=auto}) transcribes \textbf{73.96\%} of spoken English words on \texttt{mucs\_blind} in Devanagari (e.g., \textit{टूटूरियल} for \textit{tutorial}, \textit{वेब्साइट} for \textit{website}).
+Code-switching between Hindi and English (Hinglish) is pervasive in Indian technical tutorials and conversational speech. Word-level Language Identification (LID) is critical for code-switched ASR, pronunciation modelling, and downstream NLP. However, standard benchmarks such as MUCS 2021~\cite{diwan2021mucs} transcribe Hindi in Devanagari and English in Latin, creating a severe script--language confound: on \texttt{mucs\_blind}, a trivial Unicode script rule (\texttt{T0}) achieves \textbf{1.0000} Macro-F1. In real-world ASR hypotheses, this assumption collapses: as we show empirically, \texttt{Whisper-medium} (\texttt{language=auto}) transcribes \textbf{73.96\%} of spoken English words on \texttt{mucs\_blind} in Devanagari (e.g., \textit{tutooriyal} for \textit{tutorial}, \textit{vebsaait} for \textit{website}).
 
 We isolate language from script via five contributions: (1) a speaker- and text-disjoint audit of MUCS 2021; (2) causal script-swap interventions (\textbf{RQ1}) on both \texttt{TF-IDF+LR} and \texttt{xlm-roberta-base}; (3) script-randomised training (\textbf{RQ5}) evaluated on both synthetic swaps and 16,734 naturally script-mismatched \texttt{COMI-LINGUA} tokens; (4) real \texttt{Whisper-medium} ASR evaluation; and (5) layer-wise \texttt{XLS-R-300M} acoustic probing with an isolated-word context ablation (\textbf{RQ4}).
 
@@ -50,6 +50,8 @@ To fix Devanagari-script English loanwords (identified in a 500-word pre-fix aud
 \begin{table}[t]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Model / Condition} & \textbf{Macro-F1} & \textbf{95\% CI} & \textbf{Rec EN} & \textbf{SDR} \\
@@ -66,13 +68,14 @@ To fix Devanagari-script English loanwords (identified in a 500-word pre-fix aud
 \texttt{A1} Full-utt (L18) & 0.9171 & [.912,.922] & 0.8769 & -- \\
 \texttt{A1} Isolated (L18) & 0.7481 & [.737,.759] & 0.5967 & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Final evaluation on \texttt{mucs\_blind} (4,026 utterances, 35 lectures, 46,711 text / 46,707 aligned words).}
 \label{tab:blind}
 \end{table}
 
 \paragraph{Causal Script Interventions (H1 \& H2).}
-As shown in Table~\ref{tab:blind} and Figure~\ref{fig:fig1}, \textbf{H1} is confirmed: \texttt{T1} exhibits $\text{SDR}=0.1800$ ([0.1732, 0.1876]) and Script Gap $0.1835$ ($p_{\text{Holm}}=0.0$) under all-Latin rendering (0.3347 SDR in target-word-only mode, where 49.77\% of Hindi words flip). \textbf{H2} is confirmed: \texttt{T3} cuts all-Latin SDR by 93.8\% to $0.0112$ ($p_{\text{Holm}}=0.0$) with only $0.0038$ natural Macro-F1 loss. \texttt{XLM-R} shows smaller but real script dependence (SDR $0.0255$, English-to-Devanagari SDR $0.0577$), which \texttt{XLM-R-Rand} halves to $0.0112$ (swapped Macro-F1 $0.9679 \to 0.9827$). Qualitative inspection of 50 dev errors confirms \texttt{T1} all-Latin frequently mislabels short Hindi function words (\textit{में}, \textit{तो}) and Devanagari-transliterated English words (\textit{फाइल}), which \texttt{T3} resolves.
+As shown in Table~\ref{tab:blind} and Figure~\ref{fig:fig1}, \textbf{H1} is confirmed: \texttt{T1} exhibits $\text{SDR}=0.1800$ ([0.1732, 0.1876]) and Script Gap $0.1835$ ($p_{\text{Holm}}=0.0$) under all-Latin rendering (0.3347 SDR in target-word-only mode, where 49.77\% of Hindi words flip). \textbf{H2} is confirmed: \texttt{T3} cuts all-Latin SDR by 93.8\% to $0.0112$ ($p_{\text{Holm}}=0.0$) with only $0.0038$ natural Macro-F1 loss. \texttt{XLM-R} shows smaller but real script dependence (SDR $0.0255$, English-to-Devanagari SDR $0.0577$), which \texttt{XLM-R-Rand} halves to $0.0112$ (swapped Macro-F1 $0.9679 \to 0.9827$). Qualitative inspection of 50 dev errors confirms \texttt{T1} all-Latin frequently mislabels short Hindi function words (\textit{mein}, \textit{toh}) and Devanagari-transliterated English words (\textit{faail}, ``file''), which \texttt{T3} resolves.
 
 \begin{figure}[t]
 \centering
@@ -84,6 +87,8 @@ As shown in Table~\ref{tab:blind} and Figure~\ref{fig:fig1}, \textbf{H1} is conf
 \begin{table}[t]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Split} & \textbf{Matched} & \textbf{EN$\to$Dev} & \textbf{HI$\to$Lat} & \textbf{T0 F1} & \textbf{T1 / T3 F1} \\
@@ -91,12 +96,13 @@ As shown in Table~\ref{tab:blind} and Figure~\ref{fig:fig1}, \textbf{H1} is conf
 \texttt{core\_dev} & 7,132 & 0.7530 & 0.0092 & 0.5858 & 0.8174 / 0.8059 \\
 \texttt{core\_blind} & 43,006 & 0.7396 & 0.0066 & 0.6064 & 0.8457 / 0.8416 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{\texttt{Whisper-medium} (\texttt{auto}) ASR script policy and matched-word LID.}
 \label{tab:whisper}
 \end{table}
 
-\paragraph{Whisper ASR & \texttt{COMI-LINGUA} Natural Mismatch.}
+\paragraph{Whisper ASR \& \texttt{COMI-LINGUA} Natural Mismatch.}
 On \texttt{mucs\_blind} (Table~\ref{tab:whisper}), \texttt{Whisper-medium} (\texttt{auto}, 43,006 matched words; deletion rate $7.93\%$) transcribes \textbf{73.96\%} of English words in Devanagari ($75.30\%$ on \texttt{dev}). Consequently, \texttt{T0} collapses to \textbf{0.6064} Macro-F1 (English recall \textbf{0.2604}), \texttt{T1} drops to \textbf{0.8457} (English recall \textbf{0.6636}), and \texttt{T3} reaches \textbf{0.8416} with higher balanced accuracy (0.8270 vs.\ 0.8210) and \textbf{+4.72} points higher English recall (\textbf{0.7108}). On \texttt{COMI-LINGUA} test's 16,734 naturally script-mismatched tokens, \texttt{T3} improves over \texttt{T1} (0.9118 $\to$ 0.9167; \texttt{T0} $=0.0000$; Figure~\ref{fig:fig3}).
 
 \begin{figure}[t]
@@ -106,7 +112,7 @@ On \texttt{mucs\_blind} (Table~\ref{tab:whisper}), \texttt{Whisper-medium} (\tex
 \label{fig:fig2}
 \end{figure}
 
-\paragraph{Acoustic Probe & Context Ablation (RQ4).}
+\paragraph{Acoustic Probe \& Context Ablation (RQ4).}
 On \texttt{core\_dev}, \texttt{A1} MLP achieves 0.8251 (L6), 0.8773 (L12), 0.8737 (L18; 0.8843 in Kaggle extraction), and 0.8483 (L24). On \texttt{mucs\_blind}, \texttt{A1} (L18 MLP) reaches \textbf{0.9171}, outperforming text LID on Whisper ASR (\textbf{0.8457}) by \textbf{+7.14} points. However, removing surrounding utterance audio drops \texttt{A1} by \textbf{$-$16.90} points ([0.1590, 0.1790], $p_{\text{Holm}}=0.0$) to \textbf{0.7481} (Figure~\ref{fig:fig2}), demonstrating heavy reliance on utterance-level acoustic context.
 
 \section{Limitations}
