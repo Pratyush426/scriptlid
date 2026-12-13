@@ -1,0 +1,15 @@
+split,utt_id,reason
+train,142451_lTM2k6UFVz9wZkNW_0107,low_fa_score:0.027
+train,194666_VFazFRL5d56e09Zu_0014,low_fa_score:0.078
+train,387960_KrD4Ss4m9kmChMTW_0106,low_fa_score:0.082
+train,400341_kGXoEqxQ9qkwT1n7_0051,low_fa_score:0.047
+train,413606_5CpgpNT3s76BmGni_0106,low_fa_score:0.072
+train,485176_VxquLalRIRShu5BD_0023,low_fa_score:0.085
+train,485176_VxquLalRIRShu5BD_0055,low_fa_score:0.085
+train,485176_VxquLalRIRShu5BD_0056,low_fa_score:0.075
+train,485176_VxquLalRIRShu5BD_0067,low_fa_score:0.069
+train,485176_VxquLalRIRShu5BD_0111,low_fa_score:0.055
+train,521613_TPrchF4dDQYlEzu8_0103,low_fa_score:0.023
+train,691590_G8vIghYD9kMqCihE_0098,low_fa_score:0.049
+train,726751_K7LVaBxOonLQerrX_0108,low_fa_score:0.066
+train,802880_zvNpT1LkPfS71WxZ_0101,low_fa_score:0.057

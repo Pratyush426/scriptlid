@@ -1,0 +1,11 @@
+{
+  "split": "train",
+  "device": "cuda",
+  "input_utts": 8963,
+  "input_hours": 16.2581,
+  "aligned_utts": 8949,
+  "excluded_utts": 14,
+  "removed_hours": 0.0132,
+  "wall_seconds": 1081.29,
+  "rtf": 0.0185
+}

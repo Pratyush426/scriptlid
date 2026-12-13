@@ -1,0 +1,11 @@
+{
+  "split": "blind",
+  "device": "cuda",
+  "input_utts": 4026,
+  "input_hours": 6.2353,
+  "aligned_utts": 4023,
+  "excluded_utts": 3,
+  "removed_hours": 0.0014,
+  "wall_seconds": 426.83,
+  "rtf": 0.019
+}

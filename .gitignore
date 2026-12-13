@@ -13,6 +13,8 @@
 *.pt
 *.npy
 *.npz
+*.joblib
+results/phase1/exclusions.csv
 
 # Python & environments
 __pycache__/
