@@ -107,3 +107,17 @@
 | EN in Latin (Acc) | 22084 | 1.0 | 0.9897 | 0.9804 |
 | EN in Devanagari (Acc) | 6021 | 0.0 | 0.9434 | 0.9495 |
 | HI in Latin (Acc) | 10713 | 0.0 | 0.9019 | 0.9056 |
+
+## Table 9: Transformer Baseline (xlm-roberta-base, 2 epochs)
+
+| Training | MUCS Nat F1 | MUCS All-Lat F1 | MUCS Swapped F1 | SDR (All-Lat) | COMI Overall F1 | COMI Mismatch F1 |
+|---|---|---|---|---|---|---|
+| XLM-R Natural | 0.9959 | 0.9715 | 0.9679 | 0.0255 | 0.9782 | 0.9381 |
+| XLM-R Script-Rand | 0.9904 | 0.9826 | 0.9827 | 0.0112 | 0.9764 | 0.9302 |
+
+## Table 10: Whisper-medium (language=auto) ASR Script Policy & Downstream LID
+
+| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 |
+|---|---|---|---|---|---|---|---|---|
+| dev | 612 | 7132 | 0.753 | 0.0092 | 0.0861 | 0.5858 | 0.8174 | 0.8059 |
+| blind | 4026 | 43006 | 0.7396 | 0.0066 | 0.0793 | 0.6064 | 0.8457 | 0.8416 |

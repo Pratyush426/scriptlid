@@ -1,0 +1,114 @@
+{
+  "model_id": "xlm-roberta-base",
+  "epochs": 2,
+  "natural_trained": {
+    "mucs_blind": {
+      "natural": {
+        "macro_f1": 0.9959,
+        "balanced_acc": 0.9962,
+        "recall_hi": 0.9968,
+        "recall_en": 0.9957,
+        "n": 46711
+      },
+      "all_latin": {
+        "macro_f1": 0.9715,
+        "balanced_acc": 0.9657,
+        "recall_hi": 0.9934,
+        "recall_en": 0.938,
+        "n": 46711
+      },
+      "swapped": {
+        "macro_f1": 0.9679,
+        "balanced_acc": 0.9615,
+        "recall_hi": 0.9923,
+        "recall_en": 0.9306,
+        "n": 46711
+      },
+      "sdr_nat_vs_all_latin": {
+        "sdr": 0.0255,
+        "sdr_en_to_dev": 0.0577,
+        "sdr_hi_to_lat": 0.0098,
+        "script_gap": 0.0244,
+        "n": 46711
+      },
+      "sdr_nat_vs_swapped": {
+        "sdr": 0.0288,
+        "sdr_en_to_dev": 0.0656,
+        "sdr_hi_to_lat": 0.0109,
+        "script_gap": 0.028,
+        "n": 46711
+      }
+    },
+    "comi_lingua_test": {
+      "overall": {
+        "macro_f1": 0.9782,
+        "balanced_acc": 0.9747,
+        "recall_hi": 0.9925,
+        "recall_en": 0.957,
+        "n": 97908
+      },
+      "script_mismatched_combined": {
+        "macro_f1": 0.9381,
+        "balanced_acc": 0.9276,
+        "recall_hi": 0.9879,
+        "recall_en": 0.8673,
+        "n": 16734
+      }
+    }
+  },
+  "script_randomised": {
+    "mucs_blind": {
+      "natural": {
+        "macro_f1": 0.9904,
+        "balanced_acc": 0.9891,
+        "recall_hi": 0.9963,
+        "recall_en": 0.9818,
+        "n": 46711
+      },
+      "all_latin": {
+        "macro_f1": 0.9826,
+        "balanced_acc": 0.9789,
+        "recall_hi": 0.996,
+        "recall_en": 0.9618,
+        "n": 46711
+      },
+      "swapped": {
+        "macro_f1": 0.9827,
+        "balanced_acc": 0.9792,
+        "recall_hi": 0.9955,
+        "recall_en": 0.9629,
+        "n": 46711
+      },
+      "sdr_nat_vs_all_latin": {
+        "sdr": 0.0112,
+        "sdr_en_to_dev": 0.0227,
+        "sdr_hi_to_lat": 0.0056,
+        "script_gap": 0.0078,
+        "n": 46711
+      },
+      "sdr_nat_vs_swapped": {
+        "sdr": 0.0122,
+        "sdr_en_to_dev": 0.0265,
+        "sdr_hi_to_lat": 0.0053,
+        "script_gap": 0.0077,
+        "n": 46711
+      }
+    },
+    "comi_lingua_test": {
+      "overall": {
+        "macro_f1": 0.9764,
+        "balanced_acc": 0.9738,
+        "recall_hi": 0.9903,
+        "recall_en": 0.9573,
+        "n": 97908
+      },
+      "script_mismatched_combined": {
+        "macro_f1": 0.9302,
+        "balanced_acc": 0.9213,
+        "recall_hi": 0.9779,
+        "recall_en": 0.8646,
+        "n": 16734
+      }
+    }
+  }
+}

@@ -30,10 +30,11 @@ def eval_whisper_jsonl(
     t1_b = joblib.load(t1_path)
     t3_b = joblib.load(t3_path)
 
-    all_gold: list[str] = []
-    all_ref_rom: list[str] = []
-    all_hyp_words: list[str] = []
-    all_hyp_rom: list[str] = []
+    from src.align.normalise import word_script
+
+    en_matched = en_in_dev = 0
+    hi_matched = hi_in_lat = 0
+    deletions = ref_total = 0
 
     matched_gold: list[str] = []
     matched_t0: list[str] = []
@@ -53,36 +54,50 @@ def eval_whisper_jsonl(
 
         ref_words = ref["words"]
         gold_labels = ref["word_labels"]
-        hyp_words = [w for w in h.get("text", "").strip().split() if w]
+        hyp_words = h.get("hyp_words") or [w for w in h.get("hyp_text", "").strip().split() if w]
 
         ref_rom = [romanise_itran_clean(w) or w.lower() for w in ref_words]
-        hyp_rom = [romanise_itran_clean(w) or w.lower() for w in hyp_words]
+        hyp_rom = h.get("hyp_rom") or [romanise_itran_clean(w) or w.lower() for w in hyp_words]
 
-        all_gold.extend(gold_labels)
-        all_ref_rom.extend(ref_rom)
-        all_hyp_words.extend(hyp_words)
-        all_hyp_rom.extend(hyp_rom)
-
-        if not hyp_words:
-            continue
-
-        p0 = predict_t0(hyp_words)
-        ctx = build_word_context_strings(hyp_words, romanise=False)
-        p1 = t1_b["clf"].predict(t1_b["vec"].transform(ctx)).tolist()
-        p3 = t3_b["clf"].predict(t3_b["vec"].transform(ctx)).tolist()
+        if hyp_words:
+            p0 = predict_t0(hyp_words)
+            ctx = build_word_context_strings(hyp_words, romanise=False)
+            p1 = t1_b["clf"].predict(t1_b["vec"].transform(ctx)).tolist()
+            p3 = t3_b["clf"].predict(t3_b["vec"].transform(ctx)).tolist()
+        else:
+            p0 = p1 = p3 = []
 
         for r_idx, h_idx in levenshtein_align_words(ref_rom, hyp_rom):
-            if r_idx is None or h_idx is None:
+            if r_idx is None:
                 continue
             lbl = gold_labels[r_idx]
             if lbl not in ("HI", "EN"):
                 continue
+            ref_total += 1
+            if h_idx is None:
+                deletions += 1
+                continue
+            scr = word_script(hyp_words[h_idx])
+            if lbl == "EN":
+                en_matched += 1
+                if scr == "Devanagari":
+                    en_in_dev += 1
+            else:
+                hi_matched += 1
+                if scr == "Latin":
+                    hi_in_lat += 1
             matched_gold.append(lbl)
             matched_t0.append(p0[h_idx])
             matched_t1.append(p1[h_idx])
             matched_t3.append(p3[h_idx])
 
-    policy = compute_asr_script_policy(all_gold, all_ref_rom, all_hyp_words, all_hyp_rom)
+    policy = {
+        "en_in_dev_rate": round(en_in_dev / max(1, en_matched), 4),
+        "hi_in_lat_rate": round(hi_in_lat / max(1, hi_matched), 4),
+        "deletion_rate": round(deletions / max(1, ref_total), 4),
+        "en_matched": en_matched,
+        "hi_matched": hi_matched,
+    }
     return {
         "whisper_jsonl": str(whisper_jsonl),
         "num_utts": n_utts,

@@ -190,6 +190,45 @@ def main() -> None:
             "",
         ])
 
+    # Table 9: XLM-R-base Natural vs Script-Randomised
+    xlmr_p = results_dir / "phase5/xlmr_blind_summary.json"
+    if xlmr_p.exists():
+        xr = json.loads(xlmr_p.read_text(encoding="utf-8"))
+        lines.extend([
+            f"## Table 9: Transformer Baseline ({xr['model_id']}, {xr['epochs']} epochs)",
+            "",
+            "| Training | MUCS Nat F1 | MUCS All-Lat F1 | MUCS Swapped F1 | SDR (All-Lat) | COMI Overall F1 | COMI Mismatch F1 |",
+            "|---|---|---|---|---|---|---|",
+        ])
+        for key, label in (("natural_trained", "XLM-R Natural"), ("script_randomised", "XLM-R Script-Rand")):
+            mb = xr[key]["mucs_blind"]
+            ct = xr[key]["comi_lingua_test"]
+            lines.append(
+                f"| {label} | {mb['natural']['macro_f1']} | {mb['all_latin']['macro_f1']} | {mb['swapped']['macro_f1']} | {mb['sdr_nat_vs_all_latin']['sdr']} | {ct['overall']['macro_f1']} | {ct['script_mismatched_combined']['macro_f1']} |"
+            )
+        lines.append("")
+
+    # Table 10: Whisper-medium Auto ASR Script Policy & Downstream LID
+    wh_p = results_dir / "phase5/whisper_auto_eval.json"
+    if wh_p.exists():
+        wh = json.loads(wh_p.read_text(encoding="utf-8"))
+        lines.extend([
+            "## Table 10: Whisper-medium (language=auto) ASR Script Policy & Downstream LID",
+            "",
+            "| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ])
+        for sp in ("dev", "blind"):
+            if sp not in wh:
+                continue
+            d = wh[sp]
+            pol = d["asr_script_policy"]
+            ml = d["matched_lid"]
+            lines.append(
+                f"| {sp} | {d['num_utts']} | {ml['n_matched']} | {pol['en_in_dev_rate']} | {pol['hi_in_lat_rate']} | {pol['deletion_rate']} | {ml['t0']['macro_f1']} | {ml['t1']['macro_f1']} | {ml['t3']['macro_f1']} |"
+            )
+        lines.append("")
+
     out_md = paper_dir / "tables.md"
     out_md.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {out_md}")
