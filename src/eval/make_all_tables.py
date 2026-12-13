@@ -157,8 +157,10 @@ def main() -> None:
             lines.append(f"| {label} | {d['estimate']} | [{d['ci_low']}, {d['ci_high']}] | {h['p_raw']} | {h['p_holm']} | {h['reject']} |")
         lines.append("")
 
-    # Table 7: Blind RQ1 Intervention Breakdown
-    rq1_b = results_dir / "phase5/rq1_interventions_blind.json"
+    # Table 7: Blind RQ1 Intervention Breakdown (Hinglish)
+    rq1_b = results_dir / "phase5/rq1_interventions_blind_hinglish.json"
+    if not rq1_b.exists():
+        rq1_b = results_dir / "phase5/rq1_interventions_blind.json"
     if rq1_b.exists():
         rq1 = json.loads(rq1_b.read_text(encoding="utf-8"))
         lines.extend([
@@ -198,21 +200,43 @@ def main() -> None:
             "",
         ])
 
-    # Table 9: XLM-R-base Natural vs Script-Randomised
+    # Table 9: XLM-R-base Natural vs Script-Randomised (3-seed mean ± std)
     xlmr_p = results_dir / "phase5/xlmr_blind_summary.json"
-    if xlmr_p.exists():
-        xr = json.loads(xlmr_p.read_text(encoding="utf-8"))
+    xr = json.loads(xlmr_p.read_text(encoding="utf-8")) if xlmr_p.exists() else None
+    if xr is not None:
+        seeds_str = ",".join(str(s) for s in xr.get("seeds", [42]))
         lines.extend([
-            f"## Table 9: Transformer Baseline ({xr['model_id']}, {xr['epochs']} epochs)",
+            f"## Table 9: Transformer Baseline ({xr['model_id']}, {xr['epochs']} epochs, seeds={seeds_str})",
             "",
-            "| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 |",
-            "|---|---|---|---|---|---|---|---|",
+            "| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 | Whisper Blind F1 |",
+            "|---|---|---|---|---|---|---|---|---|",
         ])
-        for key, label in (("natural_trained", "XLM-R Natural"), ("script_randomised", "XLM-R Script-Rand")):
+        for key, std_key, label in (
+            ("natural_trained", "natural_trained_std", "XLM-R Natural"),
+            ("script_randomised", "script_randomised_std", "XLM-R Script-Rand"),
+        ):
             mb = xr[key]["mucs_blind"]
             ct = xr[key]["comi_lingua_test"]
+            wb = xr[key].get("whisper_blind", {})
+            sd = xr.get(std_key, {})
+            mb_s = sd.get("mucs_blind", {})
+            ct_s = sd.get("comi_lingua_test", {})
+            wb_s = sd.get("whisper_blind", {})
+
+            def _fmt(v: float | str, s: float | None) -> str:
+                if isinstance(v, (int, float)) and isinstance(s, (int, float)) and s > 0:
+                    return f"{v:.4f} ± {s:.4f}"
+                return f"{v:.4f}" if isinstance(v, (int, float)) else str(v)
+
             lines.append(
-                f"| {label} | {mb['natural']['macro_f1']} | {mb['all_latin_hinglish']['macro_f1']} | {mb['all_latin_itrans']['macro_f1']} | {mb['swapped_hinglish']['macro_f1']} | {mb['sdr_nat_vs_all_latin_hinglish']['sdr']} | {ct['overall']['macro_f1']} | {ct['script_mismatched_combined']['macro_f1']} |"
+                f"| {label} | {_fmt(mb['natural']['macro_f1'], mb_s.get('natural', {}).get('macro_f1'))} "
+                f"| {_fmt(mb['all_latin_hinglish']['macro_f1'], mb_s.get('all_latin_hinglish', {}).get('macro_f1'))} "
+                f"| {_fmt(mb['all_latin_itrans']['macro_f1'], mb_s.get('all_latin_itrans', {}).get('macro_f1'))} "
+                f"| {_fmt(mb['swapped_hinglish']['macro_f1'], mb_s.get('swapped_hinglish', {}).get('macro_f1'))} "
+                f"| {_fmt(mb['sdr_nat_vs_all_latin_hinglish']['sdr'], mb_s.get('sdr_nat_vs_all_latin_hinglish', {}).get('sdr'))} "
+                f"| {_fmt(ct['overall']['macro_f1'], ct_s.get('overall', {}).get('macro_f1'))} "
+                f"| {_fmt(ct['script_mismatched_combined']['macro_f1'], ct_s.get('script_mismatched_combined', {}).get('macro_f1'))} "
+                f"| {_fmt(wb.get('macro_f1', '-'), wb_s.get('macro_f1'))} |"
             )
         lines.append("")
 
@@ -223,8 +247,8 @@ def main() -> None:
         lines.extend([
             "## Table 10: Whisper-medium (language=auto) ASR Script Policy & Downstream LID",
             "",
-            "| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 |",
-            "|---|---|---|---|---|---|---|---|---|",
+            "| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 | XLM-R F1 | XLM-R-Rand F1 |",
+            "|---|---|---|---|---|---|---|---|---|---|---|",
         ])
         for sp in ("dev", "blind"):
             if sp not in wh:
@@ -232,8 +256,11 @@ def main() -> None:
             d = wh[sp]
             pol = d["asr_script_policy"]
             ml = d["matched_lid"]
+            wkey = f"whisper_{sp}"
+            x_nat = f"{xr['natural_trained'][wkey]['macro_f1']:.4f} ± {xr['natural_trained_std'][wkey]['macro_f1']:.4f}" if (xr and wkey in xr["natural_trained"]) else "-"
+            x_rnd = f"{xr['script_randomised'][wkey]['macro_f1']:.4f} ± {xr['script_randomised_std'][wkey]['macro_f1']:.4f}" if (xr and wkey in xr["script_randomised"]) else "-"
             lines.append(
-                f"| {sp} | {d['num_utts']} | {ml['n_matched']} | {pol['en_in_dev_rate']} | {pol['hi_in_lat_rate']} | {pol['deletion_rate']} | {ml['t0']['macro_f1']} | {ml['t1']['macro_f1']} | {ml['t3']['macro_f1']} |"
+                f"| {sp} | {d['num_utts']} | {ml['n_matched']} | {pol['en_in_dev_rate']} | {pol['hi_in_lat_rate']} | {pol['deletion_rate']} | {ml['t0']['macro_f1']} | {ml['t1']['macro_f1']} | {ml['t3']['macro_f1']} | {x_nat} | {x_rnd} |"
             )
         lines.append("")
 

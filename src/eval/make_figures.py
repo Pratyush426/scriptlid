@@ -15,7 +15,10 @@ def main() -> None:
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 
     # Figure 1: Blind Script Interventions (ITRANS vs Unseen Hinglish)
-    rq1_hg = json.loads(Path("results/phase5/rq1_interventions_blind.json").read_text(encoding="utf-8"))
+    hg_path = Path("results/phase5/rq1_interventions_blind_hinglish.json")
+    if not hg_path.exists():
+        hg_path = Path("results/phase5/rq1_interventions_blind.json")
+    rq1_hg = json.loads(hg_path.read_text(encoding="utf-8"))
     rq1_it = json.loads(Path("results/phase5/rq1_interventions_blind_itrans.json").read_text(encoding="utf-8"))
     xlmr = json.loads(Path("results/phase5/xlmr_blind_summary.json").read_text(encoding="utf-8"))
 
@@ -116,13 +119,27 @@ def main() -> None:
     ax1.bar_label(b1, fmt="%.3f", fontsize=8, padding=2)
 
     ml = wh["matched_lid"]
-    w_cats = ["T0\n(Rule)", "T1\n(TF-IDF)", "T3\n(Rand)"]
-    w_vals = [ml["t0"]["macro_f1"], ml["t1"]["macro_f1"], ml["t3"]["macro_f1"]]
-    b2 = ax2.bar(w_cats, w_vals, color=["#999999", "#e07a5f", "#2b5c8f"], width=0.5)
-    ax2.set_ylim(0.50, 0.95)
+    w_cats = ["T0\n(Rule)", "T1\n(TF-IDF)", "T3\n(Rand)", "XLM-R\n(Nat)", "XLM-R\n(Rand)"]
+    w_vals = [
+        ml["t0"]["macro_f1"],
+        ml["t1"]["macro_f1"],
+        ml["t3"]["macro_f1"],
+        xlmr["natural_trained"]["whisper_blind"]["macro_f1"],
+        xlmr["script_randomised"]["whisper_blind"]["macro_f1"],
+    ]
+    w_errs = [
+        0.0, 0.0, 0.0,
+        xlmr["natural_trained_std"]["whisper_blind"]["macro_f1"],
+        xlmr["script_randomised_std"]["whisper_blind"]["macro_f1"],
+    ]
+    b2 = ax2.bar(
+        w_cats, w_vals, yerr=w_errs, capsize=3,
+        color=["#999999", "#e07a5f", "#2b5c8f", "#81b29a", "#3d405b"], width=0.52,
+    )
+    ax2.set_ylim(0.50, 0.98)
     ax2.set_ylabel("Macro-F1 (Matched ASR Words)")
     ax2.set_title(f"(b) Whisper-medium Auto (blind, n={ml['n_matched']})")
-    ax2.bar_label(b2, fmt="%.4f", fontsize=8, padding=2)
+    ax2.bar_label(b2, fmt="%.3f", fontsize=8, padding=4)
 
     fig.tight_layout()
     fig.savefig(fig_dir / "fig3_natural_mismatch_and_whisper.png", dpi=300)

@@ -62,9 +62,9 @@
 | T0 Natural | 1.0 | - | 1.0 | 1.0 | 1.0 |
 | T0 All-Latin | 0.2467 | - | 0.5 | 0.0 | 1.0 |
 | T1 Natural | 0.9957 | [0.9943, 0.997] | 0.9959 | 0.9969 | 0.9948 |
-| T1 All-Latin | 0.8268 | [0.8178, 0.8344] | 0.8701 | 0.7632 | 0.9771 |
+| T1 All-Latin | 0.827 | [0.8179, 0.8347] | 0.8703 | 0.7635 | 0.9771 |
 | T3 Natural | 0.9902 | [0.9879, 0.9922] | 0.99 | 0.994 | 0.986 |
-| T3 All-Latin | 0.8909 | [0.8844, 0.8968] | 0.9202 | 0.8556 | 0.9848 |
+| T3 All-Latin | 0.8913 | [0.8847, 0.8973] | 0.9205 | 0.8561 | 0.9848 |
 | A1 (XLS-R L18 MLP, Full-utt) | 0.9171 | [0.912, 0.9223] | 0.9145 | 0.952 | 0.8769 |
 | A1 (XLS-R L18 MLP, Iso-eval-only) | 0.7481 | [0.7371, 0.7592] | 0.7388 | 0.8809 | 0.5967 |
 | A1 (XLS-R L18 MLP, Iso-trained+eval) | 0.8941 | - | 0.8824 | 0.9612 | 0.8037 |
@@ -73,10 +73,10 @@
 
 | Comparison | Estimate | 95% Cluster CI | p_raw | p_holm | Reject (alpha=0.05) |
 |---|---|---|---|---|---|
-| T1 Script Gap (Nat - All-Lat) | 0.1689 | [0.1616, 0.1775] | 0.0 | 0.0 | True |
-| T1 - T3 SDR (All-Lat) | 0.0687 | [0.063, 0.0757] | 0.0 | 0.0 | True |
-| T1 - T3 SDR (Swapped) | 0.129 | [0.1236, 0.1347] | 0.0 | 0.0 | True |
-| T3 - T1 Macro-F1 (All-Lat) | 0.0642 | [0.0593, 0.0701] | 0.0 | 0.0 | True |
+| T1 Script Gap (Nat - All-Lat) | 0.1688 | [0.1613, 0.1773] | 0.0 | 0.0 | True |
+| T1 - T3 SDR (All-Lat) | 0.069 | [0.0632, 0.0762] | 0.0 | 0.0 | True |
+| T1 - T3 SDR (Swapped) | 0.1295 | [0.1241, 0.1351] | 0.0 | 0.0 | True |
+| T3 - T1 Macro-F1 (All-Lat) | 0.0643 | [0.0594, 0.0705] | 0.0 | 0.0 | True |
 | A1 Full - Isolated Macro-F1 | 0.169 | [0.159, 0.179] | 0.0 | 0.0 | True |
 
 ## Table 7: RQ1 Script Interventions (Core Blind, n=46711)
@@ -85,18 +85,18 @@
 |---|---|---|---|---|---|---|
 | T1 | full_natural | 0.9957 | 0.0 | 0.0 | 0.0 | 0.0 |
 | T1 | full_all_dev | 0.99 | 0.0064 | 0.0192 | 0.0002 | 0.0057 |
-| T1 | full_all_lat | 0.8268 | 0.1641 | 0.0178 | 0.2353 | 0.1689 |
-| T1 | full_swapped | 0.7598 | 0.2265 | 0.1607 | 0.2585 | 0.2359 |
+| T1 | full_all_lat | 0.827 | 0.1639 | 0.0178 | 0.2351 | 0.1687 |
+| T1 | full_swapped | 0.7599 | 0.2264 | 0.1607 | 0.2584 | 0.2358 |
 | T1 | target_only_all_dev | 0.9885 | 0.0072 | 0.0219 | 0.0 | 0.0072 |
-| T1 | target_only_all_lat | 0.7263 | 0.2685 | 0.0 | 0.3993 | 0.2694 |
-| T1 | target_only_swapped | 0.7196 | 0.2757 | 0.0219 | 0.3993 | 0.2761 |
+| T1 | target_only_all_lat | 0.727 | 0.2678 | 0.0 | 0.3982 | 0.2687 |
+| T1 | target_only_swapped | 0.7203 | 0.275 | 0.0219 | 0.3982 | 0.2754 |
 | T3 | full_natural | 0.9902 | 0.0 | 0.0 | 0.0 | 0.0 |
 | T3 | full_all_dev | 0.9894 | 0.0032 | 0.0093 | 0.0002 | 0.0008 |
-| T3 | full_all_lat | 0.8909 | 0.0954 | 0.0048 | 0.1394 | 0.0993 |
-| T3 | full_swapped | 0.8906 | 0.0975 | 0.0139 | 0.1382 | 0.0996 |
+| T3 | full_all_lat | 0.8913 | 0.0949 | 0.0048 | 0.1388 | 0.0989 |
+| T3 | full_swapped | 0.891 | 0.097 | 0.0139 | 0.1374 | 0.0992 |
 | T3 | target_only_all_dev | 0.9891 | 0.0028 | 0.0087 | 0.0 | 0.0011 |
-| T3 | target_only_all_lat | 0.8957 | 0.0895 | 0.0 | 0.1331 | 0.0945 |
-| T3 | target_only_swapped | 0.8947 | 0.0923 | 0.0087 | 0.1331 | 0.0955 |
+| T3 | target_only_all_lat | 0.896 | 0.0892 | 0.0 | 0.1326 | 0.0942 |
+| T3 | target_only_swapped | 0.8949 | 0.092 | 0.0087 | 0.1326 | 0.0953 |
 
 ## Table 8: COMI-LINGUA Natural Test Evaluation (utts=4996, n=97908)
 
@@ -109,16 +109,16 @@
 | EN in Devanagari (Acc) | 6021 | 0.0 | 0.9434 | 0.9445 |
 | HI in Latin (Acc) | 10713 | 0.0 | 0.9019 | 0.9095 |
 
-## Table 9: Transformer Baseline (xlm-roberta-base, 2 epochs)
+## Table 9: Transformer Baseline (xlm-roberta-base, 2 epochs, seeds=42,43,44)
 
-| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 |
-|---|---|---|---|---|---|---|---|
-| XLM-R Natural | 0.9958 | 0.9486 | 0.9688 | 0.9489 | 0.0457 | 0.9785 | 0.9444 |
-| XLM-R Script-Rand | 0.991 | 0.9399 | 0.9816 | 0.9428 | 0.0504 | 0.9768 | 0.9309 |
+| Training | MUCS Nat F1 | MUCS Hinglish F1 | MUCS ITRANS F1 | MUCS Swap-HG F1 | SDR (Hinglish) | COMI Overall F1 | COMI Mismatch F1 | Whisper Blind F1 |
+|---|---|---|---|---|---|---|---|---|
+| XLM-R Natural | 0.9962 ± 0.0011 | 0.9306 ± 0.0100 | 0.9628 ± 0.0121 | 0.9285 ± 0.0111 | 0.0629 ± 0.0104 | 0.9789 ± 0.0004 | 0.9402 ± 0.0085 | 0.8429 ± 0.0217 |
+| XLM-R Script-Rand | 0.9910 ± 0.0013 | 0.9368 ± 0.0011 | 0.9839 ± 0.0018 | 0.9404 ± 0.0011 | 0.0538 ± 0.0011 | 0.9771 ± 0.0009 | 0.9452 ± 0.0077 | 0.8600 ± 0.0215 |
 
 ## Table 10: Whisper-medium (language=auto) ASR Script Policy & Downstream LID
 
-| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 |
-|---|---|---|---|---|---|---|---|---|
-| dev | 612 | 7132 | 0.7517 | 0.0087 | 0.0861 | 0.5871 | 0.816 | 0.8055 |
-| blind | 4026 | 43006 | 0.7396 | 0.0066 | 0.0793 | 0.6064 | 0.8457 | 0.8396 |
+| Split | Utts | Matched Words | EN->Dev Rate | HI->Lat Rate | Del Rate | T0 F1 | T1 F1 | T3 F1 | XLM-R F1 | XLM-R-Rand F1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dev | 612 | 7132 | 0.7517 | 0.0087 | 0.0861 | 0.5871 | 0.816 | 0.8055 | 0.8145 ± 0.0213 | 0.8277 ± 0.0210 |
+| blind | 4026 | 43006 | 0.7396 | 0.0066 | 0.0793 | 0.6064 | 0.8457 | 0.8396 | 0.8429 ± 0.0217 | 0.8600 ± 0.0215 |
